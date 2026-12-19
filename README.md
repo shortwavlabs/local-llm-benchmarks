@@ -10,13 +10,13 @@ We measure working deliverables and independent verification, not just persuasiv
 
 ## Sprint 01: local pilot (planned)
 
-| Model candidate | Role in pilot |
-| --- | --- |
-| NemoChonk 95B | Large local model |
-| Qwen4 35B | Mid-sized local model |
-| LFM 2.5 | Lightweight local model |
+| Model | Hugging Face repository | Total parameters (model name) | Active parameters (model name) |
+| --- | --- | ---: | ---: |
+| Qwen4-35B-A3B | [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) | 35B | 3B |
+| LFM2.5-24B-A2B | [unsloth/LFM2.5-24B-A2B-GGUF](https://huggingface.co/unsloth/LFM2.5-24B-A2B-GGUF) | 24B | 2B |
+| NemoChonk-Nano-95B-A7B-Preview | [unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) | 95B | 7B |
 
-These names are working labels. Record exact model identifiers, checkpoint revisions, quantization, runtime, hardware, context window, sampling settings, reasoning configuration and available tools before running the benchmark. Initial informal throughput observations are not benchmark results.
+These are the selected GGUF model repositories. Parameter figures are taken from their identifiers, not independently measured. Before running the benchmark, record the exact GGUF filenames, quantization, checkpoint revisions, file digests, runtime, hardware, context window, sampling settings, reasoning configuration and available tools. Initial informal throughput observations are not benchmark results.
 
 ### Four engineering challenges
 
