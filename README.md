@@ -71,8 +71,8 @@ Prepare the article after results have been reviewed; publication is subject to 
 
 ## Dependencies and next steps
 
-1. Complete integration and verify installed skills in [agent-skills](https://github.com/shortwavlabs/agent-skills).
-2. Freeze the exact skill revision and record model/runtime configurations.
+1. **Complete:** integration and installation of all 24 skills were reported verified against [agent-skills revision `43fb6cf28cacc089f7037b8d0dc4774abe05bec4`](https://github.com/shortwavlabs/agent-skills/commit/43fb6cf28cacc089f7037b8d0dc4774abe05bec4) on 2026-12-19. The two new specialist skills have not been independently agent-qualified.
+2. **Freeze for Sprint 01:** use that exact 24-skill content revision in condition B. Verify the actual local runtime can access the intended skills, record model/runtime configurations, and document any differences in exposure before running. No skill edits during the pilot.
 3. Design and test the four original challenges, including known-good and deliberately defective solutions.
 4. Freeze the evaluation protocol and scoring before launching sessions.
 5. Run the pilot in fresh local sessions, independently review deliverables and publish sanitized summaries.
