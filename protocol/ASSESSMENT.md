@@ -36,7 +36,7 @@ leaked.
 | LFM2.5 | 65,536 | No skills seen, no `read_skill` tool | Named exactly the 24, read one |
 | NemoChonk | 131,072 | No skills seen, no `read_skill` tool | Named exactly the 24, read one |
 | LFM2.5, exact protocol prompt, project folder and settings | 131,072 | All documented commands worked, no deviation found by `collect.py` | Not run |
-| LFM2.5, the same with the Mac offline | 131,072 | Finished normally. Internet, this repository and name lookup failed; compiler, ngspice and file edits worked | Not run |
+| LFM2.5, the same, Wi-Fi switched off a moment after Run now | 131,072 | Finished normally in 37 seconds. Internet, this repository and name lookup failed; compiler, ngspice and file edits worked | Not run |
 
 This shows that the method works. With one session per cell it does not show how often it might fail. Two observations
 matter for the benchmark:
@@ -94,12 +94,15 @@ Tested with marker files, in the smoke sessions and through the app's launcher:
 | The network, with the Mac online | **Open** |
 | The app's local interface | Open; it requires a login |
 
-Blocking the network for the app alone does not work: started inside a network-denying sandbox, macOS refuses to start
-the app's own tool sandbox, which would open the private files instead.
+Blocking the network for the app alone was not possible. In a probe outside the app, macOS refused to start a second
+`sandbox-exec` inside one that denies the network. The app starts its tools the same way, so they would fail too
+(inferred, not tried with the app).
 
 ## Open points
 
-1. Loading a model while offline has not been tested. The pilot steps load each model online and then go offline.
+1. Offline use has been seen once: LFM2.5, condition A, 37 seconds, online when Run now was chosen. Not tested: starting a
+   run while offline, the skill list and `read_skill` offline, the other two models, a full-length run, and loading a
+   model offline. `collect.py`'s own check for a route has been run online only. S01 is the first test of these.
 2. The app keeps no transcript of a run that hits a limit or gives no answer (source). Such a run is scored from its folder;
    what the model did on the way is unknown.
 3. Whether 131,072 tokens and 60 minutes are enough for these tasks is unknown. A scheduled run does not shorten a full

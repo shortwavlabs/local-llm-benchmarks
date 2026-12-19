@@ -43,8 +43,8 @@ Other files are kept for the review and do not affect the score.
 | `transcript_saved` | `false` for an incomplete run: the app keeps none, so `tool_calls`, `tool_errors`, `skills_read` and `to_review` are `null` |
 | `tool_calls`, `tool_errors`, `skills_read` | What the model used |
 | `tokens` | `prompt_evaluated` counts the prompt tokens processed, without those reused from the cache. `null` when the log had no usable lines |
-| `peak_resident_gib` | Highest resident memory of the model server, mapped weights included |
-| `online_samples` | Samples during the run in which the Mac had a route to the internet; must be 0 |
+| `peak_resident_gib` | Highest resident memory of the model server, mapped weights included. `null` if the run was not watched |
+| `online_samples` | Samples during the run in which the Mac had a route to the internet; must be 0. `null` if not watched |
 | `server`, `software` | Model files, context, slots, sampling and speculative methods that the model server logged for this run; versions of the app and the server |
 | `to_review` | Signs of network use or of contact with benchmark material. A person decides what they mean |
 

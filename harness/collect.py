@@ -4,7 +4,7 @@
     collect.py watch WATCH.json                           while a session runs: sample the model server's memory and the network
     collect.py runs                                       list the app's latest runs with their ids
     collect.py save SESSION --run RUN_ID --private DIR    after it: file the submission, transcript and metrics
-               --watch WATCH.json [--interventions N] [--note TEXT]
+               [--watch WATCH.json] [--interventions N] [--note TEXT]
 
 save refuses a run that is not this session: another project, model, model file or task. Any other difference from the
 protocol is filed as a deviation. A run that timed out or gave no answer is filed as incomplete; the app keeps no
@@ -92,7 +92,8 @@ def deviations(run, want, condition, prompt, slot=None, server=None, folder=None
     }
     if slot:
         server = server or {}
-        expect["offline for the whole run"] = (bool(watched and watched["samples"]) and watched["online_samples"] == 0, True)
+        expect["watched from before it started"] = (bool(watched) and run["id"] in watched["runs"] and watched["since"] <= run["started_at"], True)
+        expect["samples with a route to the internet"] = (watched and watched["online_samples"], 0)
         expect["model file evidence in the server log"] = (bool(server.get("files")), True)
         task, given = folder / "TASK.md", ROOT / "tasks" / slot["task"] / "TASK.md"
         expect["TASK.md is as it was given"] = (task.is_file() and task.read_bytes() == given.read_bytes(), True)
@@ -204,11 +205,11 @@ def save(a):
     log = server_log(a.studio / "logs/llama-server", run["started_at"], run["finished_at"])
     if other := not_this_session(run, slot, log and log["server"], folder, environment):
         sys.exit(f"run {a.run} is not session {a.session}; nothing was changed\n  " + "\n  ".join(other))
-    watched = json.loads(a.watch.read_text())
+    watched = json.loads(a.watch.read_text()) if a.watch else None
     wrong = deviations(run, want, slot["condition"], want["prompt"], slot, log and log["server"], folder, watched)
     blind = "X" + secrets.token_hex(3)  # reviewers see this name, never the model or the condition
     record = {"schema": "llm-bench-run/2", **slot, "run_id": run["id"], "submission": blind, "software": software(), "deviations": wrong, "interventions": a.interventions, "note": a.note,
-              **summarize(run, messages, log, watched), "online_samples": watched["online_samples"], "deliverable_last_written_minutes": last_written(folder, slot["task"], run["started_at"])}
+              **summarize(run, messages, log, watched), "online_samples": watched and watched["online_samples"], "deliverable_last_written_minutes": last_written(folder, slot["task"], run["started_at"])}
     shutil.copytree(folder, a.private / "submissions" / blind, symlinks=True, ignore=shutil.ignore_patterns("unsloth-tmp", ".unsloth-packages"))
     raw.parent.mkdir(exist_ok=True)
     raw.write_text(json.dumps({"run": run, "messages": messages}, indent=1))
@@ -241,24 +242,25 @@ def online():
 
 def watch(a):
     """Resident memory includes the mapped model file, which the usual footprint figure leaves out."""
-    db, peak, samples, connected, seen = a.studio / "studio.db", 0, 0, 0, False
+    db, peak, samples, connected, seen = a.studio / "studio.db", 0, 0, 0, []
+    since = int(time.time() * 1000)
     if online():
         print("WARNING: this Mac is online. Sessions run offline: switch Wi-Fi off before Run now.", file=sys.stderr)
     while True:
         with contextlib.closing(database(db)) as c:
-            busy = c.execute("SELECT count(*) FROM scheduled_task_runs WHERE status IN ('queued', 'running')").fetchone()[0]
+            busy = [r[0] for r in c.execute("SELECT id FROM scheduled_task_runs WHERE status IN ('queued', 'running')")]
         if seen and not busy:
             break
         if not busy:
             time.sleep(1)
             continue
-        seen, samples, connected = True, samples + 1, connected + online()
+        seen, samples, connected = seen + [r for r in busy if r not in seen], samples + 1, connected + online()
         for line in subprocess.run(["ps", "-axo", "rss=,comm="], capture_output=True, text=True).stdout.splitlines():
             rss, name = line.split(None, 1)
             if os.path.basename(name) == "llama-server":
                 peak = max(peak, int(rss))
         time.sleep(2)
-    a.file.write_text(json.dumps({"peak_resident_gib": round(peak / 2 ** 20, 2), "samples": samples, "online_samples": connected, "every_seconds": 2}) + "\n")
+    a.file.write_text(json.dumps({"runs": seen, "since": since, "peak_resident_gib": round(peak / 2 ** 20, 2), "samples": samples, "online_samples": connected, "every_seconds": 2}) + "\n")
     print(a.file.read_text(), end="")
 
 
@@ -273,7 +275,7 @@ def arguments(argv=None):
     v.add_argument("session")
     v.add_argument("--private", type=Path, required=True)
     v.add_argument("--run", required=True)
-    v.add_argument("--watch", type=Path, required=True)
+    v.add_argument("--watch", type=Path)
     v.add_argument("--interventions", type=int, default=0)
     v.add_argument("--note", default="")
     return p.parse_args(argv)

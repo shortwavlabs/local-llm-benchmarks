@@ -114,8 +114,9 @@ A session's tools can read and write its own folder only. The sandbox refuses th
 checkout and the skill folders. That was tested with the app's own launcher; `preflight.py` repeats the test.
 
 Sessions run offline, so they cannot fetch this public repository, its scorer or anything else. The app's sandbox does
-not block the network by itself, and blocking only the app from outside stops its sandbox from starting. The whole Mac is
-therefore offline, and `collect.py` reports a run as a deviation if the Mac had a route to the internet at any sample.
+not block the network by itself, and blocking only the app from outside is expected to stop its sandbox from starting (see [ASSESSMENT.md](ASSESSMENT.md)).
+The whole Mac is therefore offline. `collect.py` reports a deviation if the Mac had a route to the internet at any
+sample, or if nothing watched the run from before its start.
 
 Limits that remain:
 

@@ -52,13 +52,17 @@ date.
 
 ## For each session
 
-Start the watcher first. It warns if the Mac is still online:
+Start the watcher first. It warns if the Mac is still online. If it warns although Wi-Fi is off and no cable is
+connected, stop: a VPN may hold a route, and every session would be filed with a deviation.
 
 ```bash
 python3 harness/collect.py watch /tmp/S01.json
 ```
 
 In the app, put the pointer on the task's row and choose the arrow, Run now. Do not touch the app until the watcher ends.
+Starting a run offline has not been tested. If S01 does not start, or fails at once, stop and report it; do not go online
+to make it work.
+
 Then look up the run's id and file it:
 
 ```bash
@@ -69,7 +73,8 @@ python3 harness/collect.py runs
 python3 harness/collect.py save S01 --run RUN_ID --private PRIVATE --watch /tmp/S01.json
 ```
 
-It must print `0 deviations`. It refuses a run that belongs to another session. A run that hit a limit is filed as
+It must print `0 deviations`. It refuses a run that belongs to another session. A missing watch file, or
+one from another run, is a deviation. A run that hit a limit is filed as
 `incomplete` and is a valid result. Do not repeat a session because its result looks poor.
 
 Delete the scheduled task only after it is filed: the app deletes the run's record with it.

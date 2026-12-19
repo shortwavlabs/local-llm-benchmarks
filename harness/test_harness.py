@@ -24,7 +24,7 @@ BORN = 1_800_000_000
 
 
 class CollectTest(unittest.TestCase):
-    online = 0
+    watched = {"runs": ["r"], "since": BORN * 1000, "peak_resident_gib": 1.5, "samples": 9, "online_samples": 0}
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -73,8 +73,10 @@ class CollectTest(unittest.TestCase):
         os.utime(log, (BORN + 600, BORN + 600))
 
     def save(self):
-        argv = ["--studio", str(self.base / "studio"), "save", self.slot["session"], "--run", "r", "--private", str(self.base / "private"), "--watch", str(self.base / "watch.json")]
-        (self.base / "watch.json").write_text(json.dumps({"peak_resident_gib": 1.5, "samples": 9, "online_samples": self.online}))
+        argv = ["--studio", str(self.base / "studio"), "save", self.slot["session"], "--run", "r", "--private", str(self.base / "private")]
+        if self.watched:
+            argv += ["--watch", str(self.base / "watch.json")]
+        (self.base / "watch.json").write_text(json.dumps(self.watched))
         (self.base / "private").mkdir(exist_ok=True)
         (self.base / "repo").mkdir(exist_ok=True)
         real = collect.ROOT
@@ -134,10 +136,22 @@ class CollectTest(unittest.TestCase):
         self.app(weights="elsewhere.gguf")
         self.assertEqual({d.split(":")[0] for d in self.save()["deviations"]}, {"model file evidence in the server log", "TASK.md is as it was given"})
 
-    def test_an_online_run_is_a_deviation(self):
+    def watch_deviations(self, watched):
         self.app()
-        self.online = 1
-        self.assertEqual([d.split(":")[0] for d in self.save()["deviations"]], ["offline for the whole run"])
+        self.watched = watched
+        return [d.split(":")[0] for d in self.save()["deviations"]]
+
+    def test_an_online_run_is_a_deviation(self):
+        self.assertEqual(self.watch_deviations({**self.watched, "online_samples": 1}), ["samples with a route to the internet"])
+
+    def test_the_watch_file_of_another_run_is_a_deviation(self):
+        self.assertEqual(self.watch_deviations({**self.watched, "runs": ["another"]}), ["watched from before it started"])
+
+    def test_a_watcher_started_late_is_a_deviation(self):
+        self.assertEqual(self.watch_deviations({**self.watched, "since": (BORN + 61) * 1000}), ["watched from before it started"])
+
+    def test_an_unwatched_run_is_filed_with_deviations(self):
+        self.assertEqual(self.watch_deviations(None), ["watched from before it started", "samples with a route to the internet"])
 
     def test_a_run_that_timed_out_is_kept(self):
         """The app saves no chat for a failed run."""
@@ -157,8 +171,8 @@ class WatchTest(unittest.TestCase):
             states = iter(["succeeded", "running", "running", "running", "succeeded"])  # an old run, then this one
             connected = iter([False, False, True, False])  # before the run, then one sample each
             with contextlib.closing(sqlite3.connect(Path(tmp) / "studio.db")) as db:
-                db.execute("CREATE TABLE scheduled_task_runs (status)")
-                db.execute("INSERT INTO scheduled_task_runs VALUES (?)", (next(states),))
+                db.execute("CREATE TABLE scheduled_task_runs (id, status)")
+                db.execute("INSERT INTO scheduled_task_runs VALUES ('r', ?)", (next(states),))
                 db.commit()
 
                 def sleep(_):
@@ -167,7 +181,7 @@ class WatchTest(unittest.TestCase):
                 with mock.patch.object(collect.time, "sleep", sleep), mock.patch.object(collect, "online", lambda: next(connected)), contextlib.redirect_stdout(io.StringIO()):
                     collect.watch(collect.arguments(["--studio", tmp, "watch", f"{tmp}/out.json"]))
             got = json.loads((Path(tmp) / "out.json").read_text())
-        self.assertEqual((got["samples"], got["online_samples"]), (3, 1))
+        self.assertEqual((got["runs"], got["samples"], got["online_samples"]), (["r"], 3, 1))
 
 
 class RestTest(unittest.TestCase):
