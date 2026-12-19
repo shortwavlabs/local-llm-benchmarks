@@ -3,8 +3,7 @@
 Three local models, four engineering tasks, two skill conditions: 24 sessions, one per cell. This is an exploratory
 pilot. One session per cell cannot establish statistical significance or general model superiority.
 
-**Status: revision 2, proposed.** Revision 1 was approved and batch 1 ran with it. Revision 2 is for batch 2 and becomes
-binding when the owner approves it. [Revisions](#revisions) says what differs. The open points are in
+**Status: revision 2, approved for batch 2.** Batch 1 ran with revision 1. [Revisions](#revisions) says what differs. The open points are in
 [ASSESSMENT.md](ASSESSMENT.md).
 
 ## What is compared
@@ -143,7 +142,10 @@ Sessions that were already scored keep their scores and are marked.
 | Revision | Date | Digests | Used for |
 | --- | --- | --- | --- |
 | 1 | 2026-12-19, approved | `freeze.json`, at commit `09fc12a` | Batch 1, S01 to S06 |
-| 2 | 2026-12-19, **proposed** | `freeze-2.json` | Batch 2, S07 to S24 |
+| 2 | 2026-12-19, approved | `freeze-2.json` | Batch 2, S07 to S24 |
+
+The owner approved revision 2 on condition that three corrections to the collector were made and that the tests and both
+freeze checks passed. They did.
 
 **Revision 2** corrects the record of a session, not the benchmark:
 

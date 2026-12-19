@@ -49,7 +49,7 @@
   "harness/validate.py": "802e8b3de6a0025f216448ca454707db204092389dbf4b5b84121f70f94e9584",
   "harness/vdg01.py": "1c5a62cb50952c8372282a86ef2734e80343d004a3898832a999013d528f552c",
   "harness/vdg01_test.cpp": "2a98b91af7515f2dd39bdcb283afb7a41b8028cecbeaba55411f11e318f5078b",
-  "protocol/PROTOCOL.md": "2a46ba4f444d4e3fe82e8f5be30597fccb8550861f85edd1ea8f9f57af3db612",
+  "protocol/PROTOCOL.md": "4bfc65709bf0a8cceac6363b116add91b477bb34ed1cea03082be7cc0ffc644c",
   "protocol/PILOT.md": "c160cab6bb717c58fd894674a331208ab9460e01bd403c73047cff746e089ff5",
   "protocol/SCORING.md": "be4fee68a2750e57a4a8b36061b99b295124e6858a2a2e4af71f551e8835b3b4",
   "protocol/schedule.csv": "95f1411fdcb992468dfac1fceed576e4eda3f1dc075e44557aa2c2a845d4281e",
