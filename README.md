@@ -59,7 +59,7 @@ harness/           Scoring, validation, session, collection and preflight tools 
 results/           Sanitized, reviewed per-run summaries and comparisons
 ```
 
-Start with [protocol/PROTOCOL.md](protocol/PROTOCOL.md). What this machine and the app can and cannot do is in [protocol/ASSESSMENT.md](protocol/ASSESSMENT.md).
+Start with [protocol/PROTOCOL.md](protocol/PROTOCOL.md); the steps for the first six sessions are in [protocol/PILOT.md](protocol/PILOT.md). What this machine and the app can and cannot do is in [protocol/ASSESSMENT.md](protocol/ASSESSMENT.md).
 
 Try the tools without the private folder:
 

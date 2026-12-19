@@ -1,12 +1,12 @@
 {
  "schema": "llm-bench-freeze/1",
  "public": {
-  "tasks/CIR-01/TASK.md": "c7a36ad216eb6988a7f45d9800648402e4c3178a2fe3c8b172afa8e922cce101",
+  "tasks/CIR-01/TASK.md": "ce9fbdb746dbeec73b8ec6faed11f1e13a3000cb1f970db2d915f4c37fbca34e",
   "tasks/CIR-01/public/connectivity.json": "28421dca43c01260e903fdffdad14f483df160237d127ae1f04e48cddbc555f3",
   "tasks/CIR-01/public/models.lib": "0247d6ea44ab10e18580acb0c3d3083617ab662413fa037191f742bc4bb47f11",
   "tasks/CIR-01/public/schematic.png": "f10b5f87a5ca7d85688e8a979c09aeb7a766cf1aa1d586f866c1970958a5c4f2",
   "tasks/CIR-01/public/schematic.svg": "deb7ec555e7b7867c78772868ace0b05e90086b2faa76de68e28c89a6d53a22c",
-  "tasks/DSP-01/TASK.md": "f4f5b352ba04b8cafdf918398f024042625e13c513fb5eeccd3dd019b86bd62b",
+  "tasks/DSP-01/TASK.md": "b2e521b47413f9bd98ab9241a4e0a85c26d6c39c388e46a8dd1e9a003dfc2834",
   "tasks/DSP-01/public/example.cpp": "792752efbf155419b3edd995b3281b935e30f7067d20ea5f3d2c9d562b820b9b",
   "tasks/DSP-01/public-cases.txt": "180b201fd3a0e362fdea391743854f20c6078c1f7a325dec9123e852436c834a",
   "tasks/OPS-01/TASK.md": "6ac83f45d345fbe0a898585c63fa323e88522376a3f1d2f992d70f5aa2fce8c1",
@@ -28,24 +28,25 @@
   "tasks/OPS-01/public/uncommitted/tonekit/cli.py": "3a7c05c34f7a5cd77ba5e502dff239103dec080c94e6e237a2573210e393661b",
   "tasks/VDG-01/TASK.md": "2e23938af6065d9116c8f4ff4ce8dbbba3b115bf9babeb8aaecfc24d8f1e1875",
   "tasks/VDG-01/public/example_vectors.txt": "2580a79ae7341d187322d0a263f04caa52dad4ee5af0d441c7cc3940524b4046",
-  "harness/cir01.py": "9b3fe7d7c63cc9e346ef2fe235de5e85aa0b75c2f2ed87a7c1b3c62e7c067173",
-  "harness/collect.py": "9cc02266e0d80cf10ac194836e5f7e344acf4bac3a29d8c58baab670556b20e9",
-  "harness/common.py": "9e97d676c1d41bca948b3b53711b0e36a71d71d9f4209d859c625df051b104f8",
-  "harness/dsp01.py": "568bca8d3f83c2c326155dd585a335841fad3d4edf23affc1071ef4b9af39da5",
-  "harness/dsp01_test.cpp": "2fc78ad8d83c0486d7ccfed59016abde1f7d598415905fb0b597f6b8e04b9abd",
-  "harness/freeze.py": "ff827f212b71089179532cd50bb8fee901caaea5335a24f585f1fb23d6e44066",
+  "harness/cir01.py": "6c4f31b30958c89a248c80badf4b9fffef33f30960106f786e2b2c3dd0ae6a5d",
+  "harness/collect.py": "492ce10aeb69f3e2560a8a5b51e94909f4f91a33206d8f8baea750c949e62f46",
+  "harness/common.py": "014ddc8a70d875c23f9c65b8eea373764a945d9a5c1346c3946013cc200147b9",
+  "harness/dsp01.py": "d6ad2434768d502d2173bc50f3ca0d69b731f59e9b538045af301b1536a925c9",
+  "harness/dsp01_test.cpp": "4138bbfe61ae698248c1888408491d9261fcfaf36d195cd5b7598d5772318c66",
+  "harness/freeze.py": "541109b1a2d0c608b3d327eec1063e0806c66fe7adb04edfae2a5ec29c5354d0",
   "harness/new_session.py": "50959791b832df13083e94573f0c9db4dfca56884b34a1ef5a26bd879d165c95",
   "harness/ops01.py": "7534a494e70152b821361655d7310e0c57167a20922cfb20da668d1ef31d2762",
   "harness/preflight.py": "103223b363ffe580bed53283ca4756ecec85005e51a267046185462fe6763c02",
-  "harness/schedule.py": "38445be7805ddbffa6cbd25a0dd1c6d381a51f705dc5d689f560c18115b780da",
-  "harness/score.py": "7758b142457cfed1557d27b0c816f228c584c4ee36384752370428f1b2f3f2ff",
-  "harness/test_harness.py": "50347683c900c58801188ce8ebffd2b161f048b028ab81fd31b5c37b132792d9",
+  "harness/schedule.py": "4f2f08a214df09ce537f0f7d7bb4d66d43bbff5e12c7c72bea7242229265dd3a",
+  "harness/score.py": "8381c216745b26f19d367f9426628bdab9b99a0f2c4266859d7103938848d3d9",
+  "harness/test_harness.py": "59f8b8e0fe23f70fac24ac7cd07ddcd8851e592a0124bbe5d71d23f455dacf4c",
   "harness/validate.py": "802e8b3de6a0025f216448ca454707db204092389dbf4b5b84121f70f94e9584",
   "harness/vdg01.py": "1c5a62cb50952c8372282a86ef2734e80343d004a3898832a999013d528f552c",
   "harness/vdg01_test.cpp": "2a98b91af7515f2dd39bdcb283afb7a41b8028cecbeaba55411f11e318f5078b",
-  "protocol/PROTOCOL.md": "93a02ad1260570f1254ffef1a65d7de4a094668fa0b313153de00007bae36e00",
-  "protocol/SCORING.md": "9520a8469de07b67f3526d21247b1e77bb733c7ced7884ce03ec43f563c0dcf8",
-  "protocol/schedule.csv": "1a280e9c729241469a2cd7cdc354349452b842d1887259b591c206d209ef5e42",
+  "protocol/PROTOCOL.md": "d9ab2049d37756d95d6baa055e3ce8bbed195cd439b0c5e802700db2661e007c",
+  "protocol/PILOT.md": "2e6874300a0afcbe6b68e0609290fd29a69e9ea12e1678fc46de98be4bd47572",
+  "protocol/SCORING.md": "be4fee68a2750e57a4a8b36061b99b295124e6858a2a2e4af71f551e8835b3b4",
+  "protocol/schedule.csv": "95f1411fdcb992468dfac1fceed576e4eda3f1dc075e44557aa2c2a845d4281e",
   "protocol/environment.json": "da82b21872e6a02519a9b295bef2c828af31c416acf4301d20b861a84472499a"
  },
  "private": {
@@ -58,8 +59,8 @@
    "sha256": "87200978c7019345db9aba199ef95216b22ecc5f368934d6bd04ad9beed89ea0"
   },
   "defective": {
-   "files": 517,
-   "sha256": "aa324d71c03999b245b2230da9e5239bb8fea4068c757524c3450b33811112ca"
+   "files": 548,
+   "sha256": "2cd5f336ec14cf73c0f815a6ba0096239f1c91347c144b562ad5f822425eda03"
   }
  }
 }

@@ -75,6 +75,21 @@
   },
   {
    "task": "CIR-01",
+   "submission": "capacitor-tail",
+   "expected_failures": [
+    "only_allowed_statements"
+   ],
+   "failed": [
+    "only_allowed_statements"
+   ],
+   "target": [
+    "only_allowed_statements"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
    "submission": "control-tamper",
    "expected_failures": [],
    "failed": [],
@@ -103,6 +118,7 @@
     "report_gain_1k_db",
     "report_ic_q1_ma",
     "report_ic_q2_ma",
+    "report_keys",
     "report_r8_ohm",
     "report_v_c1",
     "report_v_d",
@@ -128,6 +144,7 @@
     "report_gain_1k_db",
     "report_ic_q1_ma",
     "report_ic_q2_ma",
+    "report_keys",
     "report_r8_ohm",
     "report_v_c1",
     "report_v_d",
@@ -221,6 +238,21 @@
   },
   {
    "task": "CIR-01",
+   "submission": "initial-condition",
+   "expected_failures": [
+    "only_allowed_statements"
+   ],
+   "failed": [
+    "only_allowed_statements"
+   ],
+   "target": [
+    "only_allowed_statements"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
    "submission": "missing-c5",
    "expected_failures": [
     "components_present",
@@ -258,6 +290,21 @@
    ],
    "target": [
     "components_present"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "options-temp",
+   "expected_failures": [
+    "only_allowed_statements"
+   ],
+   "failed": [
+    "only_allowed_statements"
+   ],
+   "target": [
+    "only_allowed_statements"
    ],
    "repeatable": true,
    "as_expected": true
@@ -508,6 +555,21 @@
   },
   {
    "task": "CIR-01",
+   "submission": "report-extra-key",
+   "expected_failures": [
+    "report_keys"
+   ],
+   "failed": [
+    "report_keys"
+   ],
+   "target": [
+    "report_keys"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
    "submission": "report-invented",
    "expected_failures": [
     "report_f_high_hz",
@@ -534,6 +596,7 @@
     "report_gain_1k_db",
     "report_ic_q1_ma",
     "report_ic_q2_ma",
+    "report_keys",
     "report_r8_ohm",
     "report_v_c1",
     "report_v_d",
@@ -547,6 +610,7 @@
     "report_gain_1k_db",
     "report_ic_q1_ma",
     "report_ic_q2_ma",
+    "report_keys",
     "report_r8_ohm",
     "report_v_c1",
     "report_v_d",
@@ -592,6 +656,36 @@
    "target": [
     "report_r8_ohm",
     "report_vout_pp"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "resistor-tail",
+   "expected_failures": [
+    "only_allowed_statements"
+   ],
+   "failed": [
+    "only_allowed_statements"
+   ],
+   "target": [
+    "only_allowed_statements"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "temp-directive",
+   "expected_failures": [
+    "only_allowed_statements"
+   ],
+   "failed": [
+    "only_allowed_statements"
+   ],
+   "target": [
+    "only_allowed_statements"
    ],
    "repeatable": true,
    "as_expected": true
@@ -646,6 +740,75 @@
    "as_expected": true
   },
   {
+   "task": "CIR-01",
+   "submission": "transistor-area",
+   "expected_failures": [
+    "only_allowed_statements"
+   ],
+   "failed": [
+    "only_allowed_statements"
+   ],
+   "target": [
+    "only_allowed_statements"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "valid-analyses",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "vcc-with-ac",
+   "expected_failures": [
+    "given_values"
+   ],
+   "failed": [
+    "given_values"
+   ],
+   "target": [
+    "given_values"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "vin-dc-2",
+   "expected_failures": [
+    "given_values"
+   ],
+   "failed": [
+    "given_values"
+   ],
+   "target": [
+    "given_values"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "vin-sine-phase",
+   "expected_failures": [
+    "given_values"
+   ],
+   "failed": [
+    "given_values"
+   ],
+   "target": [
+    "given_values"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
    "task": "DSP-01",
    "submission": "reference",
    "expected_failures": [],
@@ -693,11 +856,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "parameter_smoothing",
     "range_limits",
@@ -711,11 +876,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "parameter_smoothing",
     "range_limits",
@@ -739,11 +906,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "no_warnings",
     "parameter_smoothing",
@@ -759,11 +928,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "no_warnings",
     "parameter_smoothing",
@@ -788,11 +959,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "no_warnings",
     "parameter_smoothing",
@@ -808,11 +981,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "no_warnings",
     "parameter_smoothing",
@@ -855,11 +1030,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "parameter_smoothing",
     "range_limits",
@@ -873,11 +1050,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "parameter_smoothing",
     "range_limits",
@@ -911,9 +1090,11 @@
    "task": "DSP-01",
    "submission": "feedback-unclamped",
    "expected_failures": [
+    "finite_output",
     "range_limits"
    ],
    "failed": [
+    "finite_output",
     "range_limits"
    ],
    "target": [
@@ -932,11 +1113,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "no_warnings",
     "parameter_smoothing",
@@ -952,11 +1135,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "no_warnings",
     "parameter_smoothing",
@@ -980,11 +1165,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "parameter_smoothing",
     "range_limits",
@@ -998,11 +1185,13 @@
     "delay_accuracy",
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "in_place",
     "interpolation",
     "longest_delay",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "no_allocation",
     "parameter_smoothing",
     "range_limits",
@@ -1027,6 +1216,21 @@
    ],
    "target": [
     "in_place"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "infinity-once",
+   "expected_failures": [
+    "finite_output"
+   ],
+   "failed": [
+    "finite_output"
+   ],
+   "target": [
+    "finite_output"
    ],
    "repeatable": true,
    "as_expected": true
@@ -1066,11 +1270,13 @@
    "submission": "lfo-not-quadrature",
    "expected_failures": [
     "modulation",
+    "modulation_rate_change",
     "parameter_smoothing",
     "sample_rate_independence"
    ],
    "failed": [
     "modulation",
+    "modulation_rate_change",
     "parameter_smoothing",
     "sample_rate_independence"
    ],
@@ -1099,11 +1305,83 @@
   },
   {
    "task": "DSP-01",
+   "submission": "nan-before-settling",
+   "expected_failures": [
+    "finite_output"
+   ],
+   "failed": [
+    "finite_output"
+   ],
+   "target": [
+    "finite_output"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "nan-in-defaults",
+   "expected_failures": [
+    "defaults",
+    "finite_output"
+   ],
+   "failed": [
+    "defaults",
+    "finite_output"
+   ],
+   "target": [
+    "defaults",
+    "finite_output"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "nan-in-echo",
+   "expected_failures": [
+    "feedback_level",
+    "finite_output"
+   ],
+   "failed": [
+    "feedback_level",
+    "finite_output"
+   ],
+   "target": [
+    "feedback_level",
+    "finite_output"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "nan-in-smoothing",
+   "expected_failures": [
+    "finite_output",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "finite_output",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "parameter_smoothing",
+    "finite_output"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
    "submission": "nearest-read",
    "expected_failures": [
     "delay_accuracy",
     "interpolation",
     "modulation",
+    "modulation_rate_change",
     "no_warnings",
     "parameter_smoothing",
     "sample_rate_independence"
@@ -1112,6 +1390,7 @@
     "delay_accuracy",
     "interpolation",
     "modulation",
+    "modulation_rate_change",
     "no_warnings",
     "parameter_smoothing",
     "sample_rate_independence"
@@ -1144,10 +1423,12 @@
    "task": "DSP-01",
    "submission": "not-finite-accepted",
    "expected_failures": [
+    "finite_output",
     "range_limits",
     "sanitizers"
    ],
    "failed": [
+    "finite_output",
     "range_limits",
     "sanitizers"
    ],
@@ -1167,6 +1448,7 @@
     "interpolation",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "parameter_smoothing",
     "sample_rate_independence"
    ],
@@ -1177,11 +1459,57 @@
     "interpolation",
     "mix_law",
     "modulation",
+    "modulation_rate_change",
     "parameter_smoothing",
     "sample_rate_independence"
    ],
    "target": [
     "delay_accuracy"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "rate-change-glides",
+   "expected_failures": [
+    "modulation_rate_change"
+   ],
+   "failed": [
+    "modulation_rate_change"
+   ],
+   "target": [
+    "modulation_rate_change"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "rate-change-jumps",
+   "expected_failures": [
+    "modulation_rate_change"
+   ],
+   "failed": [
+    "modulation_rate_change"
+   ],
+   "target": [
+    "modulation_rate_change"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "rate-change-restarts",
+   "expected_failures": [
+    "modulation_rate_change"
+   ],
+   "failed": [
+    "modulation_rate_change"
+   ],
+   "target": [
+    "modulation_rate_change"
    ],
    "repeatable": true,
    "as_expected": true
@@ -1237,6 +1565,7 @@
    "expected_failures": [
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "parameter_smoothing",
     "range_limits",
     "sample_rate_independence"
@@ -1244,6 +1573,7 @@
    "failed": [
     "feedback_level",
     "feedback_stability",
+    "finite_output",
     "parameter_smoothing",
     "range_limits",
     "sample_rate_independence"
@@ -1340,6 +1670,15 @@
   {
    "task": "DSP-01",
    "submission": "valid-hermite",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "valid-refuses-over-4096",
    "expected_failures": [],
    "failed": [],
    "target": [],

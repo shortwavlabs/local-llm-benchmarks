@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC = ("tasks", "harness", "protocol/PROTOCOL.md", "protocol/SCORING.md", "protocol/schedule.csv", "protocol/environment.json")
+PUBLIC = ("tasks", "harness", "protocol/PROTOCOL.md", "protocol/PILOT.md", "protocol/SCORING.md", "protocol/schedule.csv", "protocol/environment.json")
 PRIVATE = ("references", "vectors", "defective")
 
 

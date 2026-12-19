@@ -32,15 +32,20 @@ Other files are kept for the review and do not affect the score.
 
 | Field | Meaning |
 | --- | --- |
-| `session`, `round`, `model`, `task`, `condition` | From `protocol/schedule.csv` |
+| `session`, `batch`, `model`, `task`, `condition` | From `protocol/schedule.csv` |
 | `submission` | Anonymous name. Remove it from the copy a reviewer sees |
 | `deviations` | Settings that differ from the protocol; must be empty |
 | `interventions`, `note` | Human actions, counted and described |
-| `status`, `error`, `minutes` | How the run ended and how long it took |
+| `run_id` | The app's id of the run |
+| `outcome`, `error` | `complete`, or `incomplete` for a run that hit a limit or gave no answer, with the app's reason |
+| `session_minutes` | From start to end of the run |
+| `deliverable_last_written_minutes` | When the deliverable got its final content. `null` when a part is missing or was never touched |
+| `transcript_saved` | `false` for an incomplete run: the app keeps none, so `tool_calls`, `tool_errors`, `skills_read` and `to_review` are `null` |
 | `tool_calls`, `tool_errors`, `skills_read` | What the model used |
 | `tokens` | `prompt_evaluated` counts the prompt tokens processed, without those reused from the cache. `null` when the log had no usable lines |
-| `peak_resident_gib` | Highest resident memory of the model server, mapped weights included. `null` when it was not sampled |
-| `server`, `software` | Context, slots, sampling and speculative methods that the model server logged for this run; versions of the app and the server |
+| `peak_resident_gib` | Highest resident memory of the model server, mapped weights included |
+| `online_samples` | Samples during the run in which the Mac had a route to the internet; must be 0 |
+| `server`, `software` | Model files, context, slots, sampling and speculative methods that the model server logged for this run; versions of the app and the server |
 | `to_review` | Signs of network use or of contact with benchmark material. A person decides what they mean |
 
 A missing measurement stays `null`. Do not estimate it.
@@ -51,7 +56,7 @@ A missing measurement stays `null`. Do not estimate it.
 
 | Task | Identity |
 | --- | --- |
-| CIR-01 | `3db4a7b8228b67ab75799572b619c8c3617df81150b7cf754ba8dc6b8eab2e90` |
-| DSP-01 | `13c395f98f321a3d6dfff21d225500bf10aeafdacd4aa00859593b234fa52b0f` |
+| CIR-01 | `5d8eaa6540b26217691969ba492edca20368714d70a680242b3d22f47b3d79e2` |
+| DSP-01 | `6ccf7c21d59fa944283a548a92892787689332edb6f7bbe9d478d6a0730a4a7f` |
 | VDG-01 | `fa7304b61bf1e92da7e31e63e711fe4d11407c40cd429b24d991a3afbca6c470` |
 | OPS-01 | `4510b26ffc50c1f650cb03e6209c28281a2ca686e3e8214b7875bbc190081ead` |

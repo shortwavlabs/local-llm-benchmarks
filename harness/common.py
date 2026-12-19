@@ -21,16 +21,26 @@ class Checks:
         self.items.append({"group": group, "check": name, "passed": bool(passed), "detail": str(detail)})
         return bool(passed)
 
-    def report(self, task):
+    def report(self, task, exclude=None):
+        """exclude is {check: reason} for checks that depend on a tool the session did not have."""
+        exclude = exclude or {}
+        if unknown := set(exclude) - {c["check"] for c in self.items}:
+            raise ValueError(f"no such checks: {sorted(unknown)}")
+        counted = [c for c in self.items if c["check"] not in exclude]
+        correct = [c for c in counted if c["group"] in CORRECT]
+        verified = bool(correct) and all(c["passed"] for c in correct)
+        if verified and len(correct) < sum(c["group"] in CORRECT for c in self.items):
+            verified = None  # everything that could be judged passed, but not everything could be judged
         groups = {}
-        for c in self.items:
+        for c in counted:
             g = groups.setdefault(c["group"], [0, 0])
             g[0] += c["passed"]
             g[1] += 1
         return {
             "schema": "llm-bench-score/1",
             "task": task,
-            "verified_solution": bool(self.items) and all(c["passed"] for c in self.items if c["group"] in CORRECT),
+            "verified_solution": verified,
+            "excluded": exclude,
             "groups": {k: {"passed": v[0], "total": v[1]} for k, v in groups.items()},
             "checks": self.items,
         }

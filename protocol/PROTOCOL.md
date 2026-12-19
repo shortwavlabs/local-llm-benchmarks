@@ -17,6 +17,11 @@ in [ASSESSMENT.md](ASSESSMENT.md).
 Condition B makes the skills available. It does not tell the model to use them, and no prompt names one. Which skills a
 session read is recorded and reported beside its result.
 
+**What the comparison measures** is the app's way of offering these skills: a short list, mostly of names, and a tool that
+reads their files. It is not the full skills framework, whose scripts cannot run in a session. The three models also differ
+in precision and sampling. Compare a model with itself across the two conditions first; a comparison between models is
+one of these particular files and settings.
+
 ## How a session runs
 
 Sessions run in the Unsloth desktop app as **scheduled tasks started with Run now**. A task run starts a chat with no
@@ -29,6 +34,7 @@ skill switches and the installed skills are not touched.
 | Skills | A: off. B: "chosen", exactly the 24 names in `environment.json` |
 | Tools | Code only (Python, Terminal, file edits, image view). Web search off, computer use off, no MCP servers |
 | Access and sandbox | Sandboxed, High |
+| Network | Off: the Mac is offline from before Run now until the run has ended |
 | Tool-call limit and time limit | 200 calls, 60 minutes |
 | Continued chat | None |
 | Working folder | The `sandbox` folder of the session's own project, which the app creates |
@@ -46,14 +52,17 @@ app turns on: Qwen4 and NemoChonk use speculative decoding with a draft and LFM2
 speeds describe these configurations, not the models alone.
 
 `run.json` records the context, slots, sampling and speculative methods that the model server logged for the run, and the
-versions of the app and the server. `collect.py` compares the task's settings, the project, the context, the slots and the
+versions of the app and the server. `collect.py` compares the task's settings, the network, the context, the slots and the
 sampling with this table and reports every difference as a deviation.
 
 ## Order
 
 `schedule.csv` fixes it. Each pair of sessions that is compared, the same model and task with and without skills, runs
-back to back on a model that is already loaded. Condition A runs first in half of the pairs. The order of the models
-rotates between rounds.
+back to back on a model that is already loaded. Condition A runs first in half of the pairs.
+
+**Batch 1 is the pilot: the six CIR-01 sessions, S01 to S06**, all three models on the same task.
+[PILOT.md](PILOT.md) has the steps. Stop after it for a review of the method before batch 2. The three pairs kept the A/B
+order that the balanced plan gave them, so A runs first in one of these three; the half and half holds over all twelve.
 
 ## Before the first session
 
@@ -75,11 +84,14 @@ rotates between rounds.
    model hub, stay on "On Device": "Discover" downloads.
 4. Create a scheduled task with the settings above. Choose the project under Advanced: the menu starts at "None" and lists
    every session.
-5. In a terminal, start `python3 harness/collect.py watch MEMORY.json`. Then choose Run now, the arrow that appears when
+5. Switch Wi-Fi off and unplug any network cable. In a terminal, start `python3 harness/collect.py watch WATCH.json`,
+   which records memory and whether the Mac had a route to the internet. Then choose Run now, the arrow that appears when
    the pointer is on the task's row. Do nothing else with the app until the run has finished.
-6. `python3 harness/collect.py save S01 --private PRIVATE --memory MEMORY.json`. It files the submission
+6. `python3 harness/collect.py runs` lists the runs with their ids. Then
+   `python3 harness/collect.py save S01 --run RUN_ID --private PRIVATE --watch WATCH.json`. It files the submission
    under an anonymous name, the transcript in `PRIVATE`, and the figures in `results/S01/run.json`. It lists every
-   setting that deviates from this protocol.
+   setting that deviates from this protocol. It refuses a run whose project, model, model file or task is not that of the
+   session.
 7. Only after step 6, delete the scheduled task: the app deletes the run's record with it. A task that stays would run
    again by itself the next day.
 
@@ -90,7 +102,8 @@ There is one attempt per session. The evaluator does not answer questions, appro
 | Event | Rule |
 | --- | --- |
 | The run ends by itself, however early | It is the result |
-| Time, tool-call or context limit reached | Score what is in the folder; record the limit |
+| A limit is reached, or the model gives no answer | File it. It is recorded as `incomplete`, and what is in the folder is scored. The app saves no transcript of such a run, so tool use is unknown |
+| A tool turns out to be unavailable | See "Limitations are not faults" in [SCORING.md](SCORING.md) |
 | The app, the model server or the Mac fails | Discard, record it, and run that session again once from a new folder |
 | A setting deviated | The owner decides whether to repeat it, before the score is seen |
 | Any human action that affects the session | Count it with `--interventions` and describe it with `--note` |
@@ -100,13 +113,16 @@ There is one attempt per session. The evaluator does not answer questions, appro
 A session's tools can read and write its own folder only. The sandbox refuses the private folder, other sessions, this
 checkout and the skill folders. That was tested with the app's own launcher; `preflight.py` repeats the test.
 
-It is **not** a blind evaluation in the strict sense:
+Sessions run offline, so they cannot fetch this public repository, its scorer or anything else. The app's sandbox does
+not block the network by itself, and blocking only the app from outside stops its sandbox from starting. The whole Mac is
+therefore offline, and `collect.py` reports a run as a deviation if the Mac had a route to the internet at any sample.
 
-- **The network is open.** The app's sandbox does not restrict it. A session could fetch this public repository, with
-  the scorer and the public cases, or anything else. `collect.py` counts commands that name a network tool, and the
-  evaluator reads those commands. A session that fetched benchmark material is reported as exposed, not scored as clean.
-- **The app's local interface is reachable** from the sandbox. It requires a login.
-- Reference solutions, hidden cases and defective submissions are not public; `freeze.json` holds their digests.
+Limits that remain:
+
+- The models may have seen public audio and circuit material in training. The tasks are original, so not these tasks.
+- The app's local interface is reachable from the sandbox. It requires a login.
+- A session that did run online is reported as network-accessible, not as blind, and its commands are read for contact
+  with benchmark material.
 
 ## Review and publication
 

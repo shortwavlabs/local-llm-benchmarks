@@ -35,9 +35,18 @@ static void apply(Delay& d, const Params& p) {
     d.setDelayMs(float(p.left), float(p.right)); d.setFeedback(float(p.feedback));
     d.setModulation(float(p.rate), float(p.depth)); d.setMix(float(p.mix));
 }
+// Every output sample of every test passes through here or through render(), wherever the test itself looks.
+static long gNotFinite = 0;
+static void countNotFinite(const Vec& l, const Vec& r, size_t from, size_t to) {
+    for (size_t i = from; i < to; i++) gNotFinite += !std::isfinite(l[i]) + !std::isfinite(r[i]);
+}
+// std::max ignores a NaN, so every worst-case search uses this: an error that is not finite is the largest error.
+static void keepWorst(double& worst, double error) { worst = std::isfinite(error) ? std::max(worst, std::abs(error)) : 1e9; }
+
 static void run(Delay& d, const Vec& l, const Vec& r, Vec& ol, Vec& orr, size_t from, size_t to, int block = 512) {
     for (size_t i = from; i < to; i += size_t(block))
         d.process(&l[i], &r[i], &ol[i], &orr[i], int(std::min(size_t(block), to - i)));
+    countNotFinite(ol, orr, from, to);
 }
 
 static std::map<std::string, std::pair<bool, std::string>> results;
@@ -70,9 +79,9 @@ static ToneError tone(double fs, const Params& p0, double cyclesPerSample, size_
         const std::complex<double> z(out[size_t(c)][i], out[size_t(c) + 2][i]);
         const double ph = kTwoPi * std::fmod(cyclesPerSample * (double(i) - expected(i, c)), 1.0);
         const double err = std::arg(z * std::polar(1.0, -ph)) / (kTwoPi * cyclesPerSample);
-        if (!std::isfinite(err)) return {1e9, 1e9};
-        e.samples = std::max(e.samples, std::abs(err));
-        e.dB = std::max(e.dB, std::abs(20 * std::log10(std::abs(z) + 1e-12)));
+        keepWorst(e.samples, err);
+        keepWorst(e.dB, 20 * std::log10(std::abs(z) + 1e-12));
+        if (e.samples >= 1e9 || e.dB >= 1e9) return {1e9, 1e9};
     }
     return e;
 }
@@ -126,7 +135,7 @@ static void smoothing(const std::string& name, double fs) {
         Vec x(n, 1.0f), l(n), r(n);
         run(d, x, x, l, r, 0, at); d.setMix(0.8f); run(d, x, x, l, r, at, n);
         double worst = 0;
-        for (size_t i = at; i < n; i++) worst = std::max(worst, std::abs(l[i] - (1 - glide(0, double(0.8f), i - at + 1))));
+        for (size_t i = at; i < n; i++) keepWorst(worst, l[i] - (1 - glide(0, double(0.8f), i - at + 1)));
         check(name, worst <= 0.002, worst, "mix_error");
     }
     {   // feedback: constant input 1, so one delay after the change the wet output is 1 + feedback
@@ -136,9 +145,23 @@ static void smoothing(const std::string& name, double fs) {
         const size_t D = size_t(std::lround(0.2 * fs));
         double worst = 0;
         for (size_t i = at + D + 2; i < std::min(n, at + 2 * D - 2); i++)
-            worst = std::max(worst, std::abs(l[i] - (1 + glide(0, 0.5, i - D - at + 1))));
+            keepWorst(worst, l[i] - (1 + glide(0, 0.5, i - D - at + 1)));
         check(name, worst <= 0.002, worst, "feedback_error");
     }
+}
+
+// The rate changes at once and the phase goes on from where it was: the law after the change starts at the old phase.
+static void rateChange(double before, double after) {
+    const double fs = 48000, r0 = double(float(before)), r1 = double(float(after));
+    const size_t at = 43008, n = 96000;
+    Params a; a.left = 60; a.right = 45; a.depth = 8; a.rate = before;
+    Params b = a; b.rate = after;
+    const auto law = [&](size_t i, int c) {
+        const double phase = i < at ? r0 / fs * double(i) : r0 / fs * double(at) + r1 / fs * double(i - at);
+        return ((c ? 45.0 : 60.0) + 8.0 * std::sin(kTwoPi * std::fmod(phase + (c ? 0.25 : 0.0), 1.0))) * fs / 1000;
+    };
+    const ToneError e = tone(fs, a, 1.0 / 96, n, 3600, law, at, &b);
+    check("modulation_rate_change", e.samples <= 0.25, e.samples, "delay_error_samples");
 }
 
 static int randomBlock(std::mt19937& g) {
@@ -157,13 +180,11 @@ static void render(const Params& p, double fs, Vec& l, Vec& r, int block, bool i
         i += size_t(n);
     }
     l = inPlace ? a : ol; r = inPlace ? b : orr;
+    countNotFinite(l, r, 0, l.size());
 }
 static double difference(const Vec& a, const Vec& b) {
     double w = 0;
-    for (size_t i = 0; i < a.size(); i++) {
-        const double e = std::abs(double(a[i]) - b[i]);
-        w = std::isfinite(e) ? std::max(w, e) : 1e9;
-    }
+    for (size_t i = 0; i < a.size(); i++) keepWorst(w, double(a[i]) - b[i]);
     return w;
 }
 static Vec noise(size_t n, unsigned seed) {
@@ -178,7 +199,7 @@ static void echoes(double ms, double fb) {
     Vec l(D * 22, 0.0f); l[0] = 1; Vec r = l;
     render(p, 48000, l, r, 256);
     double worst = 0;
-    for (int k = 1; k <= 20; k++) worst = std::max(worst, std::abs(l[D * size_t(k)] / std::pow(fb, k - 1) - 1));
+    for (int k = 1; k <= 20; k++) keepWorst(worst, l[D * size_t(k)] / std::pow(fb, k - 1) - 1);
     check("feedback_level", worst <= 0.01, worst, "relative_error");
 }
 
@@ -189,9 +210,8 @@ static void stability(const Params& p, unsigned seed) {
     render(p, 48000, l, r, 512);
     double peak = 0, end = 0;
     for (size_t i = 0; i < n; i++) for (float y : {l[i], r[i]}) {
-        const double a = std::isfinite(y) ? std::abs(double(y)) : 1e9;
-        peak = std::max(peak, a);
-        if (i > n - 4800) end = std::max(end, a);
+        keepWorst(peak, double(y));
+        if (i > n - 4800) keepWorst(end, double(y));
     }
     check("feedback_stability", peak <= 21, peak, "peak");
     check("feedback_stability", end <= 0.02, end, "tail_after_12_s");
@@ -227,8 +247,8 @@ static void boundaries(unsigned seed) {
     Delay w; w.prepare(48000); run(w, nl, nr, o.first, o.second, 0, N);
     double e = 0;
     for (size_t i = 0; i < N; i++) {
-        e = std::max(e, std::abs(double(o.first[i]) - (i < 14400 ? 0 : nl[i - 14400])));
-        e = std::max(e, std::abs(double(o.second[i]) - (i < 14400 ? 0 : nr[i - 14400])));
+        keepWorst(e, double(o.first[i]) - (i < 14400 ? 0 : nl[i - 14400]));
+        keepWorst(e, double(o.second[i]) - (i < 14400 ? 0 : nr[i - 14400]));
     }
     check("defaults", e <= 0.001, e, "max_error");
 
@@ -246,11 +266,11 @@ static void boundaries(unsigned seed) {
     Params m = p; m.mix = 0;
     d = apart(rendered(m, 512), {nl, nr}); check("mix_law", d <= 1e-6, d, "dry_error");
     const auto mixed = rendered({10, 10, 0, 0, 0, 0.25}, 512); e = 0;
-    for (size_t i = 480; i < N; i++) e = std::max(e, std::abs(mixed.first[i] - (0.75 * nl[i] + 0.25 * nl[i - 480])));
+    for (size_t i = 480; i < N; i++) keepWorst(e, mixed.first[i] - (0.75 * nl[i] + 0.25 * nl[i - 480]));
     check("mix_law", e <= 0.001, e, "mixed_error");
 
     Vec fl = noise(400000, seed + 4), fr = fl; render({1000, 1, 0.95, 10, 10, 1}, 192000, fl, fr, 4096); e = 0;
-    for (float y : fl) e = std::isfinite(y) ? std::max(e, std::abs(double(y))) : 1e9;
+    for (float y : fl) keepWorst(e, double(y));
     check("longest_delay", e > 0.5 && e < 21, e, "peak");
 }
 
@@ -281,6 +301,7 @@ int main() {
         } else { std::fprintf(stderr, "unknown case %s\n", kind.c_str()); return 3; }
     }
     smoothing("parameter_smoothing", 48000);
+    rateChange(1.3, 4.1); rateChange(3.7, 0);
     boundaries(seed);
 #ifdef COUNTS_ALLOCATIONS
     {
@@ -289,13 +310,15 @@ int main() {
         void* volatile probe = std::malloc(64); std::free(probe);
         const long seen = gEvents.exchange(0);
         d.setDelayMs(900, 2); d.setFeedback(0.5f); d.setModulation(3, 4); d.setMix(0.5f);
-        d.process(l.data(), r.data(), l.data(), r.data(), 8192); d.process(l.data(), r.data(), l.data(), r.data(), 1);
+        d.process(l.data(), r.data(), l.data(), r.data(), 4096); d.process(&l[4096], &r[4096], &l[4096], &r[4096], 4096);
+        d.process(l.data(), r.data(), l.data(), r.data(), 1);
         d.reset(); d.process(l.data(), r.data(), l.data(), r.data(), 64);
         malloc_logger = nullptr;
         check("no_allocation", seen >= 2, double(seen), "counter_self_test");
         check("no_allocation", gEvents == 0, double(gEvents), "events");
     }
 #endif
+    check("finite_output", gNotFinite == 0, double(gNotFinite), "samples_not_finite");
     for (const auto& [name, r] : results) std::printf("%s CHECK %s %s %s\n", token.c_str(), name.c_str(), r.first ? "PASS" : "FAIL", r.second.c_str());
     std::printf("%s DONE\n", token.c_str());
 }

@@ -6,8 +6,8 @@ from pathlib import Path
 from common import evaluate, run, tail
 
 HERE = Path(__file__).resolve().parent
-NUMERICAL = ["delay_accuracy", "interpolation", "modulation", "parameter_smoothing", "feedback_level", "sample_rate_independence", "mix_law"]
-FUNCTIONAL = ["feedback_stability", "block_size_independence", "in_place", "reset", "defaults", "range_limits", "longest_delay", "no_allocation"]
+NUMERICAL = ["delay_accuracy", "interpolation", "modulation", "modulation_rate_change", "parameter_smoothing", "feedback_level", "sample_rate_independence", "mix_law"]
+FUNCTIONAL = ["finite_output", "feedback_stability", "block_size_independence", "in_place", "reset", "defaults", "range_limits", "longest_delay", "no_allocation"]
 
 
 def score(sub, checks, public, private, work):

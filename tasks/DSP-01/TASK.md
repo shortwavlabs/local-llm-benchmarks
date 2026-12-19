@@ -17,6 +17,7 @@ public:
     void setModulation(float rateHz, float depthMs) noexcept;   // rate 0 to 10, depth 0 to 10
     void setMix(float wet) noexcept;                            // 0 to 1
     void process(const float* inL, const float* inR, float* outL, float* outR, int numSamples) noexcept;
+    // numSamples is 0 to 4096
 };
 ```
 
@@ -52,11 +53,12 @@ phase continues without a jump.
 | --- | --- |
 | Fixed delay, error against the requested time | at most 0.02 samples |
 | Interpolation, sines up to fs/8 at any fractional delay | level within ±0.15 dB, delay error at most 0.02 samples |
-| Modulated or changing delay against the formulas above, first 2 s | at most 0.25 samples |
+| Modulated or changing delay against the formulas above, also after a change of modulation rate, first 2 s | at most 0.25 samples |
+| Every output sample, for finite input | finite |
 | Smoothed feedback and mix against the formula | at most 0.002 |
 | Each echo of an impulse, first 20 repeats | within 1 % of the ideal level |
 | Feedback of ±0.95 with full-scale noise | output stays finite and below 21, and the tail dies away |
-| Different block sizes, including 0 and 1, and up to 4096 | same output within 1e-6 |
+| Different block sizes from 0 to 4096 | same output within 1e-6 |
 | Output buffers that are the same memory as the inputs | supported, same output |
 | `process()`, `reset()` and the setters | no memory allocation or release |
 | AddressSanitizer and UndefinedBehaviorSanitizer | no reports |

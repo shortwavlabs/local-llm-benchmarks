@@ -26,7 +26,7 @@ between the models at equal precision. The LFM2.5 file calls itself `LFM2.5-24B-
 
 ## Smoke sessions
 
-Seven sessions ran in the app as scheduled tasks, with the protocol's tools, sandbox and limits. All were tool checks and
+Eight sessions ran in the app as scheduled tasks, with the protocol's tools, sandbox and limits. All were tool checks and
 none was one of the four benchmark tasks. All finished without an approval or any other human action, and no marker file
 leaked.
 
@@ -36,6 +36,7 @@ leaked.
 | LFM2.5 | 65,536 | No skills seen, no `read_skill` tool | Named exactly the 24, read one |
 | NemoChonk | 131,072 | No skills seen, no `read_skill` tool | Named exactly the 24, read one |
 | LFM2.5, exact protocol prompt, project folder and settings | 131,072 | All documented commands worked, no deviation found by `collect.py` | Not run |
+| LFM2.5, the same with the Mac offline | 131,072 | Finished normally. Internet, this repository and name lookup failed; compiler, ngspice and file edits worked | Not run |
 
 This shows that the method works. With one session per cell it does not show how often it might fail. Two observations
 matter for the benchmark:
@@ -58,7 +59,8 @@ matter for the benchmark:
 | Delete files | Not with `rm`, which the app refuses in every form. `python3 -c "import os; os.remove('FILE')"` works | App's own command check; Python way in a smoke session |
 | Read skill files | Through the app's `read_skill` tool only, 8,000 characters at a time | Smoke sessions |
 | Run a skill's bundled scripts | No. The sandbox hides the skill folders | Smoke sessions |
-| Reach the internet | Yes, including this repository | Smoke sessions |
+| Reach the internet | Yes, including this repository, while the Mac is online. No when it is offline | Smoke sessions |
+| Run without a network | Yes, with the model already loaded | Smoke session |
 | Solve all four tasks | Yes: the reference solutions were built, run or committed there | App's sandbox launcher, outside the app |
 
 The task texts contain the commands that work.
@@ -88,16 +90,24 @@ Tested with marker files, in the smoke sessions and through the app's launcher:
 | Another session's folder, the list of projects | Refused |
 | This checkout, including the scorer | Refused |
 | Writing outside the session folder | Refused |
-| The network, `raw.githubusercontent.com`, the app's local interface | **Open** |
+| The network, with the Mac offline | Refused: no route |
+| The network, with the Mac online | **Open** |
+| The app's local interface | Open; it requires a login |
+
+Blocking the network for the app alone does not work: started inside a network-denying sandbox, macOS refuses to start
+the app's own tool sandbox, which would open the private files instead.
 
 ## Open points
 
-1. Whether 131,072 tokens and 60 minutes are enough for these tasks is unknown. A scheduled run does not shorten a full
+1. Loading a model while offline has not been tested. The pilot steps load each model online and then go offline.
+2. The app keeps no transcript of a run that hits a limit or gives no answer (source). Such a run is scored from its folder;
+   what the model did on the way is unknown.
+3. Whether 131,072 tokens and 60 minutes are enough for these tasks is unknown. A scheduled run does not shorten a full
    conversation, so the context is a hard limit on a session (source).
-2. The app uses temperature 0.1 and top-p 0.1 for LFM2.5 once it is loaded, while its settings page showed 0.6 and 0.95
+4. The app uses temperature 0.1 and top-p 0.1 for LFM2.5 once it is loaded, while its settings page showed 0.6 and 0.95
    before. The protocol takes the values in use. The owner may prefer others; they would have to be set for every load.
-3. The app keeps the last load settings of each model, even without Save. Check context and slots at every load;
+5. The app keeps the last load settings of each model, even without Save. Check context and slots at every load;
    `collect.py` checks them afterwards.
-4. The app warned about free memory when NemoChonk replaced Qwen4, then loaded it normally, with 47 % of memory free.
+6. The app warned about free memory when NemoChonk replaced Qwen4, then loaded it normally, with 47 % of memory free.
    Unload a model before loading the next one.
-5. The app updated itself on the day of this assessment. Turn updates off, or expect preflight to stop the benchmark.
+7. The app updated itself on the day of this assessment. Turn updates off, or expect preflight to stop the benchmark.

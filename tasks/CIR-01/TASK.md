@@ -19,10 +19,14 @@ Put both files in the working folder.
 - One ngspice netlist of the whole circuit, at the default temperature (27 °C).
 - Use the component names and net names from `connectivity.json`. Ground is `0`. Case does not matter.
 - Load the models with `.include models.lib`. Do not redefine them.
-- Write component values as plain SPICE numbers such as `3.3k`, not as parameters or expressions.
-- `VIN` has DC 0, AC magnitude 1 and the transient source `SIN(0 50m 1k)`.
-- Add no other components. Analysis commands and a `.control` block are allowed; the evaluator ignores them and runs
-  its own analyses.
+- Write component values as plain SPICE numbers such as `3.3k`, not as parameters or expressions. Nothing may follow the
+  value or the transistor model, such as `tc=`, `ic=` or an area.
+- `VCC` has DC 12 and nothing else. `VIN` has DC 0, AC magnitude 1 and the transient source `SIN(0 50m 1k)`.
+- Add no other components.
+- Analysis and output commands (such as `.op`, `.ac`, `.tran`, `.four`, `.meas`, `.print`) and a `.control` block are
+  allowed. The evaluator ignores them and runs its own analyses. No other dot command is allowed except `.include
+  models.lib` and `.end`: nothing that changes the circuit or its conditions, such as `.temp`, `.options`, `.ic`,
+  `.nodeset`, `.param` or `.model`.
 
 ### 2. Two component values
 
@@ -40,7 +44,7 @@ Put both files in the working folder.
 
 ### 3. `report.json`
 
-Values you measured by simulating your own netlist, as plain numbers with exactly these keys:
+Values you measured by simulating your own netlist, as plain numbers with exactly these keys and no others:
 
 | Key | Meaning |
 | --- | --- |

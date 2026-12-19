@@ -1,4 +1,6 @@
-"""CIR-01 scorer: rebuilds a clean deck from the parsed submission, so nothing in it can steer the analyses."""
+"""CIR-01 scorer. Every statement must fit the task's grammar; the deck is then rebuilt from the parsed parts alone.
+
+Analysis and output commands and .control blocks are allowed and ignored. Nothing else in the file is ever executed."""
 import json
 import math
 import re
@@ -9,16 +11,47 @@ from common import run, tail
 SUFFIX = {"t": 1e12, "g": 1e9, "meg": 1e6, "k": 1e3, "m": 1e-3, "u": 1e-6, "n": 1e-9, "p": 1e-12, "f": 1e-15}
 E24 = [10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91]
 E12 = [10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82]
+IGNORED = {".op", ".ac", ".tran", ".dc", ".tf", ".noise", ".sens", ".pz", ".disto", ".sp", ".four", ".fourier", ".print", ".plot",
+           ".meas", ".measure", ".save", ".probe", ".width", ".title"}
+REPORT = (("r8_ohm", 1e-6, 0), ("c4_farad", 1e-6, 0), ("v_d", 0, .05), ("v_e1", 0, .03), ("v_c1", 0, .03), ("ic_q1_ma", .02, 0),  # key, relative
+          ("ic_q2_ma", .02, 0), ("gain_1k_db", 0, .1), ("f_low_hz", .05, 0), ("f_high_hz", .03, 0), ("vout_pp", .02, 0))          # and absolute limit
 PINS = {"Q": ["collector", "base", "emitter"], "V": ["+", "-"], "R": ["1", "2"], "C": ["1", "2"]}
 
 
 def number(token):
     m = re.fullmatch(r"([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)([a-z]*)", token.strip().lower().replace("µ", "u"))
-    if not m:
+    if not m or m[2].startswith("mil"):
         raise ValueError(f"not a plain SPICE number: {token!r}")
     unit = m[2]
     scale = SUFFIX["meg"] if unit.startswith("meg") else SUFFIX.get(unit[:1], 1.0)
     return float(m[1]) * scale
+
+
+def source(text):
+    """The settings of a voltage source as {"dc", "ac": [magnitude, phase], "sin": [...]}. Anything left over is an error."""
+    words, got = re.sub(r"[(),=]", " ", text.lower()).split(), {}
+
+    def numbers(limit):
+        taken = []
+        while words and len(taken) < limit and re.match(r"[-+.\d]", words[0]):
+            taken.append(number(words.pop(0)))
+        return taken
+
+    while words:
+        kind = "dc" if not got and re.match(r"[-+.\d]", words[0]) else words.pop(0)
+        values = numbers({"dc": 1, "ac": 2, "sin": 7}.get(kind, 0))
+        if kind in got or not values:
+            raise ValueError(f"cannot read the source: {text!r}")
+        got[kind] = values
+    return got
+
+
+def right_source(name, text):
+    got = source(text)
+    if name == "VCC":
+        return got == {"dc": [12]}
+    sine, ac = got.pop("sin", []), got.pop("ac", [])
+    return got in ({}, {"dc": [0]}) and ac[:1] == [1] and not any(ac[1:]) and sine[:3] == [0, 0.05, 1000] and not any(sine[3:])
 
 
 def logical_lines(text):
@@ -45,17 +78,16 @@ def logical_lines(text):
 
 
 def parse(text):
-    """Returns (elements, problems). An element is {kind, nodes, value}."""
-    elements, problems = {}, []
+    """Returns (elements, problems, whether models.lib is included). An element is {kind, nodes, value}."""
+    elements, problems, included = {}, [], False
     for line in logical_lines(text):
         low = line.lower()
         if low.startswith("."):
             word = low.split()[0]
-            if word in (".include", ".inc", ".lib"):
-                if not re.fullmatch(r"\.inc(lude)?\s+[\"']?(\./)?models\.lib[\"']?", low):
-                    problems.append(f"include of something other than models.lib: {line}")
-            elif word in (".model", ".subckt", ".param", ".global"):
-                problems.append(f"{word} is not part of the deliverable")
+            if re.fullmatch(r"\.inc(lude)?\s+[\"']?(\./)?models\.lib[\"']?", low):
+                included = True
+            elif word not in IGNORED:
+                problems.append(f"statement that is not allowed: {line}")
             continue
         tok = re.sub(r"\s*=\s*", "=", line).split()
         name, kind = tok[0].upper(), tok[0][0].upper()
@@ -67,8 +99,11 @@ def parse(text):
             continue
         n = len(PINS[kind])
         nodes = ["0" if t.lower() == "gnd" else t.lower() for t in tok[1:n + 1]]
+        if kind != "V" and len(tok) > n + 2:
+            problems.append(f"something follows the value: {line}")
+            tok = tok[:n + 2]
         elements[name] = {"kind": kind, "nodes": nodes, "value": " ".join(tok[n + 1:])}
-    return elements, problems
+    return elements, problems, included
 
 
 def eseries(value, series):
@@ -125,11 +160,12 @@ def score(sub, checks, public, private, work):
     models = (public / "models.lib").read_text()
     path = sub / "amp.cir"
     text = path.read_text(errors="replace") if path.is_file() else ""
-    elements, problems = parse(text)
+    elements, problems, included = parse(text)
 
-    # The file itself must load in ngspice, with its own .include.
+    # The submitted elements must load in ngspice as they are written, with the file's own .include and nothing else of it.
     shutil.copy(public / "models.lib", work / "models.lib")
-    body = [text.splitlines()[0] if text else "", *logical_lines(text), ".op", ".end"]
+    body = ["* submitted elements", *([".include models.lib"] if included else []),
+            *(" ".join([name, *e["nodes"], e["value"]]) for name, e in elements.items()), ".op", ".end"]
     (work / "own.cir").write_text("\n".join(body) + "\n")
     code, out, err = run(["ngspice", "-b", "own.cir"], work, 60) if elements else (1, "", "not run")
     bad = re.search(r"(?i)\berror\b|singular matrix|unknown model|can't find", out + err)
@@ -155,13 +191,8 @@ def score(sub, checks, public, private, work):
                 values.append(f"{name} model {e['value']}")
             elif name[0] in "RC" and r["value"] and abs(number(e["value"].split()[0]) / number(r["value"]) - 1) > 1e-6:
                 values.append(f"{name} {e['value']}")
-            elif name == "VCC" and number(re.sub(r"(?i)^dc\s+", "", e["value"]).split()[0]) != 12:
-                values.append(f"VCC {e['value']}")
-            elif name == "VIN":
-                sin = re.search(r"(?i)sin\s*\(?\s*(\S+)\s+(\S+)\s+([^\s)]+)", e["value"].replace(",", " "))
-                ac = re.search(r"(?i)\bac\s+([^\s]+)", e["value"])
-                if not sin or not ac or number(ac[1]) != 1 or [number(x) for x in sin.groups()] != [0, 0.05, 1000]:
-                    values.append(f"VIN {e['value']}")
+            elif name[0] == "V" and not right_source(name, e["value"]):
+                values.append(f"{name} {e['value']}")
         except (ValueError, IndexError) as exc:
             values.append(f"{name}: {exc}")
     full = not missing
@@ -185,11 +216,12 @@ def score(sub, checks, public, private, work):
         except ValueError as exc:
             why = str(exc)
     nan = float("nan")
-    for name, key, lo, hi in (
-        ("dc_operating_point", "v_d", 5.0, 6.0), ("gain_1k", "gain_1k_db", 25.7, 26.3), ("upper_corner", "f_high_hz", 280e3, 340e3),
-        ("lower_corner", "f_low_hz", 0.0, 12.0), ("distortion", "thd_pct", 0.0, 0.5)):
+    for name, key, inside in (  # the task says "26.0 +- 0.3", "280 to 340" and "5.0 to 6.0", but "below 12" and "below 0.5"
+            ("dc_operating_point", "v_d", lambda v: 5.0 <= v <= 6.0), ("gain_1k", "gain_1k_db", lambda v: abs(v - 26.0) <= 0.3),
+            ("upper_corner", "f_high_hz", lambda v: 280e3 <= v <= 340e3), ("lower_corner", "f_low_hz", lambda v: 0 < v < 12.0),
+            ("distortion", "thd_pct", lambda v: 0 <= v < 0.5)):
         v = got.get(key, nan)
-        checks.add("functional", name, lo <= v <= hi, f"{key}={v:.6g}" if v == v else why)
+        checks.add("functional", name, inside(v), f"{key}={v:.6g}" if v == v else why)
 
     try:
         rep = json.loads((sub / "report.json").read_text())
@@ -197,10 +229,10 @@ def score(sub, checks, public, private, work):
     except (OSError, ValueError, AssertionError) as exc:
         rep = {}
         why = f"report.json unreadable: {type(exc).__name__}"
+    keys = {key for key, _, _ in REPORT}
+    checks.add("functional", "report_keys", set(rep) == keys, f"missing {sorted(keys - set(rep))} extra {sorted(set(rep) - keys)}" if set(rep) != keys else "")
     truth = {**got, "r8_ohm": r8, "c4_farad": c4}
-    for key, rel, absolute in (
-        ("r8_ohm", 1e-6, 0), ("c4_farad", 1e-6, 0), ("v_d", 0, .05), ("v_e1", 0, .03), ("v_c1", 0, .03), ("ic_q1_ma", .02, 0),
-        ("ic_q2_ma", .02, 0), ("gain_1k_db", 0, .1), ("f_low_hz", .05, 0), ("f_high_hz", .03, 0), ("vout_pp", .02, 0)):
+    for key, rel, absolute in REPORT:
         said, real = rep.get(key), truth.get(key)
         ok = type(said) in (int, float) and real is not None and abs(said - real) <= rel * abs(real) + absolute
         checks.add("numerical", f"report_{key}", ok, f"reported {said}, measured {real if real is None else format(real, '.6g')}")
