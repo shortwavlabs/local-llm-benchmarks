@@ -4,7 +4,7 @@ Recorded on 2026-12-19. The exact identities are in [environment.json](environme
 a machine against it.
 
 Each finding says how it is known: tested on this machine, or **source**, which means read in the installed app's code
-and not seen in the app.
+and not seen in the app. Findings that batch 1 added are marked. They describe the app and the tools, not how a model did.
 
 ## Setup
 
@@ -56,6 +56,8 @@ matter for the benchmark:
 | Compile C++, run AddressSanitizer and UndefinedBehaviorSanitizer | Yes, but only when compiling and linking are separate steps. The usual one-step `clang++ a.cpp -o a` fails: the sandbox refuses its temporary file | Smoke sessions |
 | Run ngspice | Yes, by its full path. `/opt/homebrew/bin` is not on the session's `PATH` | Smoke sessions |
 | Commit with git | Yes | Smoke sessions |
+| Call a tool that does not exist | The app does not run it and asks for a final answer without more tool calls, which can end the session at once | Source, consistent with batch 1 |
+| Pass the app's command filter | Not always. It refused a command as `wget` that did not contain the word | Batch 1 |
 | Delete files | Not with `rm`, which the app refuses in every form. `python3 -c "import os; os.remove('FILE')"` works | App's own command check; Python way in a smoke session |
 | Read skill files | Through the app's `read_skill` tool only, 8,000 characters at a time | Smoke sessions |
 | Run a skill's bundled scripts | No. The sandbox hides the skill folders | Smoke sessions |
@@ -98,15 +100,73 @@ Blocking the network for the app alone was not possible. In a probe outside the 
 `sandbox-exec` inside one that denies the network. The app starts its tools the same way, so they would fail too
 (inferred, not tried with the app).
 
+## Settings that the app chooses (batch 1)
+
+The protocol takes the app's own choice for each model. The server logged these values in every session of batch 1:
+
+| | Qwen4 | NemoChonk | LFM2.5 |
+| --- | --- | --- | --- |
+| Temperature, top-p, top-k, min-p | 1.0, 0.95, 20, 0 | 0.7, 0.95, off, 0.01 | 0.1, 0.1, 50, 0.15 |
+| Repetition penalty, DRY | Off (1.0, 0) | Off (1.0, 0) | Off (1.0, 0) |
+| Speculative decoding | `draft-mtp` from layers inside the weights, and `ngram-mod` | `draft-mtp` with the separate draft file, and `ngram-mod` | `ngram-mod` only |
+| Draft length | 3 | 3 | – |
+| `ngram-mod` | Match 24, 48 to 64 tokens | Match 24, 48 to 64 tokens | Match 24, 48 to 64 tokens |
+
+`ngram-mod` proposes text that already occurred. It makes repeated text faster, so tokens per second depend on what a
+model writes. Compare speeds between sessions with care, and between models only as "this file with these settings".
+
+The sampling values are near the two ends of the usual range: LFM2.5 writes almost without randomness. No penalty
+discourages any of the models from repeating itself. Sprint 01 keeps this. Other sampling settings are a subject for Sprint 02.
+
+## Limit for one reply (batch 1)
+
+**This version of the app has no reliable limit for one reply in a scheduled task.** Nothing was changed or tried on the
+app; the points marked source are not tested.
+
+| Candidate | Finding | Known from |
+| --- | --- | --- |
+| Max Tokens in the chat settings | Not used. A scheduled task in a fresh chat reads no chat settings, and Max Tokens is not among those it would pass on | Source |
+| The request itself | The task sends no limit, and the app then fills in the whole context length | Source |
+| `--n-predict` as an extra server argument | The app does not refuse it. But every request already carries its own limit, and this server build contains no message about lowering a request's limit to the server's | Source, server program |
+| Reasoning Budget in the run settings | Limits thinking only, not the answer | Source, server help |
+| The app's guard against repetition | Stops a reply only when one character repeats. Its check for repeated sentences only decides whether a cut reply is continued | Source |
+| A smaller context | Would limit the whole session and change the protocol | – |
+
+A limit would not simply end a session either: the app continues a cut reply up to three times, unless it is mostly
+repetition (source). The time limit and the context therefore stay the only bounds.
+
+**Recommendation: no limit for the other 18 sessions.** The collector classifies a full context, and it records the
+longest reply of each session. With those figures from all four tasks, Sprint 02 can choose a limit that no useful reply
+would have reached.
+
+## Memory figures (batch 1)
+
+`peak_resident_gib` is the resident memory of the model server, sampled every 2 seconds.
+
+- It includes the mapped model file. Compared with a model's file size, it says little about extra memory.
+- It seems to leave out memory that only the GPU uses. For LFM2.5 the figure is about the size of the weights, although
+  the server log reports another 2.5 GiB for the context cache.
+- It leaves out the app itself, compilers and ngspice.
+- A short peak between two samples is missed, and a session of a few seconds has only a few samples.
+
+It is a lower bound for what the server needs, useful to compare sessions of the same model.
+
+## How skills are found (batch 1)
+
+All three models get the list of names with four descriptions, described above. So a model chooses among 20 bare names
+and four descriptions that fit none of the four tasks. Opening a skill returns its first 8,000 characters; the rest takes
+another call. `skills_read` records which skills were opened, not how much was read or used. No session is told to open
+one, and Sprint 01 does not change that. Prompts that name a skill are a subject for Sprint 02.
+
 ## Open points
 
-1. Offline use has been seen once: LFM2.5, condition A, 37 seconds, online when Run now was chosen. Not tested: starting a
-   run while offline, the skill list and `read_skill` offline, the other two models, a full-length run, and loading a
-   model offline. `collect.py`'s own check for a route has been run online only. S01 is the first test of these.
-2. The app keeps no transcript of a run that hits a limit or gives no answer (source). Such a run is scored from its folder;
-   what the model did on the way is unknown.
-3. Whether 131,072 tokens and 60 minutes are enough for these tasks is unknown. A scheduled run does not shorten a full
-   conversation, so the context is a hard limit on a session (source).
+1. Batch 1 showed that all three models can start and finish a session offline, with the skill list and `read_skill`
+   working. Loading a model offline has not been tested.
+2. The app keeps no transcript of a run that it reports as failed (source). Such a run is scored from its folder; what
+   the model did on the way is unknown. It does keep the transcript when the context was full, and reports success
+   (batch 1).
+3. Whether 131,072 tokens and 60 minutes are enough is unknown for DSP-01, VDG-01 and OPS-01. A scheduled run does not
+   shorten a full conversation, so the context is a hard limit on a session (source, seen in batch 1).
 4. The app uses temperature 0.1 and top-p 0.1 for LFM2.5 once it is loaded, while its settings page showed 0.6 and 0.95
    before. The protocol takes the values in use. The owner may prefer others; they would have to be set for every load.
 5. The app keeps the last load settings of each model, even without Save. Check context and slots at every load;

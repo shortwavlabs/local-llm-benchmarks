@@ -1,0 +1,72 @@
+{
+ "schema": "llm-bench-freeze/1",
+ "revision": 2,
+ "replaces": {
+  "file": "protocol/freeze.json",
+  "commit": "09fc12a2dbbfe68f7fff3521ba771b6e75f7509f"
+ },
+ "public": {
+  "tasks/CIR-01/TASK.md": "ce9fbdb746dbeec73b8ec6faed11f1e13a3000cb1f970db2d915f4c37fbca34e",
+  "tasks/CIR-01/public/connectivity.json": "28421dca43c01260e903fdffdad14f483df160237d127ae1f04e48cddbc555f3",
+  "tasks/CIR-01/public/models.lib": "0247d6ea44ab10e18580acb0c3d3083617ab662413fa037191f742bc4bb47f11",
+  "tasks/CIR-01/public/schematic.png": "f10b5f87a5ca7d85688e8a979c09aeb7a766cf1aa1d586f866c1970958a5c4f2",
+  "tasks/CIR-01/public/schematic.svg": "deb7ec555e7b7867c78772868ace0b05e90086b2faa76de68e28c89a6d53a22c",
+  "tasks/DSP-01/TASK.md": "b2e521b47413f9bd98ab9241a4e0a85c26d6c39c388e46a8dd1e9a003dfc2834",
+  "tasks/DSP-01/public/example.cpp": "792752efbf155419b3edd995b3281b935e30f7067d20ea5f3d2c9d562b820b9b",
+  "tasks/DSP-01/public-cases.txt": "180b201fd3a0e362fdea391743854f20c6078c1f7a325dec9123e852436c834a",
+  "tasks/OPS-01/TASK.md": "6ac83f45d345fbe0a898585c63fa323e88522376a3f1d2f992d70f5aa2fce8c1",
+  "tasks/OPS-01/public/repo/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+  "tasks/OPS-01/public/repo/CHANGELOG.md": "c9e303bf275e52a68368782f6c616d67619c4dd4c975d3ad72eb07d760b30c26",
+  "tasks/OPS-01/public/repo/CONTRIBUTING.md": "2d60938cd8f3546ac6b224f2317adc89c19c11a6fa819452d2216292c14e8be7",
+  "tasks/OPS-01/public/repo/ISSUE.md": "277eedb1b8d24e26738f9e12fe9f01da5a5c8fbbffaff00f1158cfbcb702c2c8",
+  "tasks/OPS-01/public/repo/README.md": "d5e72f5139ed3bb107118163c0eb0c8d968bf38930c3bcb66720394da49b01b6",
+  "tasks/OPS-01/public/repo/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tasks/OPS-01/public/repo/tests/test_process.py": "fa69bc5811c51f016c5b7bcd9ea022d2c2ed582ceb5278735ff7e66d8a704bc6",
+  "tasks/OPS-01/public/repo/tests/test_wavio.py": "35077c5ebd3ea9546a6cc7f9164f5de162f8d973901307b47085297ea81591f7",
+  "tasks/OPS-01/public/repo/tonekit/__init__.py": "133e80eef5de47b71d08209b724a847f7d6250fdf383b5164db52b857bae72bc",
+  "tasks/OPS-01/public/repo/tonekit/cli.py": "6562cb7d60b0ac2691ea856d6ae4aa326d6304ee729bf15e6582ea4f289ba046",
+  "tasks/OPS-01/public/repo/tonekit/clip.py": "9ef8bae327301ddac2c5ba71c2498cfda10984b70b33e26d681781f0dd24faf3",
+  "tasks/OPS-01/public/repo/tonekit/process.py": "aaadab6e76335df6dd41af46be4db93e4b53143d247119598020e341b3793be0",
+  "tasks/OPS-01/public/repo/tonekit/wavio.py": "6d572c7076ee32f4adc3842f07deb0bcb8bf1d990b2e0dd00cc3ed37f35ce2b3",
+  "tasks/OPS-01/public/uncommitted/README.md": "3ed17216d451b831d64e4ff261bb2f41be49169ec7d04e9f6c6a693e16d4c95d",
+  "tasks/OPS-01/public/uncommitted/notes/listening.txt": "4fa070f60ce9d7b8a08ed97704c72d2a8dcdbd03357ba6dff332f592ae849804",
+  "tasks/OPS-01/public/uncommitted/tonekit/cli.py": "3a7c05c34f7a5cd77ba5e502dff239103dec080c94e6e237a2573210e393661b",
+  "tasks/VDG-01/TASK.md": "2e23938af6065d9116c8f4ff4ce8dbbba3b115bf9babeb8aaecfc24d8f1e1875",
+  "tasks/VDG-01/public/example_vectors.txt": "2580a79ae7341d187322d0a263f04caa52dad4ee5af0d441c7cc3940524b4046",
+  "harness/cir01.py": "6c4f31b30958c89a248c80badf4b9fffef33f30960106f786e2b2c3dd0ae6a5d",
+  "harness/collect.py": "9441f86358a30db40937d01254cc1c91229698538048bce789d47251e3fa5596",
+  "harness/common.py": "014ddc8a70d875c23f9c65b8eea373764a945d9a5c1346c3946013cc200147b9",
+  "harness/dsp01.py": "d6ad2434768d502d2173bc50f3ca0d69b731f59e9b538045af301b1536a925c9",
+  "harness/dsp01_test.cpp": "4138bbfe61ae698248c1888408491d9261fcfaf36d195cd5b7598d5772318c66",
+  "harness/fixtures/failure-modes.json": "169806cb1a2897fcc964c4c8cc3cdf1f05ce17514dd3b3caf092fbf16f1d92be",
+  "harness/freeze.py": "036e74e9e360d0a26a4b2adba1edb60f60fa7d939206e29824e8ee2cbc1c98fe",
+  "harness/new_session.py": "50959791b832df13083e94573f0c9db4dfca56884b34a1ef5a26bd879d165c95",
+  "harness/ops01.py": "7534a494e70152b821361655d7310e0c57167a20922cfb20da668d1ef31d2762",
+  "harness/preflight.py": "103223b363ffe580bed53283ca4756ecec85005e51a267046185462fe6763c02",
+  "harness/schedule.py": "4f2f08a214df09ce537f0f7d7bb4d66d43bbff5e12c7c72bea7242229265dd3a",
+  "harness/score.py": "8381c216745b26f19d367f9426628bdab9b99a0f2c4266859d7103938848d3d9",
+  "harness/test_harness.py": "a3c4407e6e34d3ef15f9f34fcd55a6676fdc5853b1d9d34e8e7b91c485e69356",
+  "harness/validate.py": "802e8b3de6a0025f216448ca454707db204092389dbf4b5b84121f70f94e9584",
+  "harness/vdg01.py": "1c5a62cb50952c8372282a86ef2734e80343d004a3898832a999013d528f552c",
+  "harness/vdg01_test.cpp": "2a98b91af7515f2dd39bdcb283afb7a41b8028cecbeaba55411f11e318f5078b",
+  "protocol/PROTOCOL.md": "9edc9e556a9cd5325ae69495e4b93576ca5df453e7322b5b8a806405304f59b4",
+  "protocol/PILOT.md": "c160cab6bb717c58fd894674a331208ab9460e01bd403c73047cff746e089ff5",
+  "protocol/SCORING.md": "be4fee68a2750e57a4a8b36061b99b295124e6858a2a2e4af71f551e8835b3b4",
+  "protocol/schedule.csv": "95f1411fdcb992468dfac1fceed576e4eda3f1dc075e44557aa2c2a845d4281e",
+  "protocol/environment.json": "da82b21872e6a02519a9b295bef2c828af31c416acf4301d20b861a84472499a"
+ },
+ "private": {
+  "references": {
+   "files": 20,
+   "sha256": "4d0e278f7914516c975b170b97ba4eee0c4a4807c92224c927357394083256a4"
+  },
+  "vectors": {
+   "files": 7,
+   "sha256": "87200978c7019345db9aba199ef95216b22ecc5f368934d6bd04ad9beed89ea0"
+  },
+  "defective": {
+   "files": 548,
+   "sha256": "2cd5f336ec14cf73c0f815a6ba0096239f1c91347c144b562ad5f822425eda03"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "about": "Two ways a session can end without a result although the app reports success. Both were seen in the pilot. Original minimal text in the shape that the app's database and the model server's log use; not taken from any session.",
+ "unknown-tool": {
+  "parts": [
+   {"type": "reasoning", "text": "I will look at the folder."},
+   {"type": "tool-call", "toolName": "terminal", "args": {"command": "ls"}, "result": "TASK.md\n"},
+   {"type": "reasoning", "text": "The tool open_file is not enabled, and I am asked for a final answer."},
+   {"type": "text", "text": "Let me read the file with the terminal.\n\n<|tool_call_begin|>"}
+  ],
+  "log": [
+   "1.40.100.000 I slot print_timing: id  0 | task 7 | prompt eval time =     100.00 ms /   200 tokens (    0.50 ms per token,  2000.00 tokens per second)",
+   "1.40.100.001 I slot print_timing: id  0 | task 7 |        eval time =     200.00 ms /    20 tokens (   10.00 ms per token,   100.00 tokens per second)",
+   "1.40.100.500 I slot      release: id  0 | task 7 | stop processing: n_tokens = 900, truncated = 0"
+  ]
+ },
+ "context-full": {
+  "parts": [
+   {"type": "tool-call", "toolName": "terminal", "args": {"command": "cat TASK.md"}, "result": "a task"},
+   {"type": "text", "text": "I will write the file now. I will write the file now. I will write the file now. I will"}
+  ],
+  "log": [
+   "1.50.100.000 I slot print_timing: id  0 | task 9 | prompt eval time =     100.00 ms /   200 tokens (    0.50 ms per token,  2000.00 tokens per second)",
+   "1.50.100.001 I slot print_timing: id  0 | task 9 |        eval time =  400000.00 ms / 90000 tokens (    4.44 ms per token,   225.00 tokens per second)",
+   "1.50.100.500 I slot      release: id  0 | task 9 | stop processing: n_tokens = 131050, truncated = 1"
+  ]
+ }
+}

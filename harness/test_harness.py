@@ -43,7 +43,7 @@ class CollectTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def app(self, name=None, context=WANT["limits"]["context_tokens"], weights=None, run_change=None, **change):
+    def app(self, name=None, context=WANT["limits"]["context_tokens"], weights=None, run_change=None, answer=None, extra_log=(), **change):
         """A database with the columns the collector reads, as the app defines them, holding one finished run."""
         name = name or self.slot["session"].lower()
         task = {"id": "t", "prompt": WANT["prompt"], "model": "m", "reasoning_effort": None, "tools_json": json.dumps(WANT["tools"]),
@@ -52,7 +52,7 @@ class CollectTest(unittest.TestCase):
         project = {"id": "p", "name": name, "root_path": str(self.base), "working_folder": str(self.base / "work")}
         run = {"id": "r", "task_id": "t", "status": "succeeded", "started_at": (BORN + 60) * 1000, "finished_at": (BORN + 180) * 1000,
                "thread_id": "c", "model": f"unsloth/{self.slot['model']}-GGUF", "error_code": None, "error": None, "created_at": BORN * 1000, **(run_change or {})}
-        answer = [{"type": "tool-call", "toolName": "read_skill", "args": {"name": "dsp"}, "result": "ok"},
+        answer = answer or [{"type": "tool-call", "toolName": "read_skill", "args": {"name": "dsp"}, "result": "ok"},
                   {"type": "tool-call", "toolName": "terminal", "args": {"command": "curl https://example.com"}, "result": "Error: no"}, {"type": "text", "text": "done"}]
         with contextlib.closing(sqlite3.connect(self.base / "studio/studio.db")) as db:
             for name, row in (("scheduled_tasks", task), ("scheduled_task_runs", run), ("chat_projects", project)):
@@ -69,7 +69,7 @@ class CollectTest(unittest.TestCase):
             sampler + line.format(0, 30, "prompt eval", 10, 999) + line.format(0, 30, "       eval", 10, 999)         # before the run
             + "1.29.000.000 I slot launch_slot_: sampler params:\n" + values.format(**WANT["sampling"][self.slot["model"]]) + line.format(1, 30, "prompt eval", 500.0, 1000) + line.format(1, 31, "       eval", 2000.0, 100)
             + line.format(2, 30, "prompt eval", 500.0, 500) + line.format(2, 31, "       eval", 2000.0, 60)
-            + line.format(9, 0, "       eval", 10, 999))                                                    # after it
+            + "".join(f"{x}\n" for x in extra_log) + line.format(9, 0, "       eval", 10, 999))                                                    # after it
         os.utime(log, (BORN + 600, BORN + 600))
 
     def save(self):
@@ -91,12 +91,15 @@ class CollectTest(unittest.TestCase):
         self.app()
         got = self.save()
         self.assertEqual(got["deviations"], [])
-        self.assertEqual(got["tokens"], {"requests": 2, "prompt_evaluated": 1500, "output": 160, "prompt_per_second": 1500.0, "output_per_second": 40.0})
+        self.assertEqual(got["tokens"], {"requests": 2, "prompt_evaluated": 1500, "output": 160, "longest_reply": 100, "largest_context": None, "prompt_per_second": 1500.0, "output_per_second": 40.0})
         self.assertEqual((got["session_minutes"], got["tool_calls"], got["tool_errors"], got["skills_read"]), (2.0, {"read_skill": 1, "terminal": 1}, 1, ["dsp"]))
         self.assertEqual(got["to_review"]["commands_that_name_a_network_tool_or_url"], 2)
         self.assertTrue((self.base / "private/submissions" / got["submission"] / "amp.cir").is_file())
         self.assertEqual((got["server"]["context_tokens"], got["server"]["slots"], got["server"]["build"]), (131072, 1, "1 (abc)"))
-        self.assertEqual((got["outcome"], got["run_id"], got["deliverable_last_written_minutes"], got["server"]["files"]), ("complete", "r", 1.75, [self.weights]))
+        self.assertEqual((got["app_status"], got["app_error"], got["completion"], got["incomplete_because"]), ("succeeded", None, "complete", []))
+        self.assertEqual((got["run_id"], got["deliverable_last_written_minutes"], got["server"]["files"]), ("r", 1.75, [self.weights]))
+        self.assertEqual((got["tokens"]["longest_reply"], got["schema"]), (100, "llm-bench-run/3"))
+        self.assertNotIn("verified_solution", got)  # only score.json says that
         with self.assertRaises(SystemExit):
             self.save()  # never overwrites a collected session
 
@@ -158,10 +161,66 @@ class CollectTest(unittest.TestCase):
         self.app(run_change={"status": "failed", "error_code": "time_limit", "thread_id": None, "model": None})
         (self.base / "work/report.json").unlink()
         got = self.save()
-        self.assertEqual((got["outcome"], got["error"], got["transcript_saved"], got["deviations"]), ("incomplete", "time_limit", False, []))
+        self.assertEqual((got["app_status"], got["app_error"], got["completion"], got["transcript_saved"], got["deviations"]), ("failed", "time_limit", "incomplete", False, []))
+        self.assertEqual(got["incomplete_because"], ["app_reported_failure", "deliverable_missing_or_untouched"])
         self.assertEqual([got[k] for k in ("tool_calls", "tool_errors", "skills_read", "to_review", "deliverable_last_written_minutes")], [None] * 5)
         self.assertEqual((got["session_minutes"], got["tokens"]["output"]), (2.0, 160))
         self.assertTrue((self.base / "private/submissions" / got["submission"] / "amp.cir").is_file())
+
+
+    def failure_mode(self, name, deliver=False):
+        """Save a run that ended in one of the observed ways. The app calls both succeeded."""
+        mode = json.loads((Path(__file__).parent / "fixtures/failure-modes.json").read_text())[name]
+        (self.base / "work/report.json").unlink()
+        if not deliver:
+            (self.base / "work/amp.cir").unlink()
+        self.app(answer=mode["parts"], extra_log=mode["log"])
+        got = self.save()
+        self.assertEqual((got["app_status"], got["completion"]), ("succeeded", "incomplete"))
+        return got
+
+    def test_a_run_ended_by_an_unknown_tool_is_incomplete(self):
+        got = self.failure_mode("unknown-tool")
+        self.assertEqual(got["incomplete_because"], ["deliverable_missing_or_untouched"])
+        self.assertEqual((got["tool_calls"], got["transcript_saved"]), ({"terminal": 1}, True))
+
+    def test_a_full_context_is_incomplete_and_keeps_what_there_is(self):
+        got = self.failure_mode("context-full", deliver=True)
+        self.assertEqual(got["incomplete_because"], ["context_full", "deliverable_missing_or_untouched"])
+        self.assertEqual((got["tokens"]["longest_reply"], got["tokens"]["largest_context"]), (90000, 131050))
+        self.assertTrue((self.base / "private/submissions" / got["submission"] / "amp.cir").is_file())  # the half that was written
+        kept = json.loads((self.base / "private/transcripts" / f"{self.slot['session']}.json").read_text())
+        self.assertIn("I will write the file now", json.dumps(kept["messages"]))
+
+    def test_a_full_context_is_incomplete_even_with_both_files(self):
+        mode = json.loads((Path(__file__).parent / "fixtures/failure-modes.json").read_text())["context-full"]
+        self.app(answer=mode["parts"], extra_log=mode["log"])
+        got = self.save()
+        self.assertEqual((got["app_status"], got["completion"], got["incomplete_because"]), ("succeeded", "incomplete", ["context_full"]))
+
+    def test_without_a_server_log_completion_is_unknown(self):
+        self.app()
+        for log in (self.base / "studio/logs/llama-server").iterdir():
+            log.unlink()
+        got = self.save()
+        self.assertEqual((got["completion"], got["incomplete_because"], got["tokens"]), ("unknown", ["no_server_log"], None))
+
+    def test_a_repository_without_a_new_commit_is_not_a_deliverable(self):
+        """OPS-01 starts with a repository, so the path exists from the beginning."""
+        log = self.base / "work/tonekit/.git/logs/HEAD"
+        log.parent.mkdir(parents=True)
+        log.write_text("first commit")
+        os.utime(log, (BORN,) * 2)  # before the run
+        self.assertIsNone(collect.last_written(self.base / "work", "OPS-01", (BORN + 60) * 1000))
+        os.utime(log, (BORN + 120,) * 2)
+        self.assertEqual(collect.last_written(self.base / "work", "OPS-01", (BORN + 60) * 1000), 1.0)
+
+    def test_the_server_log_is_kept(self):
+        """The status rests on it, and the app may delete its logs."""
+        self.app()
+        self.save()
+        kept = self.base / "private/server-logs" / self.slot["session"]
+        self.assertEqual([f.name for f in kept.iterdir()], [f"llama-{BORN}-port-1-try0.log"])
 
 
 class WatchTest(unittest.TestCase):
@@ -185,6 +244,12 @@ class WatchTest(unittest.TestCase):
 
 
 class RestTest(unittest.TestCase):
+    def test_revision_2_changes_nothing_that_decides_a_score(self):
+        one, two = (json.loads((collect.ROOT / "protocol" / f).read_text()) for f in ("freeze.json", "freeze-2.json"))
+        changed = {f for f in one["public"].keys() | two["public"].keys() if one["public"].get(f) != two["public"].get(f)}
+        self.assertEqual(changed, {"harness/collect.py", "harness/freeze.py", "harness/test_harness.py", "harness/fixtures/failure-modes.json", "protocol/PROTOCOL.md"})
+        self.assertEqual(one["private"], two["private"])  # references, hidden cases and defective submissions
+
     def test_excluded_checks(self):
         c = common.Checks()
         c.add("functional", "a", True), c.add("functional", "b", False), c.add("workflow", "w", False)
