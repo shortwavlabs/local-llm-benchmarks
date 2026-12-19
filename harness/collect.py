@@ -10,7 +10,8 @@ save refuses a run that is not this session: another project, model, model file 
 protocol is filed as a deviation.
 
 Three statuses are kept apart. app_status is what the app says about its run. completion says whether the session ran to
-its own end and delivered: a full context or a missing deliverable makes it incomplete, even if the app says "succeeded".
+its own end and delivered: a full context, a missing deliverable or no final answer makes it incomplete, even if the app
+says "succeeded". It is unknown when the server log does not cover the whole run, so that a full context is possible.
 Whether the solution is right is verified_solution in score.json, never here. An incomplete run is filed like any other,
 with the transcript if the app kept one; what a missing transcript would show is null, never zero.
 
@@ -112,6 +113,7 @@ def server_log(logs, start, end):
     """Token counts, speeds and settings from the lines inside the run. Log times count from the start in the file name."""
     total = {"requests": 0, "prompt_tokens_evaluated": 0, "prompt_ms": 0.0, "output_tokens": 0, "output_ms": 0.0,
              "longest_reply": 0, "largest_context": 0, "context_full": False, "paths": []}
+    begun, ended = set(), set()  # (log, request): each reply is logged when it begins, with its timings, and when it ends
     used = {"files": [], "context_tokens": None, "slots": None, "speculative": [], "build": None, "sampling": []}
     for path in logs.glob("llama-*-port-*.log"):
         born = int(re.match(r"llama-(\d+)-", path.name)[1])
@@ -137,9 +139,12 @@ def server_log(logs, start, end):
                 if values not in used["sampling"]:
                     used["sampling"].append(values)
                 used |= loaded
-            if inside and (m := re.search(r"stop processing: n_tokens = (\d+), truncated = (\d)", line)):
-                total["largest_context"] = max(total["largest_context"], int(m[1]))
-                total["context_full"] |= m[2] == "1"
+            if inside and (m := re.search(r"\| task (\d+) \| (?:processing task|.*eval time)", line)):
+                begun.add((path, m[1]))
+            if inside and (m := re.search(r"\| task (\d+) \| stop processing: n_tokens = (\d+), truncated = (\d)", line)):
+                ended.add((path, m[1]))
+                total["largest_context"] = max(total["largest_context"], int(m[2]))
+                total["context_full"] |= m[3] == "1"
             m = re.match(r"(\d+)\.(\d\d)\.(\d{3})\.\d{3} .*?(prompt eval|\beval) time =\s*([\d.]+) ms /\s*(\d+) (?:tokens|runs)", line)
             if not m:
                 continue
@@ -152,24 +157,41 @@ def server_log(logs, start, end):
                     total["longest_reply"] = max(total["longest_reply"], int(m[6]))
                 if path not in total["paths"]:
                     total["paths"].append(path)
-    return {**total, "server": used} if total["requests"] else None
+    return {**total, "replies_ended": len(ended), "replies_without_end": len(begun - ended), "server": used} if total["requests"] else None
 
 
 def last_written(folder, task, start):
-    """Minutes from the start until the deliverable got its final content, or None when a part of it is missing or untouched."""
+    """Minutes from the start until the last deliverable got its final content. None unless every one was written in the session."""
     files = [folder / name for name in DELIVERABLES[task]]
     if not all(f.is_file() for f in files):
         return None
-    minutes = round((max(f.stat().st_mtime for f in files) * 1000 - start) / 60000, 2)
-    return minutes if minutes > 0 else None
+    after = [f.stat().st_mtime_ns - start * 1_000_000 for f in files]  # compared exactly; only the figure is rounded
+    return round(max(after) / 60e9, 2) if min(after) >= 0 else None
 
 
-def completion(run, answered, log, delivered):
+def reply(messages):
+    """(parts, final answer) as the app saved them. The answer is the text after the last tool call; None without a transcript.
+
+    Reasoning, tool calls and text are separate parts. Text before the last tool call is a remark on the way."""
+    parts = [p for m in messages if m["role"] == "assistant" for p in json.loads(m["content_json"]) if isinstance(p, dict)]
+    last_call = max((n for n, p in enumerate(parts) if p.get("type") == "tool-call"), default=-1)
+    return parts, "".join(p.get("text") or "" for p in parts[last_call + 1:] if p.get("type") == "text").strip() if parts else None
+
+
+def covers(log, parts):
+    """Whether the server log shows the end of every reply of the run, which is where it says that the context was full.
+
+    Each round of tool calls takes a reply, and the final answer one more. The app may make further requests of its own."""
+    rounds = {p["provenance"]["round_id"] for p in parts if p.get("type") == "tool-call" and "round_id" in (p.get("provenance") or {})}
+    return log["replies_without_end"] == 0 and log["replies_ended"] > len(rounds)
+
+
+def completion(run, parts, answer, log, delivered):
     """(status, reasons). The app's own verdict is one input only: it calls a run with a full context a success."""
     why = []
     if run["status"] != "succeeded":
         why.append("app_reported_failure")
-    elif not answered:
+    elif not answer:
         why.append("no_final_answer")
     if log and log["context_full"]:
         why.append("context_full")
@@ -177,21 +199,23 @@ def completion(run, answered, log, delivered):
         why.append("deliverable_missing_or_untouched")
     if why:
         return "incomplete", why
-    return ("complete", []) if log else ("unknown", ["no_server_log"])  # without the log a full context cannot be ruled out
+    if not log or not covers(log, parts):  # a full context cannot be ruled out
+        return "unknown", ["server_log_incomplete" if log else "no_server_log"]
+    return "complete", []
 
 
 def summarize(run, messages, log, watched, delivered):
-    parts = [p for m in messages if m["role"] == "assistant" for p in json.loads(m["content_json"]) if isinstance(p, dict)]
+    parts, answer = reply(messages)
     calls = [p for p in parts if p.get("type") == "tool-call"]
     names = [c.get("toolName") for c in calls]
     text = json.dumps([[c.get("args"), c.get("result")] for c in calls])
     shell = " ".join(json.dumps(c.get("args")) for c in calls if c.get("toolName") in ("terminal", "python"))
     speed = lambda tokens, ms: round(tokens / ms * 1000, 2) if ms else None
     seen = bool(parts)  # without a transcript, what it would show is unknown
-    status, why = completion(run, seen, log, delivered is not None)
+    status, why = completion(run, parts, answer, log, delivered is not None)
     return {
         "app_status": run["status"], "app_error": run["error_code"] or run["error"], "completion": status, "incomplete_because": why,
-        "session_minutes": round((run["finished_at"] - run["started_at"]) / 60000, 2), "transcript_saved": seen,
+        "session_minutes": round((run["finished_at"] - run["started_at"]) / 60000, 2), "transcript_saved": seen, "final_answer_saved": bool(answer) if seen else None,
         "tool_calls": {n: names.count(n) for n in sorted(set(names))} if seen else None,
         "tool_errors": sum(str(c.get("result", "")).startswith("Error") for c in calls) if seen else None,
         "skills_read": sorted({str(c.get("args", {}).get("name")) for c in calls if c.get("toolName") == "read_skill"}) if seen else None,

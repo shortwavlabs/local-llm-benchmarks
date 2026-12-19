@@ -38,16 +38,17 @@ They answer different questions, and none follows from another.
 | Question | Field | Values |
 | --- | --- | --- |
 | What does the app say about its run? | `app_status`, `app_error` in `run.json` | The app's words, such as `succeeded` or `failed` with `time_limit`. It also says `succeeded` when the context was full |
-| Did the session run to its own end and deliver? | `completion`, `incomplete_because` in `run.json` | `complete`, `incomplete` with the reasons below, or `unknown` when there is no server log |
+| Did the session run to its own end and deliver? | `completion`, `incomplete_because` in `run.json` | `complete`, `incomplete` or `unknown`, with the reasons below |
 | Is the solution right? | `verified_solution` in `score.json` | `true`, `false`, or `null` when a check was excluded |
 
 | Reason | Meaning |
 | --- | --- |
 | `app_reported_failure` | The app ended the run, for example at the time limit |
-| `no_final_answer` | The app reports success but saved no answer |
+| `no_final_answer` | The app reports success, but there is no text after the last tool call. Reasoning and remarks before a tool call are not an answer |
 | `context_full` | The server cut a reply because the context was full. An incomplete session can still hold a right solution |
-| `deliverable_missing_or_untouched` | A required file is missing, or none was written during the session |
-| `no_server_log` | Only with `unknown`: a full context cannot be ruled out |
+| `deliverable_missing_or_untouched` | At least one required file is missing or was not written during the session |
+| `no_server_log` | Only with `unknown`: the server log has no figures for the run, so a full context cannot be ruled out |
+| `server_log_incomplete` | Only with `unknown`: a reply has no end in the log, or the log has fewer replies than the session needed. Each round of tool calls takes one, and the final answer one more |
 
 An incomplete session is an attempt. It is filed, scored and counted like any other.
 
@@ -65,7 +66,8 @@ first two questions. Those files are not changed; corrections are kept in a sepa
 | `run_id` | The app's id of the run |
 | `app_status`, `app_error`, `completion`, `incomplete_because` | See above |
 | `session_minutes` | From start to end of the run |
-| `deliverable_last_written_minutes` | When the deliverable got its final content. `null` when a part is missing or was never touched |
+| `deliverable_last_written_minutes` | When the last required file got its final content. `0.0` is a write in the first moments. `null` unless every required file was written during the session |
+| `final_answer_saved` | Whether the transcript has text after the last tool call. `null` without a transcript |
 | `transcript_saved` | `false` when the app kept no chat, as for a run that it reports as failed. Then `tool_calls`, `tool_errors`, `skills_read` and `to_review` are `null` |
 | `tool_calls`, `tool_errors`, `skills_read` | What the model used |
 | `tokens` | `prompt_evaluated` counts the prompt tokens processed, without those reused from the cache. `longest_reply` is the longest single reply, `largest_context` the most tokens held at the end of a reply. `null` when the log had no usable lines |

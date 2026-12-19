@@ -52,8 +52,9 @@ class CollectTest(unittest.TestCase):
         project = {"id": "p", "name": name, "root_path": str(self.base), "working_folder": str(self.base / "work")}
         run = {"id": "r", "task_id": "t", "status": "succeeded", "started_at": (BORN + 60) * 1000, "finished_at": (BORN + 180) * 1000,
                "thread_id": "c", "model": f"unsloth/{self.slot['model']}-GGUF", "error_code": None, "error": None, "created_at": BORN * 1000, **(run_change or {})}
-        answer = answer or [{"type": "tool-call", "toolName": "read_skill", "args": {"name": "dsp"}, "result": "ok"},
-                  {"type": "tool-call", "toolName": "terminal", "args": {"command": "curl https://example.com"}, "result": "Error: no"}, {"type": "text", "text": "done"}]
+        one_round = {"provenance": {"source": "local", "round_id": 0}}
+        answer = answer or [{"type": "tool-call", "toolName": "read_skill", "args": {"name": "dsp"}, "result": "ok", **one_round},
+                  {"type": "tool-call", "toolName": "terminal", "args": {"command": "curl https://example.com"}, "result": "Error: no", **one_round}, {"type": "text", "text": "done"}]
         with contextlib.closing(sqlite3.connect(self.base / "studio/studio.db")) as db:
             for name, row in (("scheduled_tasks", task), ("scheduled_task_runs", run), ("chat_projects", project)):
                 db.execute(f"CREATE TABLE {name} ({', '.join(row)})")
@@ -61,15 +62,20 @@ class CollectTest(unittest.TestCase):
             db.execute("CREATE TABLE chat_messages (thread_id, role, content_json, metadata_json, created_at)")
             db.executemany("INSERT INTO chat_messages VALUES ('c', ?, ?, '{}', ?)", [("user", json.dumps([{"type": "text", "text": "q"}]), 1), ("assistant", json.dumps(answer), 2)])
             db.commit()
-        line = "{}.{:02}.000.000 I slot print_timing: id  0 | task 1 | {} time =  {} ms /  {} tokens (x)\n"
+        def request(minute, second, task, prompt, output, context):
+            at, (prompt_ms, prompt_tokens), (output_ms, output_tokens) = f"{minute}.{second:02}.000.00", prompt, output
+            return (f"{at}0 I slot launch_slot_: id  0 | task {task} | processing task, is_child = 0\n"
+                    f"{at}1 I slot print_timing: id  0 | task {task} | prompt eval time = {prompt_ms} ms / {prompt_tokens} tokens (x)\n"
+                    f"{at}2 I slot print_timing: id  0 | task {task} |        eval time = {output_ms} ms / {output_tokens} tokens (x)\n"
+                    f"{at}3 I slot      release: id  0 | task {task} | stop processing: n_tokens = {context}, truncated = 0\n")
         log = self.base / f"studio/logs/llama-server/llama-{BORN}-port-1-try0.log"
         sampler = "0.00.000.000 I print_info: build 1 (abc) with x\n0.00.100.000 I srv load_model: loading model '/x/snapshots/{}'\n0.10.000.000 I srv load_model: initializing, n_slots = 1, n_ctx_slot = {}, x\n".format(weights or self.weights, context)
         values = " top_k = {top_k:.0f}, top_p = {top_p:.3f}, min_p = {min_p:.3f}, xtc_probability = 0.000, temp = {temp:.3f}\n"
         log.write_text(
-            sampler + line.format(0, 30, "prompt eval", 10, 999) + line.format(0, 30, "       eval", 10, 999)         # before the run
-            + "1.29.000.000 I slot launch_slot_: sampler params:\n" + values.format(**WANT["sampling"][self.slot["model"]]) + line.format(1, 30, "prompt eval", 500.0, 1000) + line.format(1, 31, "       eval", 2000.0, 100)
-            + line.format(2, 30, "prompt eval", 500.0, 500) + line.format(2, 31, "       eval", 2000.0, 60)
-            + "".join(f"{x}\n" for x in extra_log) + line.format(9, 0, "       eval", 10, 999))                                                    # after it
+            sampler + request(0, 30, 1, (10, 999), (10, 999), 99999)                                          # before the run
+            + "1.29.000.000 I slot launch_slot_: sampler params:\n" + values.format(**WANT["sampling"][self.slot["model"]])
+            + request(1, 30, 2, (500.0, 1000), (2000.0, 100), 1100) + request(2, 30, 3, (500.0, 500), (2000.0, 60), 1660)
+            + "".join(f"{x}\n" for x in extra_log) + request(9, 0, 4, (10, 999), (10, 999), 99999))               # and after it
         os.utime(log, (BORN + 600, BORN + 600))
 
     def save(self):
@@ -91,7 +97,7 @@ class CollectTest(unittest.TestCase):
         self.app()
         got = self.save()
         self.assertEqual(got["deviations"], [])
-        self.assertEqual(got["tokens"], {"requests": 2, "prompt_evaluated": 1500, "output": 160, "longest_reply": 100, "largest_context": None, "prompt_per_second": 1500.0, "output_per_second": 40.0})
+        self.assertEqual(got["tokens"], {"requests": 2, "prompt_evaluated": 1500, "output": 160, "longest_reply": 100, "largest_context": 1660, "prompt_per_second": 1500.0, "output_per_second": 40.0})
         self.assertEqual((got["session_minutes"], got["tool_calls"], got["tool_errors"], got["skills_read"]), (2.0, {"read_skill": 1, "terminal": 1}, 1, ["dsp"]))
         self.assertEqual(got["to_review"]["commands_that_name_a_network_tool_or_url"], 2)
         self.assertTrue((self.base / "private/submissions" / got["submission"] / "amp.cir").is_file())
@@ -99,6 +105,7 @@ class CollectTest(unittest.TestCase):
         self.assertEqual((got["app_status"], got["app_error"], got["completion"], got["incomplete_because"]), ("succeeded", None, "complete", []))
         self.assertEqual((got["run_id"], got["deliverable_last_written_minutes"], got["server"]["files"]), ("r", 1.75, [self.weights]))
         self.assertEqual((got["tokens"]["longest_reply"], got["schema"]), (100, "llm-bench-run/3"))
+        self.assertEqual((got["transcript_saved"], got["final_answer_saved"]), (True, True))
         self.assertNotIn("verified_solution", got)  # only score.json says that
         with self.assertRaises(SystemExit):
             self.save()  # never overwrites a collected session
@@ -163,40 +170,74 @@ class CollectTest(unittest.TestCase):
         got = self.save()
         self.assertEqual((got["app_status"], got["app_error"], got["completion"], got["transcript_saved"], got["deviations"]), ("failed", "time_limit", "incomplete", False, []))
         self.assertEqual(got["incomplete_because"], ["app_reported_failure", "deliverable_missing_or_untouched"])
-        self.assertEqual([got[k] for k in ("tool_calls", "tool_errors", "skills_read", "to_review", "deliverable_last_written_minutes")], [None] * 5)
+        self.assertEqual([got[k] for k in ("final_answer_saved", "tool_calls", "tool_errors", "skills_read", "to_review", "deliverable_last_written_minutes")], [None] * 6)
         self.assertEqual((got["session_minutes"], got["tokens"]["output"]), (2.0, 160))
         self.assertTrue((self.base / "private/submissions" / got["submission"] / "amp.cir").is_file())
 
 
-    def failure_mode(self, name, deliver=False):
-        """Save a run that ended in one of the observed ways. The app calls both succeeded."""
+    def mode(self, name, files=("amp.cir", "report.json")):
+        """Save a run that ended in one of the ways in the fixtures, leaving only these deliverables. The app calls each one succeeded."""
         mode = json.loads((Path(__file__).parent / "fixtures/failure-modes.json").read_text())[name]
-        (self.base / "work/report.json").unlink()
-        if not deliver:
-            (self.base / "work/amp.cir").unlink()
+        for f in {"amp.cir", "report.json"} - set(files):
+            (self.base / "work" / f).unlink()
         self.app(answer=mode["parts"], extra_log=mode["log"])
         got = self.save()
-        self.assertEqual((got["app_status"], got["completion"]), ("succeeded", "incomplete"))
+        self.assertEqual((got["app_status"], got["transcript_saved"]), ("succeeded", True))
         return got
 
     def test_a_run_ended_by_an_unknown_tool_is_incomplete(self):
-        got = self.failure_mode("unknown-tool")
-        self.assertEqual(got["incomplete_because"], ["deliverable_missing_or_untouched"])
-        self.assertEqual((got["tool_calls"], got["transcript_saved"]), ({"terminal": 1}, True))
+        got = self.mode("unknown-tool", files=())
+        self.assertEqual((got["completion"], got["incomplete_because"], got["tool_calls"]), ("incomplete", ["deliverable_missing_or_untouched"], {"terminal": 1}))
 
     def test_a_full_context_is_incomplete_and_keeps_what_there_is(self):
-        got = self.failure_mode("context-full", deliver=True)
-        self.assertEqual(got["incomplete_because"], ["context_full", "deliverable_missing_or_untouched"])
+        got = self.mode("context-full", files=("amp.cir",))
+        self.assertEqual((got["completion"], got["incomplete_because"]), ("incomplete", ["context_full", "deliverable_missing_or_untouched"]))
         self.assertEqual((got["tokens"]["longest_reply"], got["tokens"]["largest_context"]), (90000, 131050))
         self.assertTrue((self.base / "private/submissions" / got["submission"] / "amp.cir").is_file())  # the half that was written
         kept = json.loads((self.base / "private/transcripts" / f"{self.slot['session']}.json").read_text())
         self.assertIn("I will write the file now", json.dumps(kept["messages"]))
 
     def test_a_full_context_is_incomplete_even_with_both_files(self):
-        mode = json.loads((Path(__file__).parent / "fixtures/failure-modes.json").read_text())["context-full"]
-        self.app(answer=mode["parts"], extra_log=mode["log"])
+        got = self.mode("context-full")
+        self.assertEqual((got["completion"], got["incomplete_because"]), ("incomplete", ["context_full"]))
+
+    def test_reasoning_and_tool_calls_are_not_a_final_answer(self):
+        """Nor is text before the last tool call, or blank text after it."""
+        got = self.mode("no-final-answer")
+        self.assertEqual((got["completion"], got["incomplete_because"], got["final_answer_saved"]), ("incomplete", ["no_final_answer"], False))
+
+    def test_a_reply_without_an_end_in_the_log_leaves_completion_unknown(self):
+        got = self.mode("reply-without-an-end")
+        self.assertEqual((got["completion"], got["incomplete_because"]), ("unknown", ["server_log_incomplete"]))
+
+    def test_a_log_with_fewer_replies_than_the_session_leaves_completion_unknown(self):
+        got = self.mode("log-shorter-than-the-session")
+        self.assertEqual((got["completion"], got["incomplete_because"]), ("unknown", ["server_log_incomplete"]))
+
+    def test_a_known_reason_outweighs_an_incomplete_log(self):
+        got = self.mode("log-shorter-than-the-session", files=())
+        self.assertEqual((got["completion"], got["incomplete_because"]), ("incomplete", ["deliverable_missing_or_untouched"]))
+
+    def written(self, amp, report):
+        """What last_written says when the two files were written so many seconds after the start."""
+        for name, seconds in (("amp.cir", amp), ("report.json", report)):
+            os.utime(self.base / "work" / name, (BORN + 60 + seconds,) * 2)
+        return collect.last_written(self.base / "work", "CIR-01", (BORN + 60) * 1000)
+
+    def test_every_deliverable_must_be_written_in_the_session(self):
+        self.assertIsNone(self.written(-30, 60))
+        self.assertIsNone(self.written(60, -30))
+        self.assertEqual(self.written(30, 60), 1.0)
+
+    def test_the_start_is_compared_before_rounding(self):
+        self.assertEqual(self.written(0.1, 0.05), 0.0)  # both at once after the start: delivered
+        self.assertIsNone(self.written(-0.1, 0.1))  # rounds to the start, but was there before
+
+    def test_an_immediate_delivery_is_complete(self):
+        self.written(0.1, 0.1)
+        self.app()
         got = self.save()
-        self.assertEqual((got["app_status"], got["completion"], got["incomplete_because"]), ("succeeded", "incomplete", ["context_full"]))
+        self.assertEqual((got["completion"], got["deliverable_last_written_minutes"]), ("complete", 0.0))
 
     def test_without_a_server_log_completion_is_unknown(self):
         self.app()

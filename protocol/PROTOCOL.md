@@ -149,9 +149,10 @@ Sessions that were already scored keep their scores and are marked.
 
 - `run.json` keeps three things apart: what the app says about its run, whether the session was completed, and, in
   `score.json`, whether the solution is right. Revision 1 took the app's word for the second.
-- A full context and a missing deliverable make a session incomplete, even if the app reports success.
+- A full context, a missing or untouched deliverable and a missing final answer make a session incomplete, even if the
+  app reports success. If the server log does not cover the whole run, completion is unknown, not complete.
 - The server log is filed with each session. The longest reply and the largest context are recorded.
-- Two fixtures reproduce the ways a session can fail although the app reports success.
+- Fixtures reproduce the ways a session can fail although the app reports success, and gaps in the server log.
 - The steps now say what was done in batch 1: pause each task, keep the Mac awake, review before scoring.
 
 Not changed: the tasks, the scorers, the hidden cases, the rubric, the limits, the prompt, the skills, the models, their
