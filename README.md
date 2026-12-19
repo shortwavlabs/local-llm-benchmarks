@@ -1,0 +1,75 @@
+# Shortwav Labs — Local LLM Benchmarks
+
+An evidence-driven benchmark for engineering agents running locally, with an emphasis on audio DSP, circuit simulation and autonomous engineering workflows.
+
+## Research question
+
+How well can an open-weight model perform specialized engineering tasks with and without the Shortwav Labs agent skills, before any fine-tuning?
+
+We measure working deliverables and independent verification, not just persuasive explanations.
+
+## Sprint 01: local pilot (planned)
+
+| Model candidate | Role in pilot |
+| --- | --- |
+| NemoChonk 95B | Large local model |
+| Qwen4 35B | Mid-sized local model |
+| LFM 2.5 | Lightweight local model |
+
+These names are working labels. Record exact model identifiers, checkpoint revisions, quantization, runtime, hardware, context window, sampling settings, reasoning configuration and available tools before running the benchmark. Initial informal throughput observations are not benchmark results.
+
+### Four engineering challenges
+
+| ID | Task | Evidence of success |
+| --- | --- | --- |
+| CIR-01 | Convert an original transistor amplifier schematic to a SPICE netlist | Connectivity, operating point, gain and transient behavior independently checked in ngspice |
+| DSP-01 | Implement an original real-time audio processor in C++ | Compilation, numerical tests, stability, sanitizer checks and audio-thread allocation checks |
+| VDG-01 | Implement a fixed-point feedback processor | Frozen known-answer vectors, rounding, overflow and saturation behavior |
+| OPS-01 | Make a bounded repository change | Correct change, checkout coordination, verification, clean handoff and no unauthorized modifications |
+
+Task specifications, fixtures, reference solutions and scoring thresholds are **not yet frozen**. All circuits and firmware-like fixtures will be independently authored. No third-party firmware, proprietary code or product assets are needed.
+
+### Conditions
+
+- A: Fresh session with no Shortwav Labs skills.
+- B: Fresh session with the same frozen Shortwav Labs skill revision available.
+- Identical task text, tools, resource limits and evaluation criteria within each pair.
+- Record any differences in global instructions, runtime, tool access and context management.
+- Verify actual skill discovery and use rather than assuming installation implies use.
+- Keep reference solutions, hidden scoring vectors and other sessions' artifacts inaccessible to the evaluated models.
+- Prefer a preflight demonstrating isolation. If isolation cannot be enforced, record the run as non-blind and disclose the exposure.
+- Randomize or counterbalance condition order when feasible.
+
+The initial design is three models × four tasks × two conditions = 24 sessions. One session per cell is exploratory and cannot establish statistical significance or general model superiority.
+
+### Scoring
+
+The evaluator freezes task texts, reference implementations, executable checks and acceptance criteria before the first run. The model must deliver code or other required artifacts; explanation alone is not sufficient.
+
+Report task-level correctness, first-attempt success, failed checks, time to verified solution, input/output tokens, throughput, peak memory where measurable, tool usage, interventions and adherence to operational constraints. Record missing measurements rather than estimating them. Keep objective checks separate from independent code review and listening judgments.
+
+Use anonymous submission IDs for independent review when practical. Publish negative results and any deviations without retroactively relaxing criteria.
+
+## Repository layout (proposed)
+
+```text
+protocol/          Frozen evaluation procedure and public scoring rules
+tasks/             Original task specifications and public fixtures
+harness/           Deterministic test and scoring tooling
+results/           Sanitized, reviewed per-run summaries and comparisons
+```
+
+The repository is public: keep withheld solutions, hidden test vectors, raw transcripts, private model files and credentials in an approved private location outside this repository. Publish content digests where useful for reproducibility, not secrets or private artifacts. Public tasks and scorers may become discoverable by connected models; record that limitation and disable network access for controlled runs where feasible.
+
+## Dependencies and next steps
+
+1. Complete integration and verify installed skills in [agent-skills](https://github.com/shortwavlabs/agent-skills).
+2. Freeze the exact skill revision and record model/runtime configurations.
+3. Design and test the four original challenges, including known-good and deliberately defective solutions.
+4. Freeze the evaluation protocol and scoring before launching sessions.
+5. Run the pilot in fresh local sessions, independently review deliverables and publish sanitized summaries.
+6. Decide whether additional benchmarks or fine-tuning are warranted.
+
+Later work may include hosted-model comparisons (Claude, GLM and MiniMax), repeated runs and a controlled measurement of the effect of the skills on the same hosted-model setup. Those are not part of Sprint 01.
+
+No benchmark sessions have been run and no performance claims are made here.
