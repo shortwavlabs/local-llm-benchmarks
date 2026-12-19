@@ -61,6 +61,14 @@ results/           Sanitized, reviewed per-run summaries and comparisons
 
 The repository is public: keep withheld solutions, hidden test vectors, raw transcripts, private model files and credentials in an approved private location outside this repository. Publish content digests where useful for reproducibility, not secrets or private artifacts. Public tasks and scorers may become discoverable by connected models; record that limitation and disable network access for controlled runs where feasible.
 
+## Weekend deliverable: Shortwav Labs blog post
+
+The outcome of Sprint 01 should be a public, evidence-led article on the Shortwav Labs website about engineering with local LLMs and reusable agent skills.
+
+The article will introduce the three models and test environment, explain the with-skills versus without-skills experiment, present objective results and selected independent code-review findings, and discuss what the evidence suggests about the need for fine-tuning. Include negative results, limitations, actual timings and tested configurations, and link to reproducible public benchmark materials. Distinguish measured outcomes from informal impressions and avoid generalizing from a single run per condition.
+
+Prepare the article after results have been reviewed; publication is subject to owner review. Do not publish private transcripts, withheld solutions, credentials, or unsupported performance claims.
+
 ## Dependencies and next steps
 
 1. Complete integration and verify installed skills in [agent-skills](https://github.com/shortwavlabs/agent-skills).
@@ -68,7 +76,8 @@ The repository is public: keep withheld solutions, hidden test vectors, raw tran
 3. Design and test the four original challenges, including known-good and deliberately defective solutions.
 4. Freeze the evaluation protocol and scoring before launching sessions.
 5. Run the pilot in fresh local sessions, independently review deliverables and publish sanitized summaries.
-6. Decide whether additional benchmarks or fine-tuning are warranted.
+6. Prepare the Shortwav Labs blog article from the reviewed evidence.
+7. Decide whether additional benchmarks or fine-tuning are warranted.
 
 Later work may include hosted-model comparisons (Claude, GLM and MiniMax), repeated runs and a controlled measurement of the effect of the skills on the same hosted-model setup. Those are not part of Sprint 01.
 
