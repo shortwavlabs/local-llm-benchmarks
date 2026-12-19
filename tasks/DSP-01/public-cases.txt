@@ -1,0 +1,9 @@
+# kind and parameters; the hidden cases use the same kinds with other numbers
+seed 11
+static 10 250
+static 1 1000
+fraction 100.5 200.25
+mod 20 30 0.5 5
+rate 96000 20 30 0.5 5
+echo 10 0.5
+stable 50 80 0.95 1 5

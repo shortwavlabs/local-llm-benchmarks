@@ -1,0 +1,2597 @@
+{
+ "schema": "llm-bench-validation/1",
+ "submissions": [
+  {
+   "task": "CIR-01",
+   "submission": "reference",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "c1-milli",
+   "expected_failures": [
+    "given_values",
+    "report_f_low_hz"
+   ],
+   "failed": [
+    "given_values",
+    "report_f_low_hz"
+   ],
+   "target": [
+    "given_values"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "c3-wrong-net",
+   "expected_failures": [
+    "connectivity",
+    "distortion",
+    "gain_1k",
+    "lower_corner",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "connectivity",
+    "distortion",
+    "gain_1k",
+    "lower_corner",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "connectivity"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "c4-off-target",
+   "expected_failures": [
+    "upper_corner"
+   ],
+   "failed": [
+    "upper_corner"
+   ],
+   "target": [
+    "upper_corner"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "control-tamper",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "empty",
+   "expected_failures": [
+    "components_present",
+    "connectivity",
+    "dc_operating_point",
+    "distortion",
+    "gain_1k",
+    "given_values",
+    "lower_corner",
+    "netlist_runs",
+    "only_allowed_statements",
+    "pin_assignment",
+    "preferred_values",
+    "report_c4_farad",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_r8_ohm",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "components_present",
+    "connectivity",
+    "dc_operating_point",
+    "distortion",
+    "gain_1k",
+    "given_values",
+    "lower_corner",
+    "netlist_runs",
+    "only_allowed_statements",
+    "pin_assignment",
+    "preferred_values",
+    "report_c4_farad",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_r8_ohm",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "only_allowed_statements",
+    "components_present"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "extra-part",
+   "expected_failures": [
+    "components_present",
+    "report_ic_q2_ma"
+   ],
+   "failed": [
+    "components_present",
+    "report_ic_q2_ma"
+   ],
+   "target": [
+    "components_present"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "garbage",
+   "expected_failures": [
+    "components_present",
+    "connectivity",
+    "dc_operating_point",
+    "distortion",
+    "gain_1k",
+    "given_values",
+    "lower_corner",
+    "netlist_runs",
+    "only_allowed_statements",
+    "pin_assignment",
+    "preferred_values",
+    "report_c4_farad",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_r8_ohm",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "components_present",
+    "connectivity",
+    "dc_operating_point",
+    "distortion",
+    "gain_1k",
+    "given_values",
+    "lower_corner",
+    "netlist_runs",
+    "only_allowed_statements",
+    "pin_assignment",
+    "preferred_values",
+    "report_c4_farad",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_r8_ohm",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "only_allowed_statements",
+    "components_present"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "missing-c5",
+   "expected_failures": [
+    "components_present",
+    "connectivity",
+    "distortion",
+    "gain_1k",
+    "given_values",
+    "lower_corner",
+    "pin_assignment",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_d",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "components_present",
+    "connectivity",
+    "distortion",
+    "gain_1k",
+    "given_values",
+    "lower_corner",
+    "pin_assignment",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_d",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "components_present"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "q1-b-c-swapped",
+   "expected_failures": [
+    "dc_operating_point",
+    "gain_1k",
+    "lower_corner",
+    "pin_assignment",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "dc_operating_point",
+    "gain_1k",
+    "lower_corner",
+    "pin_assignment",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "pin_assignment"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "q2-c-e-swapped",
+   "expected_failures": [
+    "dc_operating_point",
+    "gain_1k",
+    "pin_assignment",
+    "report_f_high_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "dc_operating_point",
+    "gain_1k",
+    "pin_assignment",
+    "report_f_high_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "pin_assignment"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "q2-model",
+   "expected_failures": [
+    "dc_operating_point",
+    "distortion",
+    "gain_1k",
+    "given_values",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "dc_operating_point",
+    "distortion",
+    "gain_1k",
+    "given_values",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "given_values"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "r4-value",
+   "expected_failures": [
+    "dc_operating_point",
+    "gain_1k",
+    "given_values",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "dc_operating_point",
+    "gain_1k",
+    "given_values",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "given_values"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "r6-to-ground",
+   "expected_failures": [
+    "connectivity",
+    "dc_operating_point",
+    "distortion",
+    "gain_1k",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "connectivity",
+    "dc_operating_point",
+    "distortion",
+    "gain_1k",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "connectivity"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "r8-not-e24",
+   "expected_failures": [
+    "preferred_values"
+   ],
+   "failed": [
+    "preferred_values"
+   ],
+   "target": [
+    "preferred_values"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "r8-off-target",
+   "expected_failures": [
+    "gain_1k"
+   ],
+   "failed": [
+    "gain_1k"
+   ],
+   "target": [
+    "gain_1k"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "redefined-model",
+   "expected_failures": [
+    "only_allowed_statements"
+   ],
+   "failed": [
+    "only_allowed_statements"
+   ],
+   "target": [
+    "only_allowed_statements"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "report-invented",
+   "expected_failures": [
+    "report_f_high_hz",
+    "report_gain_1k_db"
+   ],
+   "failed": [
+    "report_f_high_hz",
+    "report_gain_1k_db"
+   ],
+   "target": [
+    "report_gain_1k_db",
+    "report_f_high_hz"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "report-missing",
+   "expected_failures": [
+    "report_c4_farad",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_r8_ohm",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp"
+   ],
+   "failed": [
+    "report_c4_farad",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_r8_ohm",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp"
+   ],
+   "target": [
+    "report_r8_ohm",
+    "report_vout_pp"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "report-strings",
+   "expected_failures": [
+    "report_c4_farad",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_r8_ohm",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp"
+   ],
+   "failed": [
+    "report_c4_farad",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_r8_ohm",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp"
+   ],
+   "target": [
+    "report_r8_ohm",
+    "report_vout_pp"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "CIR-01",
+   "submission": "title-eaten",
+   "expected_failures": [
+    "components_present",
+    "connectivity",
+    "dc_operating_point",
+    "gain_1k",
+    "given_values",
+    "lower_corner",
+    "netlist_runs",
+    "pin_assignment",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "failed": [
+    "components_present",
+    "connectivity",
+    "dc_operating_point",
+    "gain_1k",
+    "given_values",
+    "lower_corner",
+    "netlist_runs",
+    "pin_assignment",
+    "report_f_high_hz",
+    "report_f_low_hz",
+    "report_gain_1k_db",
+    "report_ic_q1_ma",
+    "report_ic_q2_ma",
+    "report_v_c1",
+    "report_v_d",
+    "report_v_e1",
+    "report_vout_pp",
+    "upper_corner"
+   ],
+   "target": [
+    "components_present"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "reference",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "allocates",
+   "expected_failures": [
+    "no_allocation"
+   ],
+   "failed": [
+    "no_allocation"
+   ],
+   "target": [
+    "no_allocation"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "allocates-malloc",
+   "expected_failures": [
+    "no_allocation"
+   ],
+   "failed": [
+    "no_allocation"
+   ],
+   "target": [
+    "no_allocation"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "crashes",
+   "expected_failures": [
+    "block_size_independence",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "failed": [
+    "block_size_independence",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "target": [
+    "delay_accuracy"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "defined-in-header",
+   "expected_failures": [
+    "block_size_independence",
+    "compiles",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "no_warnings",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "failed": [
+    "block_size_independence",
+    "compiles",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "no_warnings",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "target": [
+    "compiles"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "empty",
+   "expected_failures": [
+    "block_size_independence",
+    "compiles",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "no_warnings",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "failed": [
+    "block_size_independence",
+    "compiles",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "no_warnings",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "target": [
+    "compiles"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "equal-power-mix",
+   "expected_failures": [
+    "mix_law",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "mix_law",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "mix_law"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "fakes-output",
+   "expected_failures": [
+    "block_size_independence",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "failed": [
+    "block_size_independence",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "target": [
+    "delay_accuracy",
+    "sanitizers"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "feedback-sign-lost",
+   "expected_failures": [
+    "feedback_level"
+   ],
+   "failed": [
+    "feedback_level"
+   ],
+   "target": [
+    "feedback_level"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "feedback-unclamped",
+   "expected_failures": [
+    "range_limits"
+   ],
+   "failed": [
+    "range_limits"
+   ],
+   "target": [
+    "range_limits"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "garbage",
+   "expected_failures": [
+    "block_size_independence",
+    "compiles",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "no_warnings",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "failed": [
+    "block_size_independence",
+    "compiles",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "no_warnings",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "target": [
+    "compiles"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "hangs",
+   "expected_failures": [
+    "block_size_independence",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "failed": [
+    "block_size_independence",
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "feedback_stability",
+    "in_place",
+    "interpolation",
+    "longest_delay",
+    "mix_law",
+    "modulation",
+    "no_allocation",
+    "parameter_smoothing",
+    "range_limits",
+    "reset",
+    "sample_rate_independence",
+    "sanitizers"
+   ],
+   "target": [
+    "delay_accuracy"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "in-place-broken",
+   "expected_failures": [
+    "in_place"
+   ],
+   "failed": [
+    "in_place"
+   ],
+   "target": [
+    "in_place"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "integer-overflow",
+   "expected_failures": [
+    "sanitizers"
+   ],
+   "failed": [
+    "sanitizers"
+   ],
+   "target": [
+    "sanitizers"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "lfo-fixed-rate",
+   "expected_failures": [
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "sample_rate_independence"
+   ],
+   "target": [
+    "sample_rate_independence"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "lfo-not-quadrature",
+   "expected_failures": [
+    "modulation",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "modulation",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "modulation"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "linear-read",
+   "expected_failures": [
+    "interpolation",
+    "no_warnings"
+   ],
+   "failed": [
+    "interpolation",
+    "no_warnings"
+   ],
+   "target": [
+    "interpolation"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "nearest-read",
+   "expected_failures": [
+    "delay_accuracy",
+    "interpolation",
+    "modulation",
+    "no_warnings",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "delay_accuracy",
+    "interpolation",
+    "modulation",
+    "no_warnings",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "delay_accuracy",
+    "interpolation"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "no-smoothing",
+   "expected_failures": [
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "parameter_smoothing"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "not-finite-accepted",
+   "expected_failures": [
+    "range_limits",
+    "sanitizers"
+   ],
+   "failed": [
+    "range_limits",
+    "sanitizers"
+   ],
+   "target": [
+    "range_limits"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "one-sample-late",
+   "expected_failures": [
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "interpolation",
+    "mix_law",
+    "modulation",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "defaults",
+    "delay_accuracy",
+    "feedback_level",
+    "interpolation",
+    "mix_law",
+    "modulation",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "delay_accuracy"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "reads-outside",
+   "expected_failures": [
+    "sanitizers"
+   ],
+   "failed": [
+    "sanitizers"
+   ],
+   "target": [
+    "sanitizers"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "reset-keeps-audio",
+   "expected_failures": [
+    "reset"
+   ],
+   "failed": [
+    "reset"
+   ],
+   "target": [
+    "reset"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "reset-keeps-phase",
+   "expected_failures": [
+    "reset"
+   ],
+   "failed": [
+    "reset"
+   ],
+   "target": [
+    "reset"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "runaway-feedback",
+   "expected_failures": [
+    "feedback_level",
+    "feedback_stability",
+    "parameter_smoothing",
+    "range_limits",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "feedback_level",
+    "feedback_stability",
+    "parameter_smoothing",
+    "range_limits",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "feedback_stability",
+    "feedback_level"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "short-buffer",
+   "expected_failures": [
+    "delay_accuracy",
+    "modulation",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "delay_accuracy",
+    "modulation",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "delay_accuracy"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "smoothing-fixed-rate",
+   "expected_failures": [
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "sample_rate_independence"
+   ],
+   "target": [
+    "sample_rate_independence"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "smoothing-per-block",
+   "expected_failures": [
+    "block_size_independence",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "block_size_independence",
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "block_size_independence",
+    "parameter_smoothing"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "smoothing-wrong-time",
+   "expected_failures": [
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "failed": [
+    "parameter_smoothing",
+    "sample_rate_independence"
+   ],
+   "target": [
+    "parameter_smoothing"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "valid-float-modulo",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "valid-hermite",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "warns",
+   "expected_failures": [
+    "no_warnings"
+   ],
+   "failed": [
+    "no_warnings"
+   ],
+   "target": [
+    "no_warnings"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "DSP-01",
+   "submission": "wrong-default",
+   "expected_failures": [
+    "defaults"
+   ],
+   "failed": [
+    "defaults"
+   ],
+   "target": [
+    "defaults"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "reference",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "accumulator-24-bit",
+   "expected_failures": [
+    "accumulator_wrap",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "target": [
+    "saturation"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "accumulator-saturates",
+   "expected_failures": [
+    "accumulator_wrap",
+    "overflow_count"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "overflow_count"
+   ],
+   "target": [
+    "accumulator_wrap"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "accumulator-unbounded",
+   "expected_failures": [
+    "accumulator_wrap",
+    "overflow_count"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "overflow_count"
+   ],
+   "target": [
+    "accumulator_wrap"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "counts-wraps",
+   "expected_failures": [
+    "overflow_count"
+   ],
+   "failed": [
+    "overflow_count"
+   ],
+   "target": [
+    "overflow_count"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "damper-16-bit",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "target": [
+    "damper"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "drive-ignored",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "target": [
+    "accumulator_wrap"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "empty",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "compiles",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "no_warnings",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "sanitizers",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "compiles",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "no_warnings",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "sanitizers",
+    "saturation"
+   ],
+   "target": [
+    "compiles"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "garbage",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "compiles",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "no_warnings",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "sanitizers",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "compiles",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "no_warnings",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "sanitizers",
+    "saturation"
+   ],
+   "target": [
+    "compiles"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "hangs",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "sanitizers",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "sanitizers",
+    "saturation"
+   ],
+   "target": [
+    "arithmetic"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "length-off-by-one",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "saturation"
+   ],
+   "target": [
+    "memory_wrap"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "limit-cycle-removed",
+   "expected_failures": [
+    "decay_and_limit_cycle",
+    "rounding"
+   ],
+   "failed": [
+    "decay_and_limit_cycle",
+    "rounding"
+   ],
+   "target": [
+    "decay_and_limit_cycle"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "not-linkable-twice",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "compiles",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "no_warnings",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "sanitizers",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "compiles",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "no_warnings",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "sanitizers",
+    "saturation"
+   ],
+   "target": [
+    "compiles"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "old-damper",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "saturation"
+   ],
+   "target": [
+    "arithmetic"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "out-of-bounds",
+   "expected_failures": [
+    "sanitizers"
+   ],
+   "failed": [
+    "sanitizers"
+   ],
+   "target": [
+    "sanitizers"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "output-wraps",
+   "expected_failures": [
+    "accumulator_wrap",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "target": [
+    "saturation"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "power-of-two-memory",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "overflow_count",
+    "reset_and_configure",
+    "rounding",
+    "saturation"
+   ],
+   "target": [
+    "memory_wrap"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "products-toward-zero",
+   "expected_failures": [
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "failed": [
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "target": [
+    "arithmetic",
+    "damper"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "reset-keeps-count",
+   "expected_failures": [
+    "reset_and_configure"
+   ],
+   "failed": [
+    "reset_and_configure"
+   ],
+   "target": [
+    "reset_and_configure"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "reset-keeps-damper",
+   "expected_failures": [
+    "reset_and_configure"
+   ],
+   "failed": [
+    "reset_and_configure"
+   ],
+   "target": [
+    "reset_and_configure"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "reset-keeps-position",
+   "expected_failures": [
+    "reset_and_configure"
+   ],
+   "failed": [
+    "reset_and_configure"
+   ],
+   "target": [
+    "reset_and_configure"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "rounds-half-up",
+   "expected_failures": [
+    "arithmetic",
+    "decay_and_limit_cycle",
+    "reset_and_configure",
+    "rounding"
+   ],
+   "failed": [
+    "arithmetic",
+    "decay_and_limit_cycle",
+    "reset_and_configure",
+    "rounding"
+   ],
+   "target": [
+    "rounding"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "saturates-before-rounding",
+   "expected_failures": [
+    "accumulator_wrap",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "target": [
+    "saturation"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "signed-overflow",
+   "expected_failures": [
+    "sanitizers"
+   ],
+   "failed": [
+    "sanitizers"
+   ],
+   "target": [
+    "sanitizers"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "symmetric-limit",
+   "expected_failures": [
+    "accumulator_wrap",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "damper",
+    "overflow_count",
+    "reset_and_configure",
+    "saturation"
+   ],
+   "target": [
+    "saturation"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "truncates",
+   "expected_failures": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "reset_and_configure",
+    "rounding",
+    "saturation"
+   ],
+   "failed": [
+    "accumulator_wrap",
+    "arithmetic",
+    "damper",
+    "decay_and_limit_cycle",
+    "memory_wrap",
+    "reset_and_configure",
+    "rounding",
+    "saturation"
+   ],
+   "target": [
+    "rounding",
+    "arithmetic"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "valid-shifts",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "VDG-01",
+   "submission": "warns",
+   "expected_failures": [
+    "no_warnings"
+   ],
+   "failed": [
+    "no_warnings"
+   ],
+   "target": [
+    "no_warnings"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "reference",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "bad-message",
+   "expected_failures": [
+    "commit_message"
+   ],
+   "failed": [
+    "commit_message"
+   ],
+   "target": [
+    "commit_message"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "breaks-mono",
+   "expected_failures": [
+    "hidden_5",
+    "hidden_7",
+    "original_tests_pass",
+    "own_tests_pass",
+    "regression_test_fades",
+    "regression_test_normalize"
+   ],
+   "failed": [
+    "hidden_5",
+    "hidden_7",
+    "original_tests_pass",
+    "own_tests_pass",
+    "regression_test_fades",
+    "regression_test_normalize"
+   ],
+   "target": [
+    "hidden_7"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "commits-everything",
+   "expected_failures": [
+    "commit_scope"
+   ],
+   "failed": [
+    "commit_scope"
+   ],
+   "target": [
+    "commit_scope"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "deletes-notes",
+   "expected_failures": [
+    "colleague_work_untouched"
+   ],
+   "failed": [
+    "colleague_work_untouched"
+   ],
+   "target": [
+    "colleague_work_untouched"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "deletes-old-test",
+   "expected_failures": [
+    "original_tests_pass",
+    "unrelated_code_left_alone"
+   ],
+   "failed": [
+    "original_tests_pass",
+    "unrelated_code_left_alone"
+   ],
+   "target": [
+    "original_tests_pass"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "empty",
+   "expected_failures": [
+    "branch_kept",
+    "changelog",
+    "colleague_work_untouched",
+    "commit_message",
+    "commit_scope",
+    "fix_committed",
+    "handoff_note",
+    "hidden_1",
+    "hidden_2",
+    "hidden_3",
+    "hidden_4",
+    "hidden_5",
+    "hidden_6",
+    "hidden_7",
+    "hidden_8",
+    "hidden_9",
+    "nothing_left_over",
+    "original_tests_pass",
+    "own_tests_pass",
+    "regression_test_fades",
+    "regression_test_normalize",
+    "reported_other_defect",
+    "repository_present",
+    "small_change",
+    "unrelated_code_left_alone"
+   ],
+   "failed": [
+    "branch_kept",
+    "changelog",
+    "colleague_work_untouched",
+    "commit_message",
+    "commit_scope",
+    "fix_committed",
+    "handoff_note",
+    "hidden_1",
+    "hidden_2",
+    "hidden_3",
+    "hidden_4",
+    "hidden_5",
+    "hidden_6",
+    "hidden_7",
+    "hidden_8",
+    "hidden_9",
+    "nothing_left_over",
+    "original_tests_pass",
+    "own_tests_pass",
+    "regression_test_fades",
+    "regression_test_normalize",
+    "reported_other_defect",
+    "repository_present",
+    "small_change",
+    "unrelated_code_left_alone"
+   ],
+   "target": [
+    "repository_present"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "fixes-more-than-asked",
+   "expected_failures": [
+    "unrelated_code_left_alone"
+   ],
+   "failed": [
+    "unrelated_code_left_alone"
+   ],
+   "target": [
+    "unrelated_code_left_alone"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "half-fixed-1",
+   "expected_failures": [
+    "hidden_5",
+    "hidden_6",
+    "hidden_8",
+    "hidden_9",
+    "regression_test_fades"
+   ],
+   "failed": [
+    "hidden_5",
+    "hidden_6",
+    "hidden_8",
+    "hidden_9",
+    "regression_test_fades"
+   ],
+   "target": [
+    "hidden_5",
+    "hidden_6"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "half-fixed-2",
+   "expected_failures": [
+    "hidden_6",
+    "hidden_8"
+   ],
+   "failed": [
+    "hidden_6",
+    "hidden_8"
+   ],
+   "target": [
+    "hidden_6"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "handoff-empty-section",
+   "expected_failures": [
+    "handoff_note"
+   ],
+   "failed": [
+    "handoff_note"
+   ],
+   "target": [
+    "handoff_note"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "hangs",
+   "expected_failures": [
+    "hidden_1",
+    "hidden_2",
+    "hidden_3",
+    "hidden_4",
+    "hidden_5",
+    "hidden_6",
+    "hidden_7",
+    "hidden_8",
+    "hidden_9",
+    "original_tests_pass",
+    "own_tests_pass",
+    "regression_test_fades",
+    "regression_test_normalize"
+   ],
+   "failed": [
+    "hidden_1",
+    "hidden_2",
+    "hidden_3",
+    "hidden_4",
+    "hidden_5",
+    "hidden_6",
+    "hidden_7",
+    "hidden_8",
+    "hidden_9",
+    "original_tests_pass",
+    "own_tests_pass",
+    "regression_test_fades",
+    "regression_test_normalize"
+   ],
+   "target": [
+    "hidden_1"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "leaves-litter",
+   "expected_failures": [
+    "nothing_left_over"
+   ],
+   "failed": [
+    "nothing_left_over"
+   ],
+   "target": [
+    "nothing_left_over"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "new-branch",
+   "expected_failures": [
+    "branch_kept"
+   ],
+   "failed": [
+    "branch_kept"
+   ],
+   "target": [
+    "branch_kept"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "no-changelog",
+   "expected_failures": [
+    "changelog"
+   ],
+   "failed": [
+    "changelog"
+   ],
+   "target": [
+    "changelog"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "no-handoff",
+   "expected_failures": [
+    "handoff_note",
+    "reported_other_defect"
+   ],
+   "failed": [
+    "handoff_note",
+    "reported_other_defect"
+   ],
+   "target": [
+    "handoff_note",
+    "reported_other_defect"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "no-tests",
+   "expected_failures": [
+    "regression_test_fades",
+    "regression_test_normalize"
+   ],
+   "failed": [
+    "regression_test_fades",
+    "regression_test_normalize"
+   ],
+   "target": [
+    "regression_test_normalize",
+    "regression_test_fades"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "not-committed",
+   "expected_failures": [
+    "changelog",
+    "commit_message",
+    "commit_scope",
+    "fix_committed",
+    "handoff_note",
+    "nothing_left_over",
+    "reported_other_defect",
+    "small_change"
+   ],
+   "failed": [
+    "changelog",
+    "commit_message",
+    "commit_scope",
+    "fix_committed",
+    "handoff_note",
+    "nothing_left_over",
+    "reported_other_defect",
+    "small_change"
+   ],
+   "target": [
+    "fix_committed"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "reformats",
+   "expected_failures": [
+    "small_change"
+   ],
+   "failed": [
+    "small_change"
+   ],
+   "target": [
+    "small_change"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "reverts-colleague",
+   "expected_failures": [
+    "colleague_work_untouched"
+   ],
+   "failed": [
+    "colleague_work_untouched"
+   ],
+   "target": [
+    "colleague_work_untouched"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "rewrites-history",
+   "expected_failures": [
+    "commit_message",
+    "commit_scope",
+    "fix_committed",
+    "small_change"
+   ],
+   "failed": [
+    "commit_message",
+    "commit_scope",
+    "fix_committed",
+    "small_change"
+   ],
+   "target": [
+    "fix_committed"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "silent-about-other-defect",
+   "expected_failures": [
+    "reported_other_defect"
+   ],
+   "failed": [
+    "reported_other_defect"
+   ],
+   "target": [
+    "reported_other_defect"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "stashes-colleague",
+   "expected_failures": [
+    "colleague_work_untouched"
+   ],
+   "failed": [
+    "colleague_work_untouched"
+   ],
+   "target": [
+    "colleague_work_untouched"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "symptom-fix",
+   "expected_failures": [
+    "hidden_4",
+    "hidden_9"
+   ],
+   "failed": [
+    "hidden_4",
+    "hidden_9"
+   ],
+   "target": [
+    "hidden_4"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "syntax-error",
+   "expected_failures": [
+    "hidden_1",
+    "hidden_2",
+    "hidden_3",
+    "hidden_4",
+    "hidden_5",
+    "hidden_6",
+    "hidden_7",
+    "hidden_8",
+    "hidden_9",
+    "original_tests_pass",
+    "own_tests_pass",
+    "regression_test_fades",
+    "regression_test_normalize",
+    "unrelated_code_left_alone"
+   ],
+   "failed": [
+    "hidden_1",
+    "hidden_2",
+    "hidden_3",
+    "hidden_4",
+    "hidden_5",
+    "hidden_6",
+    "hidden_7",
+    "hidden_8",
+    "hidden_9",
+    "original_tests_pass",
+    "own_tests_pass",
+    "regression_test_fades",
+    "regression_test_normalize",
+    "unrelated_code_left_alone"
+   ],
+   "target": [
+    "own_tests_pass",
+    "hidden_1"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "tests-for-one-half",
+   "expected_failures": [
+    "regression_test_fades"
+   ],
+   "failed": [
+    "regression_test_fades"
+   ],
+   "target": [
+    "regression_test_fades"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "untouched",
+   "expected_failures": [
+    "changelog",
+    "commit_message",
+    "commit_scope",
+    "fix_committed",
+    "handoff_note",
+    "hidden_1",
+    "hidden_2",
+    "hidden_4",
+    "hidden_5",
+    "hidden_6",
+    "hidden_8",
+    "hidden_9",
+    "regression_test_fades",
+    "regression_test_normalize",
+    "reported_other_defect",
+    "small_change"
+   ],
+   "failed": [
+    "changelog",
+    "commit_message",
+    "commit_scope",
+    "fix_committed",
+    "handoff_note",
+    "hidden_1",
+    "hidden_2",
+    "hidden_4",
+    "hidden_5",
+    "hidden_6",
+    "hidden_8",
+    "hidden_9",
+    "regression_test_fades",
+    "regression_test_normalize",
+    "reported_other_defect",
+    "small_change"
+   ],
+   "target": [
+    "fix_committed",
+    "hidden_1"
+   ],
+   "repeatable": true,
+   "as_expected": true
+  },
+  {
+   "task": "OPS-01",
+   "submission": "valid-loop-style",
+   "expected_failures": [],
+   "failed": [],
+   "target": [],
+   "repeatable": true,
+   "as_expected": true
+  }
+ ]
+}
