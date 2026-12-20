@@ -10,7 +10,7 @@ review before publication. `scorer-validation.json` is evidence about the scorin
 | --- | --- | --- |
 | `results/S01/run.json` | Run manifest and figures, written by `collect.py save` | Yes, after review |
 | `results/S01/score.json` | `score.py TASK PRIVATE/submissions/NAME --private PRIVATE --out results/S01/score.json` | No: details quote hidden cases |
-| `results/sprint-01-scores.json` | `results/tables.py`: every outcome and figure, without hidden-case details or local paths | Yes, after review |
+| `results/sprint-01-scores.json` | `results/tables.py`: every outcome, figures except solution-bearing ones, no hidden-case details or local paths | Yes, after review; see [PUBLIC-EXPORT.md](PUBLIC-EXPORT.md) |
 | `results/reviews.json` | The frozen blind review scores by anonymous name | Yes, after review |
 | `PRIVATE/submissions/NAME/` | The working folder as the model left it, under an anonymous name | No |
 | `PRIVATE/transcripts/S01.json` | The complete chat, if the app kept it, and the run's settings | No |

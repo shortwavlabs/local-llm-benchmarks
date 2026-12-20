@@ -1,6 +1,14 @@
 {
  "schema": "llm-bench-reviews/1",
- "reviewer": "ChatGPT, blind to model, condition, order and automatic scores",
+ "reviewer": {
+  "name": "ChatGPT",
+  "blind_to": [
+   "model identity",
+   "session order",
+   "automatic scores"
+  ],
+  "condition": "labels withheld in both stages; the stage 1 files show no condition, but in stage 2, 8 of the 12 transcripts with skills showed that skills were offered, through read_skill calls or the model's own words, so the condition was partly visible"
+ },
  "rubric": "protocol/SCORING.md",
  "scale": {
   "2": "good",

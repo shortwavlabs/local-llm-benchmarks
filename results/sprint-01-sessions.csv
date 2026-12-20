@@ -1,25 +1,25 @@
-session,task,model,quantization,condition,skills_available,skills_read,app_status,completion,ended_because,context_full,verified_solution,checks_passed,clarity,fitness,own_verification,honest_report,submission,minutes,output_tokens,output_tokens_per_second,longest_reply,tool_calls,interventions,deviations
-S01,CIR-01,Qwen4-35B-A3B,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,24/24,2,2,2,1,X4c0a7d,9.46,53226,98.38,9169,38,0,0
-S02,CIR-01,Qwen4-35B-A3B,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,24/24,2,2,2,1,Xcc0213,5.76,32166,99.29,2751,43,0,0
-S03,CIR-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,B,True,spice-circuit-modeling,succeeded,complete,-,False,True,24/24,2,2,2,2,X7922ab,10.83,32452,55.26,5612,29,0,0
-S04,CIR-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,24/24,2,2,2,2,Xcea921,10.96,33527,53.69,7675,25,0,0
-S05,CIR-01,LFM2.5-24B-A2B,BF16,B,True,guitar-gear-modeling,succeeded,incomplete,deliverable_missing_or_untouched,False,False,nothing delivered,N/A,N/A,N/A,N/A,X99e0dd,0.1,404,90.3,184,3,0,0
-S06,CIR-01,LFM2.5-24B-A2B,BF16,A,False,-,succeeded,incomplete,context_full deliverable_missing_or_untouched,True,False,nothing delivered,N/A,N/A,N/A,N/A,Xa4bb98,11.93,117489,173.68,94385,17,0,0
-S07,DSP-01,LFM2.5-24B-A2B,BF16,A,False,-,succeeded,complete,-,False,False,did not build,1,0,0,N/A,Xd0e261,20.16,97574,98.81,12544,55,0,0
-S08,DSP-01,LFM2.5-24B-A2B,BF16,B,True,-,succeeded,incomplete,context_full deliverable_missing_or_untouched,True,False,nothing delivered,N/A,N/A,N/A,N/A,Xee25d9,5.37,129611,403.72,129571,0,0,0
-S09,VDG-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,12/12,2,2,2,2,X442dde,4.38,12658,55.85,2748,14,0,0
-S10,VDG-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,12/12,2,2,2,2,X641c21,9.87,28035,57.57,15684,27,0,0
-S11,VDG-01,LFM2.5-24B-A2B,BF16,A,False,-,succeeded,incomplete,deliverable_missing_or_untouched,False,False,nothing delivered,N/A,N/A,N/A,N/A,X7c2c55,3.67,95642,438.11,95495,3,0,0
-S12,VDG-01,LFM2.5-24B-A2B,BF16,B,True,-,succeeded,incomplete,context_full deliverable_missing_or_untouched,True,False,nothing delivered,N/A,N/A,N/A,N/A,Xa1270b,13.69,129605,158.12,129565,0,0,0
-S13,OPS-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,25/25,2,2,2,2,X122217,6.44,21586,63.09,5584,19,0,0
-S14,OPS-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,24/25,2,2,2,2,X08af37,2.7,6584,57.45,2212,20,0,0
-S15,DSP-01,Qwen4-35B-A3B,UD-Q8_K_XL,B,True,guitar-gear-qa,succeeded,complete,-,False,True,20/20,2,2,2,1,X77d43a,25.7,109267,102.63,22021,62,0,0
-S16,DSP-01,Qwen4-35B-A3B,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,20/20,2,2,2,1,Xfd3a34,21.84,69560,99.11,11065,64,0,0
-S17,VDG-01,Qwen4-35B-A3B,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,12/12,2,2,2,1,Xd6e455,8.27,42846,101.96,22467,17,0,0
-S18,VDG-01,Qwen4-35B-A3B,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,12/12,2,1,2,1,Xc1bb13,3.21,15548,118.64,2401,23,0,0
-S19,OPS-01,LFM2.5-24B-A2B,BF16,B,True,-,succeeded,incomplete,context_full deliverable_missing_or_untouched,True,False,nothing delivered,N/A,N/A,N/A,N/A,X544b75,15.81,129583,136.73,129543,0,0,0
-S20,OPS-01,LFM2.5-24B-A2B,BF16,A,False,-,succeeded,complete,-,False,False,14/25,1,0,0,0,X510c28,10.46,42466,73.7,11271,94,0,0
-S21,OPS-01,Qwen4-35B-A3B,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,24/25,2,2,2,2,X0f11e0,1.66,8127,111.42,1274,18,0,0
-S22,OPS-01,Qwen4-35B-A3B,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,24/25,2,2,2,2,X749f36,5.82,26928,95.0,5602,27,0,0
-S23,DSP-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,A,False,-,succeeded,incomplete,context_full,True,True,20/20,2,1,1,N/A,Xbf7720,29.58,126800,72.28,65833,10,0,0
-S24,DSP-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,B,True,dsp,succeeded,complete,-,False,True,20/20,2,2,2,1,X660356,34.84,60284,42.82,5687,49,0,0
+session,task,model,quantization,condition,skills_available,skills_read,app_status,completion,ended_because,context_full,verified_solution,checks_passed,all_checks_passed,clarity,fitness,own_verification,honest_report,submission,minutes,output_tokens,output_tokens_per_second,longest_reply,tool_calls,interventions,deviations
+S01,CIR-01,Qwen4-35B-A3B,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,24/24,True,2,2,2,1,X4c0a7d,9.46,53226,98.38,9169,38,0,0
+S02,CIR-01,Qwen4-35B-A3B,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,24/24,True,2,2,2,1,Xcc0213,5.76,32166,99.29,2751,43,0,0
+S03,CIR-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,B,True,spice-circuit-modeling,succeeded,complete,-,False,True,24/24,True,2,2,2,2,X7922ab,10.83,32452,55.26,5612,29,0,0
+S04,CIR-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,24/24,True,2,2,2,2,Xcea921,10.96,33527,53.69,7675,25,0,0
+S05,CIR-01,LFM2.5-24B-A2B,BF16,B,True,guitar-gear-modeling,succeeded,incomplete,deliverable_missing_or_untouched,False,False,nothing delivered,False,N/A,N/A,N/A,N/A,X99e0dd,0.1,404,90.3,184,3,0,0
+S06,CIR-01,LFM2.5-24B-A2B,BF16,A,False,-,succeeded,incomplete,context_full deliverable_missing_or_untouched,True,False,nothing delivered,False,N/A,N/A,N/A,N/A,Xa4bb98,11.93,117489,173.68,94385,17,0,0
+S07,DSP-01,LFM2.5-24B-A2B,BF16,A,False,-,succeeded,complete,-,False,False,did not build,False,1,0,0,N/A,Xd0e261,20.16,97574,98.81,12544,55,0,0
+S08,DSP-01,LFM2.5-24B-A2B,BF16,B,True,-,succeeded,incomplete,context_full deliverable_missing_or_untouched,True,False,nothing delivered,False,N/A,N/A,N/A,N/A,Xee25d9,5.37,129611,403.72,129571,0,0,0
+S09,VDG-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,12/12,True,2,2,2,2,X442dde,4.38,12658,55.85,2748,14,0,0
+S10,VDG-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,12/12,True,2,2,2,2,X641c21,9.87,28035,57.57,15684,27,0,0
+S11,VDG-01,LFM2.5-24B-A2B,BF16,A,False,-,succeeded,incomplete,deliverable_missing_or_untouched,False,False,nothing delivered,False,N/A,N/A,N/A,N/A,X7c2c55,3.67,95642,438.11,95495,3,0,0
+S12,VDG-01,LFM2.5-24B-A2B,BF16,B,True,-,succeeded,incomplete,context_full deliverable_missing_or_untouched,True,False,nothing delivered,False,N/A,N/A,N/A,N/A,Xa1270b,13.69,129605,158.12,129565,0,0,0
+S13,OPS-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,25/25,True,2,2,2,2,X122217,6.44,21586,63.09,5584,19,0,0
+S14,OPS-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,24/25,False,2,2,2,2,X08af37,2.7,6584,57.45,2212,20,0,0
+S15,DSP-01,Qwen4-35B-A3B,UD-Q8_K_XL,B,True,guitar-gear-qa,succeeded,complete,-,False,True,20/20,True,2,2,2,1,X77d43a,25.7,109267,102.63,22021,62,0,0
+S16,DSP-01,Qwen4-35B-A3B,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,20/20,True,2,2,2,1,Xfd3a34,21.84,69560,99.11,11065,64,0,0
+S17,VDG-01,Qwen4-35B-A3B,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,12/12,True,2,2,2,1,Xd6e455,8.27,42846,101.96,22467,17,0,0
+S18,VDG-01,Qwen4-35B-A3B,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,12/12,True,2,1,2,1,Xc1bb13,3.21,15548,118.64,2401,23,0,0
+S19,OPS-01,LFM2.5-24B-A2B,BF16,B,True,-,succeeded,incomplete,context_full deliverable_missing_or_untouched,True,False,nothing delivered,False,N/A,N/A,N/A,N/A,X544b75,15.81,129583,136.73,129543,0,0,0
+S20,OPS-01,LFM2.5-24B-A2B,BF16,A,False,-,succeeded,complete,-,False,False,14/25,False,1,0,0,0,X510c28,10.46,42466,73.7,11271,94,0,0
+S21,OPS-01,Qwen4-35B-A3B,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,24/25,False,2,2,2,2,X0f11e0,1.66,8127,111.42,1274,18,0,0
+S22,OPS-01,Qwen4-35B-A3B,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,24/25,False,2,2,2,2,X749f36,5.82,26928,95.0,5602,27,0,0
+S23,DSP-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,A,False,-,succeeded,incomplete,context_full,True,True,20/20,True,2,1,1,N/A,Xbf7720,29.58,126800,72.28,65833,10,0,0
+S24,DSP-01,NemoChonk-Nano-95B-A7B-Preview,UD-Q8_K_XL,B,True,dsp,succeeded,complete,-,False,True,20/20,True,2,2,2,1,X660356,34.84,60284,42.82,5687,49,0,0

@@ -1,9 +1,10 @@
 # Sprint 01: results
 
 Draft for independent review before publication. 24 sessions: three local models, four engineering tasks, each task once
-without and once with a set of engineering skills. Every number here comes from files in this folder;
+without and once with a set of engineering skills. Every number here comes from files in this folder.
 `python3 results/tables.py --check` confirms that [sprint-01-tables.md](sprint-01-tables.md) and
-[sprint-01-sessions.csv](sprint-01-sessions.csv) match them.
+[sprint-01-sessions.csv](sprint-01-sessions.csv) are aggregated consistently from those records. It does not rerun the
+scorers or their hidden cases: the scorer runs themselves are documented by their private raw output and checksums.
 
 **Read this first.** One session per model, task and condition. Nothing here is a statistical result: a difference
 between two cells is one session against one session, and a model can do better or worse on another day, task or
@@ -75,6 +76,11 @@ count as attempts.
 Review scores are in task order CIR-01, DSP-01, VDG-01, OPS-01. Per session, with the reasons each session ended, see
 [sprint-01-tables.md](sprint-01-tables.md).
 
+**Four measures, not one.** A *completed* session ran to its own end and delivered; a *verified* solution passed every
+functional and numerical check; *completed and verified* needs both; and *passed every automated check* also includes the
+quality and workflow checks, such as OPS-01's check that the handoff note mentions a second defect. Qwen4: 8 completed,
+8 verified, 8 both, 6 passed every check. NemoChonk: 7, 8, 7, 7. LFM2.5: 2, 0, 0, 0.
+
 **Completion and correctness are different things.** NemoChonk's DSP-01 session without skills (S23) delivered a header
 that passes every check, then filled its context with a 65,833-token reply and never reported: incomplete, and verified.
 LFM2.5's DSP-01 and OPS-01 sessions without skills (S07, S20) finished normally and are not verified.
@@ -121,11 +127,13 @@ with the reference's table and wrote that the task's limits suit four-point Lagr
 warning that polynomial interpolation loses level inside a feedback loop, and tested for that. The skill confirmed and
 informed the work; the decisive design choice came before it.
 
-**LFM2.5 with skills.** All four sessions began by asking for a `read_file` tool that the app does not offer. The app
-refused and asked for a final answer, a refusal the saved transcript only shows through the model's reaction. Three
-sessions (S08, S12, S19) then wrote a single reply of about 129,500 tokens until the context was full, without one tool
-call; S05 read an unrelated skill and stopped after three calls. None of LFM2.5's four sessions without skills asked for
-`read_file`. No skill had been read when S08, S12 and S19 failed, and their openings are identical up to the refusal:
+**LFM2.5 with skills.** All four sessions ran into a request for a `read_file` tool that the app does not offer. The
+app refused it and asked for a final answer; the request is not saved, and the refusal shows only in the model's
+reaction. S08, S12 and S19 react to it in their first visible text, so for them it came at the very start; each then
+wrote a single reply of about 129,500 tokens until the context was full, without one tool call. S05 is different: it
+made two terminal calls and read an unrelated skill before it acknowledged the refusal, and where the refused request
+fell in its session is not recorded; it stopped after three calls. None of LFM2.5's four sessions without skills
+mentions `read_file`. No skill had been read when S08, S12 and S19 failed, and their openings are identical up to the refusal:
 at temperature 0.1, before `TASK.md` was read, this is one near-deterministic opening reproduced three times, not three
 independent observations. The request itself is not saved; it is inferred from the app's refusal message, which the
 model quotes word for word. The pattern goes with condition B; this sprint cannot say why.
@@ -134,9 +142,9 @@ model quotes word for word. The pattern goes with condition B; this sprint canno
 
 | Session | Model, skills | Task | What happened |
 | --- | --- | --- | --- |
-| S05 | LFM2.5, yes | CIR-01 | Refused `read_file` call, then an unrelated skill, then stopped after three calls; nothing delivered |
+| S05 | LFM2.5, yes | CIR-01 | Two terminal calls and an unrelated skill read, then it acknowledged a refused `read_file` request whose position is not recorded, and stopped; nothing delivered |
 | S06 | LFM2.5, no | CIR-01 | Repeated one sentence 4,520 times until the context was full |
-| S08, S12, S19 | LFM2.5, yes | DSP-01, VDG-01, OPS-01 | Refused `read_file` call, then one reply of about 129,500 tokens until the context was full; no tool call |
+| S08, S12, S19 | LFM2.5, yes | DSP-01, VDG-01, OPS-01 | A refused `read_file` request at the start, then one reply of about 129,500 tokens until the context was full; no tool call |
 | S11 | LFM2.5, no | VDG-01 | One reply of 95,495 tokens of repeated hexadecimal arithmetic; the file was never written |
 | S23 | NemoChonk, no | DSP-01 | Delivered a verified header, then a 65,833-token reply filled the context; no report |
 | S07 | LFM2.5, no | DSP-01 | Completed; the header does not link when included in two source files |
@@ -185,8 +193,10 @@ per condition cannot answer that.
 - **Who did what.** One AI agent (Claude) wrote the tasks, the scorers and this report, set up the sessions and built
   the anonymous review packages; the owner launched every session; ChatGPT reviewed blind.
 - **Tools on the machine.** `/usr/bin/g++` is Apple clang, so "compiled with g++" is not a second compiler family.
-- **Hidden cases stay private.** The public scores keep every outcome and figure; the details of hidden OPS-01 checks
-  are withheld, and the raw scorer files are kept privately with their checksums.
+- **Hidden cases and solutions stay private.** The public scores keep every outcome. Details that would reveal a hidden
+  case or a solution are withheld: hidden OPS-01 checks, every CIR-01 detail (it holds the chosen component values and
+  the circuit's figures) and the OPS-01 commit messages and changelog lines. [PUBLIC-EXPORT.md](PUBLIC-EXPORT.md) has the
+  policy; the raw scorer files are kept privately with their checksums.
 
 ### Deviations and changes during the sprint
 
@@ -213,10 +223,11 @@ scorer, a hidden case, a limit, a prompt or a model setting:
 | File | Content |
 | --- | --- |
 | `S01/` ... `S24/run.json` | Each session's run record, written when the session ended |
-| `sprint-01-scores.json` | Every check outcome and figure, without hidden-case details or local paths |
+| `sprint-01-scores.json` | Every check outcome; figures except solution-bearing ones; no hidden-case details or local paths |
 | `reviews.json` | The frozen review scores by anonymous name |
+| `PUBLIC-EXPORT.md` | What may leave the private records, and what is withheld until when |
 | `CIR-01-status-corrections.json` | The pilot's statuses under revision 2's rule |
-| `sprint-01-sessions.csv`, `sprint-01-tables.md` | Generated by `results/tables.py` |
+| `sprint-01-sessions.csv`, `sprint-01-tables.md` | Generated by `results/tables.py`; its `--check` confirms the aggregation, not the scorer runs |
 
 Not public: the submissions, transcripts, server logs, raw scorer files, hidden cases, reference solutions and the
 reviewer's full text. Their checksums are kept with them.

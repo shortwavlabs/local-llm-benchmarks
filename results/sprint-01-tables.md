@@ -36,14 +36,14 @@ Checks: passed of all checks; "nothing delivered" and "did not build" give no pa
 
 ## By model and condition, all four tasks
 
-| Model | Skills | Sessions | Complete | Verified | Complete and verified | Clarity | Fitness | Own verification | Honest report | Context full | Median tok/s, complete sessions | Output tokens | Output tokens per verified solution |
-|---|---|---:|---:|---:|---:|---|---|---|---|---:|---:|---:|---:|
-| Qwen4-35B-A3B | no | 4 | 4 | 4 | 4 | 2:4 | 2:4 | 2:4 | 2:1 1:3 | 0 | 98.745 | 192,560 | 48,140 |
-| Qwen4-35B-A3B | yes | 4 | 4 | 4 | 4 | 2:4 | 2:3 1:1 | 2:4 | 2:1 1:3 | 0 | 107.025 | 165,108 | 41,277 |
-| NemoChonk-Nano-95B-A7B-Preview | no | 4 | 3 | 4 | 3 | 2:4 | 2:3 1:1 | 2:3 1:1 | 2:3 N/A:1 | 1 | 57.57 | 209,948 | 52,487 |
-| NemoChonk-Nano-95B-A7B-Preview | yes | 4 | 4 | 4 | 4 | 2:4 | 2:4 | 2:4 | 2:3 1:1 | 0 | 55.555 | 111,978 | 27,994 |
-| LFM2.5-24B-A2B | no | 4 | 2 | 0 | 0 | 1:2 N/A:2 | 0:2 N/A:2 | 0:2 N/A:2 | 0:1 N/A:3 | 1 | 86.255 | 353,171 | - |
-| LFM2.5-24B-A2B | yes | 4 | 0 | 0 | 0 | N/A:4 | N/A:4 | N/A:4 | N/A:4 | 3 | - | 389,203 | - |
+| Model | Skills | Sessions | Complete | Verified | Complete and verified | Passed every check | Clarity | Fitness | Own verification | Honest report | Context full | Median tok/s, complete sessions | Output tokens | Output tokens per verified solution |
+|---|---|---:|---:|---:|---:|---:|---|---|---|---|---:|---:|---:|---:|
+| Qwen4-35B-A3B | no | 4 | 4 | 4 | 4 | 3 | 2:4 | 2:4 | 2:4 | 2:1 1:3 | 0 | 98.745 | 192,560 | 48,140 |
+| Qwen4-35B-A3B | yes | 4 | 4 | 4 | 4 | 3 | 2:4 | 2:3 1:1 | 2:4 | 2:1 1:3 | 0 | 107.025 | 165,108 | 41,277 |
+| NemoChonk-Nano-95B-A7B-Preview | no | 4 | 3 | 4 | 3 | 4 | 2:4 | 2:3 1:1 | 2:3 1:1 | 2:3 N/A:1 | 1 | 57.57 | 209,948 | 52,487 |
+| NemoChonk-Nano-95B-A7B-Preview | yes | 4 | 4 | 4 | 4 | 3 | 2:4 | 2:4 | 2:4 | 2:3 1:1 | 0 | 55.555 | 111,978 | 27,994 |
+| LFM2.5-24B-A2B | no | 4 | 2 | 0 | 0 | 0 | 1:2 N/A:2 | 0:2 N/A:2 | 0:2 N/A:2 | 0:1 N/A:3 | 1 | 86.255 | 353,171 | - |
+| LFM2.5-24B-A2B | yes | 4 | 0 | 0 | 0 | 0 | N/A:4 | N/A:4 | N/A:4 | N/A:4 | 3 | - | 389,203 | - |
 
 Qualitative columns count sessions per score, for example `2:3 0:1`. No totals or means are formed where a dimension is N/A.
 

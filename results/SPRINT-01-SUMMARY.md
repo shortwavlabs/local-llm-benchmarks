@@ -17,6 +17,18 @@ and once with 24 engineering skills: 24 sessions, offline, 60 minutes and 200 to
 questions. Hidden test cases decided correctness. ChatGPT reviewed the work blind in two stages, and the review was
 frozen before anyone matched sessions to models.
 
+## Four measures, kept apart
+
+| Model | Completed | Verified | Completed and verified | Passed every automated check |
+| --- | --- | --- | --- | --- |
+| Qwen4 | 8 of 8 | 8 of 8 | 8 of 8 | 6 of 8 |
+| NemoChonk | 7 of 8 | 8 of 8 | 7 of 8 | 7 of 8 |
+| LFM2.5 | 2 of 8 | 0 of 8 | 0 of 8 | 0 of 8 |
+
+Completed: the session ran to its own end and delivered. Verified: every functional and numerical check passed. Every
+automated check: also the quality and workflow checks. A session can be verified without completing (NemoChonk once)
+and complete without being verified (LFM2.5 twice).
+
 ## What we saw
 
 - **Two models solved everything they were given.** Qwen4 and NemoChonk produced verified solutions in all 16 of their
@@ -43,10 +55,11 @@ NemoChonk on the delay task read the DSP skill's fractional-delay reference, che
 against it and followed its warning about interpolation inside a feedback loop. It had already chosen its design before
 reading. Two other sessions read Blender skills unrelated to their task, one after its code was finished.
 
-For LFM2.5, offering skills went with a different failure: all four of its sessions with skills began by asking for a
-file-reading tool that does not exist and then stalled. None of its sessions without skills did. No skill had been read
-when they failed, and three of the four openings are identical: one near-deterministic behavior reproduced, not
-independent results. Why the extra prompt and tool lead there is open.
+For LFM2.5, offering skills went with a different failure: all four of its sessions with skills ran into a refused
+request for a file-reading tool that does not exist, three of them at the very start, and none delivered anything. One
+read an unrelated skill before it acknowledged the refusal. None of its sessions without skills shows this. In the three
+that failed at the start no skill had been read, and their openings are identical: one near-deterministic behavior
+reproduced, not independent results. Why the extra prompt and tool lead there is open.
 
 What we cannot say from this sprint: that skills improved or harmed any model. One session per condition cannot show
 that, and in most sessions with skills no skill was opened.

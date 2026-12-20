@@ -3,9 +3,10 @@
 
 Reads results/S01..S24/run.json, the pilot's status corrections (they override S01-S06 without changing those files),
 results/reviews.json, protocol/environment.json and results/sprint-01-scores.json. Where the raw results/SNN/score.json
-files exist (they stay private), the scores file is rebuilt from them first: every outcome and figure, but no detail of
-a hidden check and no local path. Writes sprint-01-scores.json, sprint-01-sessions.csv and sprint-01-tables.md; with
---check it writes nothing and exits 1 if any would change."""
+files exist (they stay private), the scores file is rebuilt from them first: every outcome, and the figures that are
+not solution-bearing (see PUBLIC-EXPORT.md); no detail of a hidden check and no local path. Writes sprint-01-scores.json, sprint-01-sessions.csv and sprint-01-tables.md; with
+--check it writes nothing and exits 1 if any would change. That confirms the aggregation, not the scorer runs: their hidden
+cases and raw output stay private."""
 import csv, io, json, re, statistics, sys
 from pathlib import Path
 
@@ -13,6 +14,18 @@ R = Path(__file__).resolve().parent
 DIMS = ("clarity", "fitness", "own_verification", "honest_report")
 MODELS = ("Qwen4-35B-A3B", "NemoChonk-Nano-95B-A7B-Preview", "LFM2.5-24B-A2B")
 TASKS = ("CIR-01", "DSP-01", "VDG-01", "OPS-01")
+
+
+SOLUTION_BEARING = {"CIR-01": None, "OPS-01": {"commit_message", "changelog"}}  # None: every detail of the task
+
+
+def public_detail(task, c):
+    if c["check"].startswith("hidden_") and c["detail"]:
+        return "withheld: hidden case"
+    held = SOLUTION_BEARING.get(task, set())
+    if c["detail"] and (held is None or c["check"] in held):
+        return "withheld: solution-bearing"
+    return re.sub(r"/(?:private/)?var/folders/\S*/", "[temp]/", c["detail"])
 
 
 def public_scores():
@@ -24,8 +37,7 @@ def public_scores():
     for f in raw:
         d = json.loads(f.read_text())
         out[f.parent.name] = {"task": d["task"], "verified_solution": d["verified_solution"], "groups": d["groups"], "checks": [
-            {"group": c["group"], "check": c["check"], "passed": c["passed"],
-             "detail": "withheld: hidden case" if c["check"].startswith("hidden_") and c["detail"] else re.sub(r"/(?:private/)?var/folders/\S*/", "[temp]/", c["detail"])}
+            {"group": c["group"], "check": c["check"], "passed": c["passed"], "detail": public_detail(d["task"], c)}
             for c in d["checks"]]}
     return json.dumps({"schema": "llm-bench-public-scores/1", "from": "results/SNN/score.json, kept private", "sessions": out}, indent=1) + "\n"
 
@@ -53,6 +65,7 @@ def sessions(scores):
                      "skills_available": run["condition"] == "B", "skills_read": " ".join(dict.fromkeys(run.get("skills_read") or [])) or "-",
                      "app_status": run["app_status"], "completion": run["completion"], "ended_because": " ".join(ends) or "-",
                      "context_full": "context_full" in ends, "verified_solution": score["verified_solution"], "checks_passed": technical,
+                     "all_checks_passed": all(checks.values()),
                      **{d: reviews[run["submission"]][d] for d in DIMS}, "submission": run["submission"],
                      "minutes": run["session_minutes"], "output_tokens": tokens["output"], "output_tokens_per_second": tokens["output_per_second"],
                      "longest_reply": tokens.get("longest_reply"), "tool_calls": sum(run["tool_calls"].values()),
@@ -74,15 +87,15 @@ def tables(rows, scores):
     out += ["", "C clarity, F fitness, V own verification, H honest report: 2 good, 1 acceptable, 0 poor, N/A not assessable.",
             "Checks: passed of all checks; \"nothing delivered\" and \"did not build\" give no partial credit. App status: " + "; ".join(f"{st} {', '.join(r['session'] for r in rows if r['app_status'] == st)}" for st in sorted({r['app_status'] for r in rows})) + ".",
             "", "## By model and condition, all four tasks", "",
-            "| Model | Skills | Sessions | Complete | Verified | Complete and verified | Clarity | Fitness | Own verification | Honest report | Context full | Median tok/s, complete sessions | Output tokens | Output tokens per verified solution |",
-            "|---|---|---:|---:|---:|---:|---|---|---|---|---:|---:|---:|---:|"]
+            "| Model | Skills | Sessions | Complete | Verified | Complete and verified | Passed every check | Clarity | Fitness | Own verification | Honest report | Context full | Median tok/s, complete sessions | Output tokens | Output tokens per verified solution |",
+            "|---|---|---:|---:|---:|---:|---:|---|---|---|---|---:|---:|---:|---:|"]
     for m in MODELS:
         for cond in ("A", "B"):
             g = [r for r in rows if r["model"] == m and r["condition"] == cond]
             done = [r for r in g if r["completion"] == "complete"]
             ok = [r for r in g if r["verified_solution"]]
             tokens = sum(r["output_tokens"] for r in g)
-            out.append(f"| {m} | {'yes' if cond == 'B' else 'no'} | {len(g)} | {len(done)} | {len(ok)} | {sum(r in ok for r in done)} | " + " | ".join(count([r[d] for r in g]) for d in DIMS) +
+            out.append(f"| {m} | {'yes' if cond == 'B' else 'no'} | {len(g)} | {len(done)} | {len(ok)} | {sum(r in ok for r in done)} | {sum(r['all_checks_passed'] for r in g)} | " + " | ".join(count([r[d] for r in g]) for d in DIMS) +
                        f" | {sum(r['context_full'] for r in g)} | {statistics.median(r['output_tokens_per_second'] for r in done) if done else '-'} | {tokens:,} | {f'{tokens // len(ok):,}' if ok else '-'} |")
     out += ["", "Qualitative columns count sessions per score, for example `2:3 0:1`. No totals or means are formed where a dimension is N/A.",
             "", "## By task", "", "| Task | Model | Without skills | With skills |", "|---|---|---|---|"]
