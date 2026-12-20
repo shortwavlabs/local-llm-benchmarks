@@ -1,15 +1,17 @@
 # Results
 
-Batch 1, the six CIR-01 sessions, was run on 2026-12-19. Its results are reviewed but **not approved for publication**, so
-they are not in this repository. Batch 2 has not started. `scorer-validation.json` is evidence about the scoring tools,
-not about any model.
+All 24 Sprint 01 sessions were run on 2026-12-19 and 20, reviewed blind, scored and unblinded. The draft report is
+[SPRINT-01-REPORT.md](SPRINT-01-REPORT.md), with a short [research summary](SPRINT-01-SUMMARY.md); both await independent
+review before publication. `scorer-validation.json` is evidence about the scoring tools, not about any model.
 
 ## What a session leaves behind
 
 | Where | What | Public |
 | --- | --- | --- |
 | `results/S01/run.json` | Run manifest and figures, written by `collect.py save` | Yes, after review |
-| `results/S01/score.json` | `score.py TASK PRIVATE/submissions/NAME --private PRIVATE --out results/S01/score.json` | Yes, after review |
+| `results/S01/score.json` | `score.py TASK PRIVATE/submissions/NAME --private PRIVATE --out results/S01/score.json` | No: details quote hidden cases |
+| `results/sprint-01-scores.json` | `results/tables.py`: every outcome and figure, without hidden-case details or local paths | Yes, after review |
+| `results/reviews.json` | The frozen blind review scores by anonymous name | Yes, after review |
 | `PRIVATE/submissions/NAME/` | The working folder as the model left it, under an anonymous name | No |
 | `PRIVATE/transcripts/S01.json` | The complete chat, if the app kept it, and the run's settings | No |
 | `PRIVATE/server-logs/S01/` | The model server's log for the run, the evidence for `completion` and the token figures | No |

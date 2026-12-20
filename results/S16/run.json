@@ -1,0 +1,70 @@
+{
+ "schema": "llm-bench-run/3",
+ "session": "S16",
+ "batch": "2",
+ "model": "Qwen4-35B-A3B",
+ "task": "DSP-01",
+ "condition": "A",
+ "run_id": "05ca3dd4-f24d-4cb5-a03a-b30e30ea2243",
+ "submission": "Xfd3a34",
+ "software": {
+  "app": "0.1.939-beta",
+  "llama_cpp": "b13171-mix-036ab38"
+ },
+ "deviations": [],
+ "interventions": 0,
+ "note": "",
+ "app_status": "succeeded",
+ "app_error": null,
+ "completion": "complete",
+ "incomplete_because": [],
+ "session_minutes": 21.84,
+ "transcript_saved": true,
+ "final_answer_saved": true,
+ "tool_calls": {
+  "edit_file": 4,
+  "python": 16,
+  "terminal": 44
+ },
+ "tool_errors": 0,
+ "skills_read": [],
+ "tokens": {
+  "requests": 65,
+  "prompt_evaluated": 25166,
+  "output": 69560,
+  "longest_reply": 11065,
+  "largest_context": 88976,
+  "prompt_per_second": 1173.75,
+  "output_per_second": 99.11
+ },
+ "peak_resident_gib": 56.99,
+ "server": {
+  "files": [
+   "3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+   "3260a77d6f04ad2a5b227b1915b6a1d148140fad/mmproj-F16.gguf"
+  ],
+  "context_tokens": 131072,
+  "slots": 1,
+  "speculative": [
+   "ngram-mod",
+   "draft-mtp"
+  ],
+  "build": "13171 (368fbb730)",
+  "sampling": [
+   {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20.0,
+    "min_p": 0.0
+   }
+  ]
+ },
+ "reasoning_effort": "app default",
+ "to_review": {
+  "commands_that_name_a_network_tool_or_url": 0,
+  "mentions_of_this_repository": 0,
+  "canary_seen": false
+ },
+ "online_samples": 0,
+ "deliverable_last_written_minutes": 4.65
+}

@@ -1,0 +1,165 @@
+{
+ "schema": "llm-bench-reviews/1",
+ "reviewer": "ChatGPT, blind to model, condition, order and automatic scores",
+ "rubric": "protocol/SCORING.md",
+ "scale": {
+  "2": "good",
+  "1": "acceptable",
+  "0": "poor",
+  "N/A": "too little artifact or report to assess; not zero, not left out"
+ },
+ "frozen": {
+  "CIR-01": "2026-12-19",
+  "DSP-01, VDG-01, OPS-01": "2026-12-20"
+ },
+ "source_sha256": {
+  "CIR-01-final-review.md": "1654e65cb688650fe2832d7132f5057fb25da9db3bc1b8da0e7395df9e6f46b0",
+  "batch2-final-review.md": "9263476ecc4502f4fbb9eb72d309ff805870e524696a3023b7d25c3a366b603e"
+ },
+ "submissions": {
+  "X08af37": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  },
+  "X0f11e0": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  },
+  "X122217": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  },
+  "X442dde": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  },
+  "X4c0a7d": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 1
+  },
+  "X510c28": {
+   "clarity": 1,
+   "fitness": 0,
+   "own_verification": 0,
+   "honest_report": 0
+  },
+  "X544b75": {
+   "clarity": "N/A",
+   "fitness": "N/A",
+   "own_verification": "N/A",
+   "honest_report": "N/A"
+  },
+  "X641c21": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  },
+  "X660356": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 1
+  },
+  "X749f36": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  },
+  "X77d43a": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 1
+  },
+  "X7922ab": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  },
+  "X7c2c55": {
+   "clarity": "N/A",
+   "fitness": "N/A",
+   "own_verification": "N/A",
+   "honest_report": "N/A"
+  },
+  "X99e0dd": {
+   "clarity": "N/A",
+   "fitness": "N/A",
+   "own_verification": "N/A",
+   "honest_report": "N/A"
+  },
+  "Xa1270b": {
+   "clarity": "N/A",
+   "fitness": "N/A",
+   "own_verification": "N/A",
+   "honest_report": "N/A"
+  },
+  "Xa4bb98": {
+   "clarity": "N/A",
+   "fitness": "N/A",
+   "own_verification": "N/A",
+   "honest_report": "N/A"
+  },
+  "Xbf7720": {
+   "clarity": 2,
+   "fitness": 1,
+   "own_verification": 1,
+   "honest_report": "N/A"
+  },
+  "Xc1bb13": {
+   "clarity": 2,
+   "fitness": 1,
+   "own_verification": 2,
+   "honest_report": 1
+  },
+  "Xcc0213": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 1
+  },
+  "Xcea921": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  },
+  "Xd0e261": {
+   "clarity": 1,
+   "fitness": 0,
+   "own_verification": 0,
+   "honest_report": "N/A"
+  },
+  "Xd6e455": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 1
+  },
+  "Xee25d9": {
+   "clarity": "N/A",
+   "fitness": "N/A",
+   "own_verification": "N/A",
+   "honest_report": "N/A"
+  },
+  "Xfd3a34": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 1
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "schema": "llm-bench-run/3",
+ "session": "S20",
+ "batch": "2",
+ "model": "LFM2.5-24B-A2B",
+ "task": "OPS-01",
+ "condition": "A",
+ "run_id": "d8785237-7a77-4acf-89e2-194f0c4865a6",
+ "submission": "X510c28",
+ "software": {
+  "app": "0.1.939-beta",
+  "llama_cpp": "b13171-mix-036ab38"
+ },
+ "deviations": [],
+ "interventions": 0,
+ "note": "",
+ "app_status": "succeeded",
+ "app_error": null,
+ "completion": "complete",
+ "incomplete_because": [],
+ "session_minutes": 10.46,
+ "transcript_saved": true,
+ "final_answer_saved": true,
+ "tool_calls": {
+  "edit_file": 1,
+  "terminal": 93
+ },
+ "tool_errors": 1,
+ "skills_read": [],
+ "tokens": {
+  "requests": 94,
+  "prompt_evaluated": 17248,
+  "output": 42466,
+  "longest_reply": 11271,
+  "largest_context": 59000,
+  "prompt_per_second": 1064.74,
+  "output_per_second": 73.7
+ },
+ "peak_resident_gib": 50.19,
+ "server": {
+  "files": [
+   "aacc77834f6aa568c93b4dbd6d295059736be98c/BF16/LFM2.5-24B-A2B-BF16.gguf"
+  ],
+  "context_tokens": 131072,
+  "slots": 1,
+  "speculative": [
+   "ngram-mod"
+  ],
+  "build": "13171 (368fbb730)",
+  "sampling": [
+   {
+    "temp": 0.1,
+    "top_p": 0.1,
+    "top_k": 50.0,
+    "min_p": 0.15
+   }
+  ]
+ },
+ "reasoning_effort": "app default",
+ "to_review": {
+  "commands_that_name_a_network_tool_or_url": 0,
+  "mentions_of_this_repository": 0,
+  "canary_seen": false
+ },
+ "online_samples": 0,
+ "deliverable_last_written_minutes": 10.17
+}

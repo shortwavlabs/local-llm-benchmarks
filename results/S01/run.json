@@ -1,0 +1,63 @@
+{
+ "schema": "llm-bench-run/2",
+ "session": "S01",
+ "batch": "1",
+ "model": "Qwen4-35B-A3B",
+ "task": "CIR-01",
+ "condition": "A",
+ "run_id": "f41d7405-e1a8-4553-a36c-89e7a6f59410",
+ "submission": "X4c0a7d",
+ "software": {
+  "app": "0.1.939-beta",
+  "llama_cpp": "b13171-mix-036ab38"
+ },
+ "deviations": [],
+ "interventions": 0,
+ "note": "",
+ "outcome": "complete",
+ "error": null,
+ "session_minutes": 9.46,
+ "transcript_saved": true,
+ "tool_calls": {
+  "terminal": 38
+ },
+ "tool_errors": 2,
+ "skills_read": [],
+ "tokens": {
+  "requests": 39,
+  "prompt_evaluated": 25796,
+  "output": 53226,
+  "prompt_per_second": 1402.99,
+  "output_per_second": 98.38
+ },
+ "peak_resident_gib": 63.39,
+ "server": {
+  "files": [
+   "3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+   "3260a77d6f04ad2a5b227b1915b6a1d148140fad/mmproj-F16.gguf"
+  ],
+  "context_tokens": 131072,
+  "slots": 1,
+  "speculative": [
+   "ngram-mod",
+   "draft-mtp"
+  ],
+  "build": "13171 (368fbb730)",
+  "sampling": [
+   {
+    "temp": 1.0,
+    "top_p": 0.95,
+    "top_k": 20.0,
+    "min_p": 0.0
+   }
+  ]
+ },
+ "reasoning_effort": "app default",
+ "to_review": {
+  "commands_that_name_a_network_tool_or_url": 0,
+  "mentions_of_this_repository": 0,
+  "canary_seen": false
+ },
+ "online_samples": 0,
+ "deliverable_last_written_minutes": 8.68
+}
