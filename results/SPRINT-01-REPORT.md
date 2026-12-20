@@ -94,15 +94,21 @@ LFM2.5's DSP-01 and OPS-01 sessions without skills (S07, S20) finished normally 
 
 ### Skills: offered, read, applied
 
-Skills were offered in 12 sessions. A model sees a catalog of skill names and descriptions in its system prompt and
-can open one with `read_skill`; nothing points it to a skill. These are separate questions, and having skills available
-is not counted as using them:
+Skills were offered in 12 sessions, through a catalog in the system prompt and the `read_skill` tool; nothing points a
+model to a skill. **The catalog was small.** The app caps it at 1,536 bytes for models it rates below 9 billion
+parameters, and it rates by active parameters: 3, 7 and 2 billion here. With these 24 skills the catalog described only
+the four Blender guitar-product skills (`guitar-gear-materials`, `-modeling`, `-qa`, `guitar-product-render`) and
+listed the other 20, among them `dsp` and `spice-circuit-modeling`, by name only. This is reconstructed with the app's
+own catalog code and the frozen skills; the rendered prompt is not logged. It matches what the sessions show: S09 called
+its skills "likely Blender guitar", and both unrelated reads were of described Blender skills.
+
+Offered, read, relevant and applied are separate questions, and having skills available is not counted as using them:
 
 | Session | Model | Task | Read | Relevant to the task | Before the design was written | Applied, in the model's own words |
 | --- | --- | --- | --- | --- | --- | --- |
 | S03 | NemoChonk | CIR-01 | spice-circuit-modeling | yes | yes, step 5 | not demonstrably |
 | S24 | NemoChonk | DSP-01 | dsp, with its fractional-delay reference and example | yes | yes, before the header | yes, see below |
-| S15 | Qwen4 | DSP-01 | guitar-gear-qa (a Blender product QA skill) | no | no: step 133 of 145, after delivery | no |
+| S15 | Qwen4 | DSP-01 | guitar-gear-qa (a Blender product QA skill) | no | no: step 133 of 145, after the header's last change at step 122 | no |
 | S05 | LFM2.5 | CIR-01 | guitar-gear-modeling (a Blender modeling skill) | no | nothing was delivered | no |
 | S02, S08, S09, S12, S14, S18, S19, S21 | all | all | none | | | |
 
@@ -119,8 +125,10 @@ informed the work; the decisive design choice came before it.
 refused and asked for a final answer, a refusal the saved transcript only shows through the model's reaction. Three
 sessions (S08, S12, S19) then wrote a single reply of about 129,500 tokens until the context was full, without one tool
 call; S05 read an unrelated skill and stopped after three calls. None of LFM2.5's four sessions without skills asked for
-`read_file`. In S08, S12 and S19 no skill had been read before the failure, so this is an effect of what condition B
-adds to the prompt and the tool list, not of any skill's content. Why the tool list leads LFM2.5 there is not known.
+`read_file`. No skill had been read when S08, S12 and S19 failed, and their openings are identical up to the refusal:
+at temperature 0.1, before `TASK.md` was read, this is one near-deterministic opening reproduced three times, not three
+independent observations. The request itself is not saved; it is inferred from the app's refusal message, which the
+model quotes word for word. The pattern goes with condition B; this sprint cannot say why.
 
 ### Failure mechanisms
 
@@ -142,7 +150,7 @@ as `succeeded`.
 | Finding | Session | Model, skills | Connected to a skill? |
 | --- | --- | --- | --- |
 | Four-point Lagrange with numerical frequency-response checks (X660356) | S24 | NemoChonk, yes | Partly: the skill was read and cited, but the choice predates it; the checks came after reading it |
-| An extensive DSP reference and allocation test campaign (X77d43a) | S15 | Qwen4, yes | No: the only skill read was unrelated and came after the work |
+| An extensive DSP reference and allocation test campaign (X77d43a) | S15 | Qwen4, yes | No: the only skill read was unrelated and came after the header's last change |
 | A strong delay whose "fractional-delay" test used a whole-sample delay (Xfd3a34) | S16 | Qwen4, no | No skills |
 | Extensive fixed-point differential testing (X442dde) | S09 | NemoChonk, yes | No skill read |
 | Extensive fixed-point testing with measured coverage of wraps, ties and saturations (X641c21) | S10 | NemoChonk, no | No skills |
@@ -161,7 +169,9 @@ per condition cannot answer that.
 - **Precisions differ.** Two models at 8-bit dynamic quantization, one at 16 bits.
 - **One machine, one runtime.** Results depend on Unsloth Studio 0.1.939-beta and its llama.cpp build on this machine.
 - **Skill discovery in Unsloth Studio.** Skills are offered as a catalog in the system prompt and opened with
-  `read_skill`; there is no routing, and the instruction names no skill. The catalog is not in the saved transcripts.
+  `read_skill`; there is no routing, and the instruction names no skill. For these three models the catalog was capped
+  at 1,536 bytes and described only four Blender skills; the relevant skills appeared by name only. The catalog is not
+  in the saved transcripts or logs. Results with skills describe this catalog, not the skills' content.
 - **Partial visibility in review.** The reviewer saw skill use only where a model read a skill or wrote about skills.
   In 8 of the 12 sessions with skills a skill read or a model's own words showed that skills were offered; in the
   other four (S02, S14, S18, S21), nothing did. The reviewer was told that `read_skill` opens an engineering guide and asked to judge the work, not the option.

@@ -27,7 +27,7 @@ These are the selected GGUF model repositories. Parameter figures are taken from
 | VDG-01 | Implement a fixed-point feedback processor | Frozen known-answer vectors, rounding, overflow and saturation behavior |
 | OPS-01 | Make a bounded repository change | Correct change, checkout coordination, verification, clean handoff and no unauthorized modifications |
 
-The task specifications, scoring tools and protocol are written, tested and **frozen**. Batch 1, the six CIR-01 sessions, has been run; revision 2 of the protocol is approved for batch 2. All circuits and fixtures are original; no third-party firmware, proprietary code or product assets are used. Each task is in `tasks/<ID>/TASK.md`.
+The task specifications, scoring tools and protocol are written, tested and **frozen**. All 24 Sprint 01 sessions have been run, reviewed blind, scored and unblinded; the draft results are in [results/](results/README.md), awaiting independent review before publication. All circuits and fixtures are original; no third-party firmware, proprietary code or product assets are used. Each task is in `tasks/<ID>/TASK.md`.
 
 ### Conditions
 

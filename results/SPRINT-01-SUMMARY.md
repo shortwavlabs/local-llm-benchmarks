@@ -37,14 +37,16 @@ frozen before anyone matched sessions to models.
 
 ## Skills: available is not the same as used
 
-Skills were offered in 12 sessions. A relevant skill was read in 2, and its guidance shows in the reasoning of one:
+Skills were offered in 12 sessions, but the app's catalog, capped for models it rates as small, described only four
+Blender guitar-product skills and listed the relevant ones by name only. A relevant skill was read in 2, and its guidance shows in the reasoning of one:
 NemoChonk on the delay task read the DSP skill's fractional-delay reference, checked its own interpolation figures
 against it and followed its warning about interpolation inside a feedback loop. It had already chosen its design before
-reading. Two other sessions read skills unrelated to their task, one after the work was done.
+reading. Two other sessions read Blender skills unrelated to their task, one after its code was finished.
 
 For LFM2.5, offering skills went with a different failure: all four of its sessions with skills began by asking for a
-file-reading tool that does not exist and then stalled. None of its sessions without skills did. That points to the
-extra prompt and tool, not to anything a skill said.
+file-reading tool that does not exist and then stalled. None of its sessions without skills did. No skill had been read
+when they failed, and three of the four openings are identical: one near-deterministic behavior reproduced, not
+independent results. Why the extra prompt and tool lead there is open.
 
 What we cannot say from this sprint: that skills improved or harmed any model. One session per condition cannot show
 that, and in most sessions with skills no skill was opened.
