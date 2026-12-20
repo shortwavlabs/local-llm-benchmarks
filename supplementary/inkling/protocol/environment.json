@@ -151,19 +151,28 @@
   ],
   "runtime": {
    "server_options": "--parallel 1 -c 131072 --flash-attn on -ngl -1 --fit off --spec-type draft-dspark --spec-draft-n-max 2 --spec-draft-n-ubatch 64 --chat-template-kwargs {\"reasoning_effort\": \"high\"} --mmproj mmproj-F16.gguf",
-   "sampling_evidence": "The app's recommended sampling for this model. A scheduled task sends no sampling of its own; the app's own resolve_effective_sampling gives these values for Inkling and reproduces the observed sampling of all three Sprint 01 models. Not yet observed in a scheduled run: the collector compares every run with these values and files any difference as a deviation."
+   "sampling_evidence": "The app's recommended sampling for this model; a scheduled task sends none of its own. The app's own resolve_effective_sampling gives these values for Inkling and reproduces the observed sampling of all three Sprint 01 models. Observed in both smoke runs."
   },
   "differences": [
-   "Skill catalog: the app gives Inkling the 4,096-byte catalog, because its name carries no parameter count; it describes 8 skills (dsp-engineer, firmware-reverse-engineering, the four guitar-gear skills, plugdata-patch, vcv-rack-plugin) and names the other 16. The three Sprint 01 models got the 1,536-byte catalog with 4 described. Reconstructed with the app's own catalog code; the rendered prompt is not logged. I01 and I02's first prompts will show it: about 600 tokens more with skills means the small catalog, roughly twice that the large one.",
+   "Skill catalog: the app gives Inkling the 4,096-byte catalog, because its name carries no parameter count; it describes 8 skills (dsp-engineer, firmware-reverse-engineering, the four guitar-gear skills, plugdata-patch, vcv-rack-plugin) and names the other 16. The three Sprint 01 models got the 1,536-byte catalog with 4 described. Observed in the smoke pair: the first prompt was 1,145 tokens larger with skills (Sprint 01: 560 to 594), and the model's copy of its catalog has the same 8 described. Kept as it is.",
    "Speculative decoding: a DSpark draft model, 2 tokens per draft; Qwen4 and NemoChonk used n-gram and MTP drafts, LFM2.5 n-gram only.",
    "Server placement: -ngl -1 --fit off, chosen by the app; the vision projector is loaded.",
    "The reviewer knows the model: the cohort has one model, so it is not model-identity blinded.",
-   "Before the cohort the owner sent one chat message to Inkling, unrelated to the tasks; scheduled tasks start new chats and do not see it."
+   "Before the cohort the owner sent one chat message to Inkling, unrelated to the tasks, and the two smoke sessions ran on the loaded server (20 requests); scheduled tasks start new chats and do not see them, and chat memory is off.",
+   "Start: each session starts by a one-time schedule, run source 'schedule' instead of Sprint 01's 'manual' (Run now needs the app's signed-in window, unusable offline). A script switches Wi-Fi off before the start and on after filing; the frozen watcher and collector are unchanged."
   ],
-  "not_yet_observed": [
-   "Inkling's tool calls inside a scheduled task",
-   "the skill catalog it is actually shown",
-   "an Inkling session running offline"
-  ]
+  "smoke_pair": {
+   "date": "2026-12-20",
+   "sessions": [
+    "ISMOKE-A (no skills)",
+    "ISMOKE-B (24 skills)"
+   ],
+   "result": "both passed every criterion frozen before they ran: offline throughout, terminal and edit_file worked, frozen sampling, context, slot, draft-dspark and reasoning effort, plugdata-patch read with skills",
+   "first_prompt_tokens": {
+    "without skills": 1121,
+    "with skills": 2266
+   },
+   "records": "private, separate from the cohort's"
+  }
  }
 }
