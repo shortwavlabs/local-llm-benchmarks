@@ -151,14 +151,19 @@
   ],
   "runtime": {
    "server_options": "--parallel 1 -c 131072 --flash-attn on -ngl -1 --fit off --spec-type draft-dspark --spec-draft-n-max 2 --spec-draft-n-ubatch 64 --chat-template-kwargs {\"reasoning_effort\": \"high\"} --mmproj mmproj-F16.gguf",
-   "sampling_evidence": "the server's defaults from the model file; a request without sampling values, the owner's one chat before the cohort, ran with exactly these"
+   "sampling_evidence": "The app's recommended sampling for this model. A scheduled task sends no sampling of its own; the app's own resolve_effective_sampling gives these values for Inkling and reproduces the observed sampling of all three Sprint 01 models. Not yet observed in a scheduled run: the collector compares every run with these values and files any difference as a deviation."
   },
   "differences": [
-   "Skill catalog: the app gives Inkling the 4,096-byte catalog, because its name carries no parameter count; it describes 8 skills (dsp-engineer, firmware-reverse-engineering, the four guitar-gear skills, plugdata-patch, vcv-rack-plugin) and names the other 16. The three Sprint 01 models got the 1,536-byte catalog with 4 described.",
+   "Skill catalog: the app gives Inkling the 4,096-byte catalog, because its name carries no parameter count; it describes 8 skills (dsp-engineer, firmware-reverse-engineering, the four guitar-gear skills, plugdata-patch, vcv-rack-plugin) and names the other 16. The three Sprint 01 models got the 1,536-byte catalog with 4 described. Reconstructed with the app's own catalog code; the rendered prompt is not logged. I01 and I02's first prompts will show it: about 600 tokens more with skills means the small catalog, roughly twice that the large one.",
    "Speculative decoding: a DSpark draft model, 2 tokens per draft; Qwen4 and NemoChonk used n-gram and MTP drafts, LFM2.5 n-gram only.",
    "Server placement: -ngl -1 --fit off, chosen by the app; the vision projector is loaded.",
    "The reviewer knows the model: the cohort has one model, so it is not model-identity blinded.",
    "Before the cohort the owner sent one chat message to Inkling, unrelated to the tasks; scheduled tasks start new chats and do not see it."
+  ],
+  "not_yet_observed": [
+   "Inkling's tool calls inside a scheduled task",
+   "the skill catalog it is actually shown",
+   "an Inkling session running offline"
   ]
  }
 }
