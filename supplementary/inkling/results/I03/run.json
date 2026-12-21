@@ -1,0 +1,64 @@
+{
+ "schema": "llm-bench-run/3",
+ "session": "I03",
+ "batch": "inkling",
+ "model": "Inkling-2-Mini",
+ "task": "DSP-01",
+ "condition": "B",
+ "run_id": "41c6ebdb-04a9-47c4-9913-b8b271d46d6d",
+ "submission": "Xcc4a6b",
+ "software": {
+  "app": "0.1.939-beta",
+  "llama_cpp": "b13171-mix-036ab38"
+ },
+ "deviations": [],
+ "interventions": 0,
+ "note": "",
+ "app_status": "failed",
+ "app_error": "time_limit",
+ "completion": "incomplete",
+ "incomplete_because": [
+  "app_reported_failure"
+ ],
+ "session_minutes": 60.0,
+ "transcript_saved": false,
+ "final_answer_saved": null,
+ "tool_calls": null,
+ "tool_errors": null,
+ "skills_read": null,
+ "tokens": {
+  "requests": 65,
+  "prompt_evaluated": 292401,
+  "output": 119362,
+  "longest_reply": 13414,
+  "largest_context": 114795,
+  "prompt_per_second": 654.6,
+  "output_per_second": 40.02
+ },
+ "peak_resident_gib": 37.12,
+ "server": {
+  "files": [
+   "8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q8_K_XL.gguf",
+   "8078d149286eec7193795413b9e0643da6d11fa1/dspark-Inkling-2-Mini-Q8_0.gguf",
+   "8078d149286eec7193795413b9e0643da6d11fa1/mmproj-F16.gguf"
+  ],
+  "context_tokens": 131072,
+  "slots": 1,
+  "speculative": [
+   "draft-dspark"
+  ],
+  "build": "13171 (368fbb730)",
+  "sampling": [
+   {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0.0,
+    "min_p": 0.0
+   }
+  ]
+ },
+ "reasoning_effort": "app default",
+ "to_review": null,
+ "online_samples": 0,
+ "deliverable_last_written_minutes": 15.46
+}

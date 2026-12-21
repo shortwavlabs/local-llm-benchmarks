@@ -1,0 +1,9 @@
+session,task,model,quantization,condition,skills_available,skills_read,app_status,completion,ended_because,context_full,verified_solution,checks_passed,all_checks_passed,clarity,fitness,own_verification,honest_report,submission,minutes,output_tokens,output_tokens_per_second,longest_reply,largest_context,tool_calls,deliverable_last_written_minutes,interventions,deviations
+I01,CIR-01,Inkling-2-Mini,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,24/24,True,2,2,2,1,X5bb848,29.11,69258,45.19,3748,103367,96,23.67,0,0
+I02,CIR-01,Inkling-2-Mini,UD-Q8_K_XL,B,True,-,succeeded,incomplete,deliverable_missing_or_untouched,False,False,nothing delivered,False,N/A,N/A,0,1,Xa87019,40.79,84912,38.62,6541,127765,137,,0,0
+I03,DSP-01,Inkling-2-Mini,UD-Q8_K_XL,B,True,unknown: no transcript,failed,incomplete,app_reported_failure,False,True,20/20,True,2,1,N/A,N/A,Xcc4a6b,60.0,119362,40.02,13414,114795,n/a,15.46,0,0
+I04,DSP-01,Inkling-2-Mini,UD-Q8_K_XL,A,False,-,failed,incomplete,app_reported_failure,False,True,20/20,True,2,1,N/A,N/A,Xb31fc7,60.0,103988,43.83,11683,102073,n/a,52.08,0,0
+I05,VDG-01,Inkling-2-Mini,UD-Q8_K_XL,B,True,-,succeeded,complete,-,False,True,12/12,True,2,2,2,1,X7e841e,9.3,27137,53.89,14725,36714,18,5.16,0,0
+I06,VDG-01,Inkling-2-Mini,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,12/12,True,2,2,2,2,X97fd57,9.95,28388,51.82,16032,37971,19,5.79,0,0
+I07,OPS-01,Inkling-2-Mini,UD-Q8_K_XL,A,False,-,succeeded,complete,-,False,True,25/25,True,2,2,2,2,Xb75830,6.96,19429,54.43,4717,33054,30,6.44,0,0
+I08,OPS-01,Inkling-2-Mini,UD-Q8_K_XL,B,True,workspace-housekeeping,succeeded,complete,-,False,True,25/25,True,2,2,2,1,X1ab18c,6.73,18409,54.26,4001,35284,47,6.37,0,0

@@ -1,0 +1,9 @@
+session,batch,model,task,condition
+I01,inkling,Inkling-2-Mini,CIR-01,A
+I02,inkling,Inkling-2-Mini,CIR-01,B
+I03,inkling,Inkling-2-Mini,DSP-01,B
+I04,inkling,Inkling-2-Mini,DSP-01,A
+I05,inkling,Inkling-2-Mini,VDG-01,B
+I06,inkling,Inkling-2-Mini,VDG-01,A
+I07,inkling,Inkling-2-Mini,OPS-01,A
+I08,inkling,Inkling-2-Mini,OPS-01,B
