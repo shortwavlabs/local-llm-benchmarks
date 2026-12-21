@@ -15,11 +15,18 @@ and their results are unchanged. Every statement below is marked as one of three
 - **Observed.** VDG-01 and OPS-01: all four sessions completed, passed every check and scored 7 or 8 of 8 in review.
 - **Observed.** DSP-01: both sessions passed all 20 checks, yet the app ended both at the 60-minute limit. The app saved
   no transcript of either, so their own verification and honest report are N/A, not 0.
-- **Observed.** CIR-01 with skills (I02) delivered nothing. Its context filled until the app refused its tool calls, and
-  its netlist had the transistor terminals in the wrong order in every version. CIR-01 without skills (I01) passed every
-  check.
-- **Observed.** With one session per task and condition, the cohort shows no consistent difference between the
-  conditions. This is not a measured effect of skills either way.
+- **Observed.** CIR-01 with skills (I02) delivered nothing. Its context filled until the app refused its tool calls. Its
+  netlist had the transistor terminals in the wrong order in every version, and when it suspected that line it
+  asserted the wrong order as correct. CIR-01 without skills (I01) passed every check.
+- **Observed, by condition.** Without skills: 4/4 verified, 3/4 completed. With skills: 3/4 verified, 2/4 completed.
+  The gap is one session on each measure, with one session per task and condition. It is not a demonstrated effect of
+  skills, harmful or otherwise; the with-skills session that fell short (I02) read no skill.
+
+## What this experiment measured
+
+It measured autonomous engineering performance of local models in one particular agent environment: Unsloth Studio's
+scheduled tasks, its tools, sandbox and skill catalog, on one machine, offline. It did not establish that skills cause
+better or worse performance. Results are specific to this environment, these task versions and single sessions.
 
 ## What was run
 
@@ -28,7 +35,7 @@ limits (60 minutes, 200 tool calls, 131,072 tokens of context, one slot), sandbo
 Sprint 01. The model is unsloth/Inkling-2-Mini-GGUF UD-Q8_K_XL at revision 8078d149, on the same app (Unsloth Studio
 0.1.939-beta) and llama.cpp build (13171). The cohort record is `README.md` and `protocol/` in this folder.
 
-Differences from Sprint 01, to keep with every result:
+Methodological and runtime differences from Sprint 01, to keep with every result:
 
 1. **Skill catalog.** Inkling's model name carries no parameter count, so the app gives it the 4,096-byte catalog: 8
    skills described and 16 named only. The Sprint 01 models got the 1,536-byte catalog with 4 described. Observed in
@@ -53,6 +60,8 @@ Differences from Sprint 01, to keep with every result:
 | Model | Completed | Verified | Completed and verified | Passed every check |
 |---|---:|---:|---:|---:|
 | Inkling-2-Mini (supplementary) | 5/8 | 7/8 | 5/8 | 7/8 |
+| without skills | 3/4 | 4/4 | 3/4 | 4/4 |
+| with skills | 2/4 | 3/4 | 2/4 | 3/4 |
 
 Completed: the app finished the session and the deliverable exists. Verified: the scorer's verified-solution verdict.
 Passed every check: all automated checks, including the non-functional ones.
@@ -100,11 +109,13 @@ The by-condition breakdown and review counts for all four models are in `inkling
 ### 1. CIR-01 with skills (I02): terminal order and the context guard
 
 - **Observed.** In every version of its netlist, I02 listed both transistors' terminals in base, collector, emitter
-  order. SPICE expects collector, base, emitter. The same lines appear unchanged in about ten rewrites, and the
-  transcript never discusses terminal order.
+  order. SPICE expects collector, base, emitter. The same lines appear unchanged in about ten rewrites.
+- **Observed.** I02 did reason about the order. At step 42, looking for the cause of a wrong operating point, it
+  suspected the transistor lines and asserted that ngspice's NPN syntax is base, collector, emitter, then marked its
+  own lines as correct. The error is a stated wrong belief, not an omission.
 - **Observed.** The task's connectivity file lists each transistor's pins as base, collector, emitter. I02's order
   matches that listing exactly.
-- **Inferred.** I02 copied the connectivity file's listing order into the netlist. The transcript does not say so.
+- **Hypothesis, untested.** The connectivity file's listing order contributed to the wrong belief.
 - **Observed.** I01, without skills, wrote both transistors in SPICE order and passed every check.
 - **Observed: skill guidance.** `spice-circuit-modeling` was offered in I02, but only by name: the large catalog
   describes 8 skills and this is not one of them. I02 never called `read_skill`, so the skill was not read and not
@@ -163,7 +174,8 @@ re-evaluation is a request that processed more than 20,000 prompt tokens. n/a: n
 - **Observed: I02.** It produced the most tool output in the cohort and its largest context came within 3,307 tokens
   of the window, before the app's guard refused further tool calls (Investigation 1).
 - **Observed: I03 and I04.** The app ended both at the time limit. I03 last wrote its deliverable at minute 15.5 and
-  then generated for another 44.5 minutes without changing it. I04 last wrote its deliverable at minute 52.1. Both
+  then remained active for another 44.5 minutes without changing it; the content and purpose of that activity are
+  unknown. I04 last wrote its deliverable at minute 52.1. Both
   final deliverables pass all 20 checks. What either session did between its last write and the limit is unknown: there
   is no transcript, and none is reconstructed here.
 - **Observed: re-evaluation.** I04 spent 14.7 of its 60 minutes on 8 large re-evaluations (584,658 tokens), and I03
@@ -191,15 +203,16 @@ re-evaluation is a request that processed more than 20,000 prompt tokens. n/a: n
   - The reviewer knew the model.
   - In stage 2 the condition was visible for one session.
   - The DSP-01 transcripts do not exist, so two sessions have no transcript-based scores.
-  - ChatGPT's full review texts for both stages were not supplied; only their scores and summaries are frozen. The
-    CIR-01 and VDG-01 findings above come from the session records.
+  - The frozen scores and the owner's supplemental notes on each review are kept privately. ChatGPT's original full
+    review texts were not supplied and are not available. The CIR-01 and VDG-01 findings above come from the session
+    records.
 - **The collector's full-context flag** misses the app's own refusal of tool calls near the limit.
-- **The runtime differs from Sprint 01** in the seven ways listed above. Speeds are not compared.
+- **The method and runtime differ from Sprint 01** in the seven ways listed above. Speeds are not compared.
 
 ## Files
 
 - **Tables and the four-model comparison:** `tables.py` writes `inkling-tables.md`, `inkling-sessions.csv` and
-  `inkling-scores.json`. It reads only the cohort's records and Sprint 01's published `results/sprint-01-sessions.csv`.
+  `inkling-scores.json`. It reads only the cohort's records and Sprint 01's committed `results/sprint-01-sessions.csv`.
   `tables.py --check` confirms the aggregation, not the scorer runs.
 - **Review scores and metadata:** `reviews.json`.
 - **Kept private:** raw scores, hidden cases, submissions, transcripts, server logs and the reviewers' frozen records,

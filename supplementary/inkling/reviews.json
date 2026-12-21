@@ -7,7 +7,8 @@
    "automatic scores"
   ],
   "model": "known: the cohort has one model, so it is not model-identity blinded",
-  "condition": "labels withheld in both stages; the stage 1 files show no condition; in stage 2 the condition was visible in 1 of the 3 available transcripts with skills (X1ab18c called read_skill); the DSP-01 pair has no transcripts"
+  "condition": "labels withheld in both stages; the stage 1 files show no condition; in stage 2 the condition was visible in 1 of the 3 available transcripts with skills (X1ab18c called read_skill); the DSP-01 pair has no transcripts",
+  "records": "the frozen scores and the owner's supplemental notes on each review are kept privately; ChatGPT's original full review texts were not supplied and are not available"
  },
  "rubric": "protocol/SCORING.md",
  "scale": {
