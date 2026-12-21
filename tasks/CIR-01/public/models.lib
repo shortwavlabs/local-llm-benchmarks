@@ -1,0 +1,3 @@
+* CIR-01 device models. Project-authored generic small-signal transistors; not any manufacturer's part.
+.model QN1 NPN(IS=2e-14 BF=220 VAF=90 IKF=0.15 ISE=5e-14 NE=1.6 BR=4 RB=120 RE=0.4 RC=1 CJE=9p CJC=4p TF=0.4n TR=60n)
+.model QP1 PNP(IS=3e-14 BF=180 VAF=60 IKF=0.12 ISE=6e-14 NE=1.6 BR=4 RB=100 RE=0.4 RC=1 CJE=10p CJC=5p TF=0.6n TR=80n)

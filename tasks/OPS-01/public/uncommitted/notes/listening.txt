@@ -1,0 +1,3 @@
+Listening notes, Ines
+- kick_04: -3 dB mono fold sounds too loud
+- ask about dither before 0.4

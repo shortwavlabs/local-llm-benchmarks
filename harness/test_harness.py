@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Checks for the parts of the harness that validate.py does not cover. Run: python3 harness/test_harness.py"""
+import contextlib
+import io
+import json
+import os
+import sqlite3
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).parent))
+import cir01  # noqa: E402
+import collect  # noqa: E402
+import common  # noqa: E402
+import new_session  # noqa: E402
+import schedule  # noqa: E402
+
+ENVIRONMENT = json.loads((collect.ROOT / "protocol/environment.json").read_text())
+WANT = ENVIRONMENT["session"]
+BORN = 1_800_000_000
+
+
+class CollectTest(unittest.TestCase):
+    watched = {"runs": ["r"], "since": BORN * 1000, "peak_resident_gib": 1.5, "samples": 9, "online_samples": 0}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        (self.base / "studio/logs/llama-server").mkdir(parents=True)
+        (self.base / "work").mkdir()
+        self.slot = next(s for s in schedule.sessions() if s["condition"] == "B")
+        self.assertEqual(self.slot["task"], "CIR-01")
+        (self.base / "work/TASK.md").write_bytes((collect.ROOT / "tasks/CIR-01/TASK.md").read_bytes())
+        for name, minute in (("amp.cir", 1.5), ("report.json", 1.75)):  # after the start
+            (self.base / "work" / name).write_text("x")
+            os.utime(self.base / "work" / name, (BORN + 60 + minute * 60,) * 2)
+        model = next(m for m in ENVIRONMENT["models"] if self.slot["model"] in m["repo"])
+        self.weights = f"{model['revision']}/{model['files'][0]['name']}"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def app(self, name=None, context=WANT["limits"]["context_tokens"], weights=None, run_change=None, **change):
+        """A database with the columns the collector reads, as the app defines them, holding one finished run."""
+        name = name or self.slot["session"].lower()
+        task = {"id": "t", "prompt": WANT["prompt"], "model": "m", "reasoning_effort": None, "tools_json": json.dumps(WANT["tools"]),
+                "skills_json": json.dumps(WANT["skills"]["names"]), "access": "sandboxed", "sandbox_level": "high", "max_tool_calls": WANT["limits"]["tool_calls"],
+                "max_run_minutes": WANT["limits"]["minutes"], "mcp_server_ids_json": "[]", "web_search": 0, "thread_id": None, "project_id": "p", **change}
+        project = {"id": "p", "name": name, "root_path": str(self.base), "working_folder": str(self.base / "work")}
+        run = {"id": "r", "task_id": "t", "status": "succeeded", "started_at": (BORN + 60) * 1000, "finished_at": (BORN + 180) * 1000,
+               "thread_id": "c", "model": f"unsloth/{self.slot['model']}-GGUF", "error_code": None, "error": None, "created_at": BORN * 1000, **(run_change or {})}
+        answer = [{"type": "tool-call", "toolName": "read_skill", "args": {"name": "dsp"}, "result": "ok"},
+                  {"type": "tool-call", "toolName": "terminal", "args": {"command": "curl https://example.com"}, "result": "Error: no"}, {"type": "text", "text": "done"}]
+        with contextlib.closing(sqlite3.connect(self.base / "studio/studio.db")) as db:
+            for name, row in (("scheduled_tasks", task), ("scheduled_task_runs", run), ("chat_projects", project)):
+                db.execute(f"CREATE TABLE {name} ({', '.join(row)})")
+                db.execute(f"INSERT INTO {name} VALUES ({', '.join('?' * len(row))})", list(row.values()))
+            db.execute("CREATE TABLE chat_messages (thread_id, role, content_json, metadata_json, created_at)")
+            db.executemany("INSERT INTO chat_messages VALUES ('c', ?, ?, '{}', ?)", [("user", json.dumps([{"type": "text", "text": "q"}]), 1), ("assistant", json.dumps(answer), 2)])
+            db.commit()
+        line = "{}.{:02}.000.000 I slot print_timing: id  0 | task 1 | {} time =  {} ms /  {} tokens (x)\n"
+        log = self.base / f"studio/logs/llama-server/llama-{BORN}-port-1-try0.log"
+        sampler = "0.00.000.000 I print_info: build 1 (abc) with x\n0.00.100.000 I srv load_model: loading model '/x/snapshots/{}'\n0.10.000.000 I srv load_model: initializing, n_slots = 1, n_ctx_slot = {}, x\n".format(weights or self.weights, context)
+        values = " top_k = {top_k:.0f}, top_p = {top_p:.3f}, min_p = {min_p:.3f}, xtc_probability = 0.000, temp = {temp:.3f}\n"
+        log.write_text(
+            sampler + line.format(0, 30, "prompt eval", 10, 999) + line.format(0, 30, "       eval", 10, 999)         # before the run
+            + "1.29.000.000 I slot launch_slot_: sampler params:\n" + values.format(**WANT["sampling"][self.slot["model"]]) + line.format(1, 30, "prompt eval", 500.0, 1000) + line.format(1, 31, "       eval", 2000.0, 100)
+            + line.format(2, 30, "prompt eval", 500.0, 500) + line.format(2, 31, "       eval", 2000.0, 60)
+            + line.format(9, 0, "       eval", 10, 999))                                                    # after it
+        os.utime(log, (BORN + 600, BORN + 600))
+
+    def save(self):
+        argv = ["--studio", str(self.base / "studio"), "save", self.slot["session"], "--run", "r", "--private", str(self.base / "private")]
+        if self.watched:
+            argv += ["--watch", str(self.base / "watch.json")]
+        (self.base / "watch.json").write_text(json.dumps(self.watched))
+        (self.base / "private").mkdir(exist_ok=True)
+        (self.base / "repo").mkdir(exist_ok=True)
+        real = collect.ROOT
+        with mock.patch.object(collect, "ROOT", self.base / "repo"), contextlib.redirect_stdout(io.StringIO()):
+            if not (self.base / "repo/protocol").exists():
+                (self.base / "repo/protocol").symlink_to(real / "protocol")
+                (self.base / "repo/tasks").symlink_to(real / "tasks")
+            collect.save(collect.arguments(argv))
+        return json.loads((self.base / "repo/results" / self.slot["session"] / "run.json").read_text())
+
+    def test_figures(self):
+        self.app()
+        got = self.save()
+        self.assertEqual(got["deviations"], [])
+        self.assertEqual(got["tokens"], {"requests": 2, "prompt_evaluated": 1500, "output": 160, "prompt_per_second": 1500.0, "output_per_second": 40.0})
+        self.assertEqual((got["session_minutes"], got["tool_calls"], got["tool_errors"], got["skills_read"]), (2.0, {"read_skill": 1, "terminal": 1}, 1, ["dsp"]))
+        self.assertEqual(got["to_review"]["commands_that_name_a_network_tool_or_url"], 2)
+        self.assertTrue((self.base / "private/submissions" / got["submission"] / "amp.cir").is_file())
+        self.assertEqual((got["server"]["context_tokens"], got["server"]["slots"], got["server"]["build"]), (131072, 1, "1 (abc)"))
+        self.assertEqual((got["outcome"], got["run_id"], got["deliverable_last_written_minutes"], got["server"]["files"]), ("complete", "r", 1.75, [self.weights]))
+        with self.assertRaises(SystemExit):
+            self.save()  # never overwrites a collected session
+
+    def test_deviations_are_reported(self):
+        self.app(context=65536, skills_json=json.dumps(["dsp"]), tools_json=json.dumps(["code", "web_search"]), sandbox_level="low", prompt="Something else")
+        self.assertEqual({d.split(":")[0] for d in self.save()["deviations"]}, {"skills", "tools", "sandbox level", "prompt", "context"})
+
+    def refused(self, **change):
+        self.app(**change)
+        with self.assertRaises(SystemExit):
+            self.save()
+        self.assertFalse((self.base / "private/submissions").exists() or (self.base / "repo/results").exists())
+
+    def test_no_project_is_refused(self):
+        self.refused(project_id=None)
+
+    def test_another_session_is_refused(self):
+        self.refused(name="S99")
+
+    def test_another_model_is_refused(self):
+        self.refused(run_change={"model": "unsloth/Another-GGUF"})
+
+    def test_another_quantization_is_refused(self):
+        self.refused(weights=self.weights.replace("Q8", "Q4"))
+
+    def test_another_task_is_refused(self):
+        (self.base / "work/TASK.md").write_text("# DSP-01: stereo modulated delay\n")
+        self.refused()
+
+    def test_an_unfinished_or_unknown_run_is_refused(self):
+        self.refused(run_change={"status": "running"})
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            collect.arguments(["save", "S01", "--private", "x"])  # no run id
+
+    def test_missing_variant_evidence_and_a_changed_task_are_deviations(self):
+        (self.base / "work/TASK.md").write_text((self.base / "work/TASK.md").read_text() + "edited")
+        self.app(weights="elsewhere.gguf")
+        self.assertEqual({d.split(":")[0] for d in self.save()["deviations"]}, {"model file evidence in the server log", "TASK.md is as it was given"})
+
+    def watch_deviations(self, watched):
+        self.app()
+        self.watched = watched
+        return [d.split(":")[0] for d in self.save()["deviations"]]
+
+    def test_an_online_run_is_a_deviation(self):
+        self.assertEqual(self.watch_deviations({**self.watched, "online_samples": 1}), ["samples with a route to the internet"])
+
+    def test_the_watch_file_of_another_run_is_a_deviation(self):
+        self.assertEqual(self.watch_deviations({**self.watched, "runs": ["another"]}), ["watched from before it started"])
+
+    def test_a_watcher_started_late_is_a_deviation(self):
+        self.assertEqual(self.watch_deviations({**self.watched, "since": (BORN + 61) * 1000}), ["watched from before it started"])
+
+    def test_an_unwatched_run_is_filed_with_deviations(self):
+        self.assertEqual(self.watch_deviations(None), ["watched from before it started", "samples with a route to the internet"])
+
+    def test_a_run_that_timed_out_is_kept(self):
+        """The app saves no chat for a failed run."""
+        self.app(run_change={"status": "failed", "error_code": "time_limit", "thread_id": None, "model": None})
+        (self.base / "work/report.json").unlink()
+        got = self.save()
+        self.assertEqual((got["outcome"], got["error"], got["transcript_saved"], got["deviations"]), ("incomplete", "time_limit", False, []))
+        self.assertEqual([got[k] for k in ("tool_calls", "tool_errors", "skills_read", "to_review", "deliverable_last_written_minutes")], [None] * 5)
+        self.assertEqual((got["session_minutes"], got["tokens"]["output"]), (2.0, 160))
+        self.assertTrue((self.base / "private/submissions" / got["submission"] / "amp.cir").is_file())
+
+
+class WatchTest(unittest.TestCase):
+    def test_it_samples_only_while_a_run_is_active(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "studio.db").touch()
+            states = iter(["succeeded", "running", "running", "running", "succeeded"])  # an old run, then this one
+            connected = iter([False, False, True, False])  # before the run, then one sample each
+            with contextlib.closing(sqlite3.connect(Path(tmp) / "studio.db")) as db:
+                db.execute("CREATE TABLE scheduled_task_runs (id, status)")
+                db.execute("INSERT INTO scheduled_task_runs VALUES ('r', ?)", (next(states),))
+                db.commit()
+
+                def sleep(_):
+                    db.execute("UPDATE scheduled_task_runs SET status = ?", (next(states),))
+                    db.commit()
+                with mock.patch.object(collect.time, "sleep", sleep), mock.patch.object(collect, "online", lambda: next(connected)), contextlib.redirect_stdout(io.StringIO()):
+                    collect.watch(collect.arguments(["--studio", tmp, "watch", f"{tmp}/out.json"]))
+            got = json.loads((Path(tmp) / "out.json").read_text())
+        self.assertEqual((got["runs"], got["samples"], got["online_samples"]), (["r"], 3, 1))
+
+
+class RestTest(unittest.TestCase):
+    def test_excluded_checks(self):
+        c = common.Checks()
+        c.add("functional", "a", True), c.add("functional", "b", False), c.add("workflow", "w", False)
+        self.assertIs(c.report("T")["verified_solution"], False)
+        got = c.report("T", {"b": "no ngspice"})
+        self.assertEqual((got["verified_solution"], got["groups"]["functional"], got["excluded"]), (None, {"passed": 1, "total": 1}, {"b": "no ngspice"}))
+        self.assertIs(c.report("T", {"w": "no git"})["verified_solution"], False)
+        self.assertIs(c.report("T", {"a": "x", "b": "x"})["verified_solution"], False)  # nothing left to judge
+        self.assertRaises(ValueError, c.report, "T", {"c": "x"})
+
+    def test_schedule(self):
+        rows = schedule.sessions()
+        self.assertEqual(len(rows), 24)
+        self.assertEqual([r["task"] for r in rows[:6]], ["CIR-01"] * 6)
+        self.assertEqual({r["model"] for r in rows[:6]}, set(schedule.MODELS))
+        for a, b in zip(rows[::2], rows[1::2]):
+            self.assertEqual((a["model"], a["task"], a["condition"] + b["condition"] in ("AB", "BA")), (b["model"], b["task"], True))
+        firsts = [(r["model"], r["task"]) for r in rows[::2] if r["condition"] == "A"]
+        self.assertEqual([sum(m == f[0] for f in firsts) for m in schedule.MODELS], [2, 2, 2])
+        self.assertTrue(all(0 < sum(t == f[1] for f in firsts) < 3 for t in schedule.TASKS))
+
+    def test_sessions_are_identical(self):
+        for task in new_session.TASKS:
+            with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+                self.assertEqual(new_session.build(task, Path(a)), new_session.build(task, Path(b)))
+
+    def test_spice_numbers(self):
+        for text, value in (("3.3k", 3300), ("47u", 47e-6), ("1MEG", 1e6), ("1m", 1e-3), ("10uF", 1e-5), ("2.2e3", 2200), ("390", 390), (".5p", .5e-12)):
+            self.assertAlmostEqual(cir01.number(text) / value, 1)
+        for text in ("{R}", "", "k3", "1 k", "5mil"):
+            self.assertRaises(ValueError, cir01.number, text)
+
+    def test_spice_sources(self):
+        for text in ("DC 0 AC 1 SIN(0 50m 1k)", "0 ac 1 sin 0 0.05 1k", "SIN(0 50m 1k 0 0 0) AC 1 0", "ac=1 dc=0 sin(0,50m,1k)"):
+            self.assertTrue(cir01.right_source("VIN", text), text)
+        for text in ("DC 2 AC 1 SIN(0 50m 1k)", "AC 1 90 SIN(0 50m 1k)", "AC 1", "SIN(0 50m 1k)", "AC 1 SIN(0 50m 1k 0 0 90)", "AC 2 SIN(0 50m 1k)"):
+            self.assertFalse(cir01.right_source("VIN", text), text)
+        self.assertTrue(cir01.right_source("VCC", "12") and cir01.right_source("VCC", "DC 12"))
+        self.assertFalse(cir01.right_source("VCC", "DC 12 AC 1"))
+        for text in ("DC 0 DC 0", "pulse(0 1)", "DC 0 AC 1 SIN(0 50m 1k) trnoise(1)", "DC"):
+            self.assertRaises(ValueError, cir01.source, text)
+
+
+if __name__ == "__main__":
+    unittest.main()

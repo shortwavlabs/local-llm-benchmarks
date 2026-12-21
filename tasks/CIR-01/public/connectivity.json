@@ -1,0 +1,23 @@
+{
+  "schema": "cir01-connectivity/1",
+  "ground_net": "0",
+  "components": {
+    "VCC": {"kind": "voltage source", "value": "DC 12", "pins": {"+": "vcc", "-": "0"}},
+    "VIN": {"kind": "voltage source", "value": "DC 0, AC 1, sine 0 V offset, 50 mV peak, 1 kHz", "pins": {"+": "in", "-": "0"}},
+    "C1": {"kind": "capacitor", "value": "1u", "pins": {"1": "in", "2": "b1"}},
+    "R1": {"kind": "resistor", "value": "220k", "pins": {"1": "vcc", "2": "b1"}},
+    "R2": {"kind": "resistor", "value": "68k", "pins": {"1": "b1", "2": "0"}},
+    "Q1": {"kind": "NPN transistor, model QN1", "pins": {"base": "b1", "collector": "c1", "emitter": "e1"}},
+    "R3": {"kind": "resistor", "value": "3.3k", "pins": {"1": "vcc", "2": "c1"}},
+    "R4": {"kind": "resistor", "value": "220", "pins": {"1": "vcc", "2": "e2"}},
+    "Q2": {"kind": "PNP transistor, model QP1", "pins": {"base": "c1", "collector": "d", "emitter": "e2"}},
+    "R5": {"kind": "resistor", "value": "3.9k", "pins": {"1": "d", "2": "0"}},
+    "R6": {"kind": "resistor", "value": "10k", "pins": {"1": "d", "2": "e1"}},
+    "R7": {"kind": "resistor", "value": "3.3k", "pins": {"1": "e1", "2": "0"}},
+    "R8": {"kind": "resistor", "value": null, "choose_from": "E24, 100 ohm to 10 kohm", "pins": {"1": "e1", "2": "x"}},
+    "C3": {"kind": "capacitor", "value": "47u", "pins": {"1": "x", "2": "0"}},
+    "C4": {"kind": "capacitor", "value": null, "choose_from": "E12, 1 pF to 1 nF", "pins": {"1": "d", "2": "c1"}},
+    "C5": {"kind": "capacitor", "value": "10u", "pins": {"1": "d", "2": "out"}},
+    "R9": {"kind": "resistor", "value": "47k", "pins": {"1": "out", "2": "0"}}
+  }
+}

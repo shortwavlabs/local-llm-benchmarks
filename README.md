@@ -27,7 +27,7 @@ These are the selected GGUF model repositories. Parameter figures are taken from
 | VDG-01 | Implement a fixed-point feedback processor | Frozen known-answer vectors, rounding, overflow and saturation behavior |
 | OPS-01 | Make a bounded repository change | Correct change, checkout coordination, verification, clean handoff and no unauthorized modifications |
 
-Task specifications, fixtures, reference solutions and scoring thresholds are **not yet frozen**. All circuits and firmware-like fixtures will be independently authored. No third-party firmware, proprietary code or product assets are needed.
+The task specifications, scoring tools and protocol are written and tested, and **proposed for freezing**. All circuits and fixtures are original; no third-party firmware, proprietary code or product assets are used. Each task is in `tasks/<ID>/TASK.md`.
 
 ### Conditions
 
@@ -50,14 +50,24 @@ Report task-level correctness, first-attempt success, failed checks, time to ver
 
 Use anonymous submission IDs for independent review when practical. Publish negative results and any deviations without retroactively relaxing criteria.
 
-## Repository layout (proposed)
+## Repository layout
 
 ```text
-protocol/          Frozen evaluation procedure and public scoring rules
+protocol/          Procedure, scoring rules, environment record, session order and capability assessment
 tasks/             Original task specifications and public fixtures
-harness/           Deterministic test and scoring tooling
+harness/           Scoring, validation, session, collection and preflight tools (Python standard library)
 results/           Sanitized, reviewed per-run summaries and comparisons
 ```
+
+Start with [protocol/PROTOCOL.md](protocol/PROTOCOL.md); the steps for the first six sessions are in [protocol/PILOT.md](protocol/PILOT.md). What this machine and the app can and cannot do is in [protocol/ASSESSMENT.md](protocol/ASSESSMENT.md).
+
+Try the tools without the private folder:
+
+```bash
+python3 harness/test_harness.py
+```
+
+`score.py` without `--private` uses the small public cases for DSP-01 and VDG-01. CIR-01 has no hidden cases. OPS-01 needs the private tests.
 
 The repository is public: keep withheld solutions, hidden test vectors, raw transcripts, private model files and credentials in an approved private location outside this repository. Publish content digests where useful for reproducibility, not secrets or private artifacts. Public tasks and scorers may become discoverable by connected models; record that limitation and disable network access for controlled runs where feasible.
 
@@ -73,8 +83,8 @@ Prepare the article after results have been reviewed; publication is subject to 
 
 1. **Complete:** integration and installation of all 24 skills were reported verified against [agent-skills revision `43fb6cf28cacc089f7037b8d0dc4774abe05bec4`](https://github.com/shortwavlabs/agent-skills/commit/43fb6cf28cacc089f7037b8d0dc4774abe05bec4) on 2026-12-19. The two new specialist skills have not been independently agent-qualified.
 2. **Freeze for Sprint 01:** use that exact 24-skill content revision in condition B. Verify the actual local runtime can access the intended skills, record model/runtime configurations, and document any differences in exposure before running. No skill edits during the pilot.
-3. Design and test the four original challenges, including known-good and deliberately defective solutions.
-4. Freeze the evaluation protocol and scoring before launching sessions.
+3. **Complete, awaiting review:** four original challenges with scorers, tested against known-good and deliberately defective solutions.
+4. Review and approve the proposed freeze in `protocol/freeze.json` before launching sessions. Smoke sessions with all three models and both conditions have passed.
 5. Run the pilot in fresh local sessions, independently review deliverables and publish sanitized summaries.
 6. Prepare the Shortwav Labs blog article from the reviewed evidence.
 7. Decide whether additional benchmarks or fine-tuning are warranted.
