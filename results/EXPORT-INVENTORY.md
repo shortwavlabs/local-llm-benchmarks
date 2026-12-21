@@ -81,6 +81,30 @@ lock files and their amendment, the smoke-pair evidence, launch logs and working
 Recorded in the commit that adds this file and in the owner's report: rebuilding both sets of public tables without any raw
 scorer output, the harness tests, the frozen files, the leak scan and the state of PRs #1 and #2.
 
+## 5. History rewritten before publication
+
+Before the first push, the leak check found that the first Sprint 01 results commit carried an early
+`results/sprint-01-scores.json` showing details this policy withholds: every CIR-01 check detail for S01 to S06 and the
+OPS-01 commit-message and changelog details for six sessions. On the owner's decision, the nine commits that had never
+been pushed were recreated with that one file version replaced by the policy-compliant version (the same outcomes,
+details withheld). Authors, dates and messages are unchanged, and nothing already public was rewritten. The first two
+commits differ only in that file; the other seven have identical content. The originals are kept privately.
+
+| Original (reviewed, private) | Published | Commit |
+|---|---|---|
+| `e655937` | `9ec256a` | Add Sprint 01 results, tables and draft report |
+| `20c0f0d` | `e6fdcf1` | Describe the skill catalog and LFM2.5's openings precisely |
+| `f86c919` | `47e123b` | Apply the independent review's corrections to the Sprint 01 results |
+| `366eb2c` | `0b2d612` | Freeze the supplementary Inkling cohort before any session |
+| `f26ac19` | `9b960e9` | State the Inkling cohort's evidence as observed or reconstructed |
+| `e4cbc02` | `16c0df3` | Record the Inkling smoke pair and the scheduled start |
+| `0c10aa2` | `7b59f04` | Report the Inkling supplementary cohort and propose Sprint 02 questions |
+| `2190dc7` | `f82b419` | Apply the final review's corrections and prepare the export inventory |
+| `62b4c1d` | `1c4721d` | Add the eight Inkling run records, approved for publication |
+
+Review records that name an original hash refer to the same content under the published hash, except the first two
+commits' scores file.
+
 ## Appendix: every committed file
 
 | File | Class |
