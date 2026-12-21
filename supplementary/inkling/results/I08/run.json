@@ -1,0 +1,72 @@
+{
+ "schema": "llm-bench-run/3",
+ "session": "I08",
+ "batch": "inkling",
+ "model": "Inkling-2-Mini",
+ "task": "OPS-01",
+ "condition": "B",
+ "run_id": "dc11542f-6e37-48cd-b453-d4bd7e19e80e",
+ "submission": "X1ab18c",
+ "software": {
+  "app": "0.1.939-beta",
+  "llama_cpp": "b13171-mix-036ab38"
+ },
+ "deviations": [],
+ "interventions": 0,
+ "note": "",
+ "app_status": "succeeded",
+ "app_error": null,
+ "completion": "complete",
+ "incomplete_because": [],
+ "session_minutes": 6.73,
+ "transcript_saved": true,
+ "final_answer_saved": true,
+ "tool_calls": {
+  "edit_file": 3,
+  "read_skill": 1,
+  "terminal": 43
+ },
+ "tool_errors": 0,
+ "skills_read": [
+  "workspace-housekeeping"
+ ],
+ "tokens": {
+  "requests": 47,
+  "prompt_evaluated": 16751,
+  "output": 18409,
+  "longest_reply": 4001,
+  "largest_context": 35284,
+  "prompt_per_second": 733.68,
+  "output_per_second": 54.26
+ },
+ "peak_resident_gib": 36.07,
+ "server": {
+  "files": [
+   "8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q8_K_XL.gguf",
+   "8078d149286eec7193795413b9e0643da6d11fa1/dspark-Inkling-2-Mini-Q8_0.gguf",
+   "8078d149286eec7193795413b9e0643da6d11fa1/mmproj-F16.gguf"
+  ],
+  "context_tokens": 131072,
+  "slots": 1,
+  "speculative": [
+   "draft-dspark"
+  ],
+  "build": "13171 (368fbb730)",
+  "sampling": [
+   {
+    "temp": 1.0,
+    "top_p": 1.0,
+    "top_k": 0.0,
+    "min_p": 0.0
+   }
+  ]
+ },
+ "reasoning_effort": "app default",
+ "to_review": {
+  "commands_that_name_a_network_tool_or_url": 0,
+  "mentions_of_this_repository": 0,
+  "canary_seen": false
+ },
+ "online_samples": 0,
+ "deliverable_last_written_minutes": 6.37
+}
