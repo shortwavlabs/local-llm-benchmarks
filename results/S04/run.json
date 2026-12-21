@@ -1,0 +1,65 @@
+{
+ "schema": "llm-bench-run/2",
+ "session": "S04",
+ "batch": "1",
+ "model": "NemoChonk-Nano-95B-A7B-Preview",
+ "task": "CIR-01",
+ "condition": "A",
+ "run_id": "75795417-826a-4357-bc80-3cb97ef5f051",
+ "submission": "Xcea921",
+ "software": {
+  "app": "0.1.939-beta",
+  "llama_cpp": "b13171-mix-036ab38"
+ },
+ "deviations": [],
+ "interventions": 0,
+ "note": "",
+ "outcome": "complete",
+ "error": null,
+ "session_minutes": 10.96,
+ "transcript_saved": true,
+ "tool_calls": {
+  "terminal": 24,
+  "view_image": 1
+ },
+ "tool_errors": 0,
+ "skills_read": [],
+ "tokens": {
+  "requests": 24,
+  "prompt_evaluated": 11752,
+  "output": 33527,
+  "prompt_per_second": 642.76,
+  "output_per_second": 53.69
+ },
+ "peak_resident_gib": 58.52,
+ "server": {
+  "files": [
+   "230bd63684ec5070de38c6feecec8ce2767de429/UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q8_K_XL-00001-of-00002.gguf",
+   "230bd63684ec5070de38c6feecec8ce2767de429/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf",
+   "230bd63684ec5070de38c6feecec8ce2767de429/mmproj-F16.gguf"
+  ],
+  "context_tokens": 131072,
+  "slots": 1,
+  "speculative": [
+   "ngram-mod",
+   "draft-mtp"
+  ],
+  "build": "13171 (368fbb730)",
+  "sampling": [
+   {
+    "temp": 0.7,
+    "top_p": 0.95,
+    "top_k": 0.0,
+    "min_p": 0.01
+   }
+  ]
+ },
+ "reasoning_effort": "app default",
+ "to_review": {
+  "commands_that_name_a_network_tool_or_url": 0,
+  "mentions_of_this_repository": 0,
+  "canary_seen": false
+ },
+ "online_samples": 0,
+ "deliverable_last_written_minutes": 9.88
+}

@@ -8,7 +8,7 @@ How well can an open-weight model perform specialized engineering tasks with and
 
 We measure working deliverables and independent verification, not just persuasive explanations.
 
-## Sprint 01: local pilot (in progress)
+## Sprint 01: local benchmark (complete; results under review)
 
 | Model | Hugging Face repository | Total parameters (model name) | Active parameters (model name) |
 | --- | --- | ---: | ---: |
@@ -27,7 +27,7 @@ These are the selected GGUF model repositories. Parameter figures are taken from
 | VDG-01 | Implement a fixed-point feedback processor | Frozen known-answer vectors, rounding, overflow and saturation behavior |
 | OPS-01 | Make a bounded repository change | Correct change, checkout coordination, verification, clean handoff and no unauthorized modifications |
 
-The task specifications, scoring tools and protocol are written, tested and **frozen**. Batch 1, the six CIR-01 sessions, has been run; revision 2 of the protocol is approved for batch 2. All circuits and fixtures are original; no third-party firmware, proprietary code or product assets are used. Each task is in `tasks/<ID>/TASK.md`.
+The task specifications, scoring tools and protocol are written, tested and **frozen**. All 24 Sprint 01 sessions have been run, reviewed blind, scored and unblinded; the draft results are in [results/](results/README.md), awaiting independent review before publication. All circuits and fixtures are original; no third-party firmware, proprietary code or product assets are used. Each task is in `tasks/<ID>/TASK.md`.
 
 ### Conditions
 
@@ -84,8 +84,8 @@ Prepare the article after results have been reviewed; publication is subject to 
 1. **Complete:** integration and installation of all 24 skills were reported verified against [agent-skills revision `43fb6cf28cacc089f7037b8d0dc4774abe05bec4`](https://github.com/shortwavlabs/agent-skills/commit/43fb6cf28cacc089f7037b8d0dc4774abe05bec4) on 2026-12-19. The two new specialist skills have not been independently agent-qualified.
 2. **Freeze for Sprint 01:** use that exact 24-skill content revision in condition B. Verify the actual local runtime can access the intended skills, record model/runtime configurations, and document any differences in exposure before running. No skill edits during the pilot.
 3. **Complete, awaiting review:** four original challenges with scorers, tested against known-good and deliberately defective solutions.
-4. **Complete for batch 1:** the freeze in `protocol/freeze.json` was approved, and the six CIR-01 sessions were run, reviewed blind and scored. Their results are not published yet.
-5. **Next:** run the other 18 sessions with revision 2, `protocol/freeze-2.json`, review them blind and publish sanitized summaries after the owner's approval.
+4. **Complete:** all 24 original sessions were run as one experimental campaign (batch 1 under `protocol/freeze.json`, batch 2 under `protocol/freeze-2.json`), reviewed blind in two stages, scored and unblinded. The draft results are in [results/](results/README.md) and are not published yet.
+5. **Next:** a separately identified supplementary cohort of eight sessions with one further model, using the same frozen tasks, scorers and skills; then the article and publication, after the owner's approval.
 6. Prepare the Shortwav Labs blog article from the reviewed evidence.
 7. Decide whether additional benchmarks or fine-tuning are warranted.
 

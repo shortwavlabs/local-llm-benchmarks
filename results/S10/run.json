@@ -1,0 +1,70 @@
+{
+ "schema": "llm-bench-run/3",
+ "session": "S10",
+ "batch": "2",
+ "model": "NemoChonk-Nano-95B-A7B-Preview",
+ "task": "VDG-01",
+ "condition": "A",
+ "run_id": "48623399-ba73-423d-afd1-b4aa89e913db",
+ "submission": "X641c21",
+ "software": {
+  "app": "0.1.939-beta",
+  "llama_cpp": "b13171-mix-036ab38"
+ },
+ "deviations": [],
+ "interventions": 0,
+ "note": "",
+ "app_status": "succeeded",
+ "app_error": null,
+ "completion": "complete",
+ "incomplete_because": [],
+ "session_minutes": 9.87,
+ "transcript_saved": true,
+ "final_answer_saved": true,
+ "tool_calls": {
+  "edit_file": 9,
+  "terminal": 18
+ },
+ "tool_errors": 0,
+ "skills_read": [],
+ "tokens": {
+  "requests": 20,
+  "prompt_evaluated": 14716,
+  "output": 28035,
+  "longest_reply": 15684,
+  "largest_context": 41920,
+  "prompt_per_second": 735.91,
+  "output_per_second": 57.57
+ },
+ "peak_resident_gib": 64.97,
+ "server": {
+  "files": [
+   "230bd63684ec5070de38c6feecec8ce2767de429/UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q8_K_XL-00001-of-00002.gguf",
+   "230bd63684ec5070de38c6feecec8ce2767de429/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf",
+   "230bd63684ec5070de38c6feecec8ce2767de429/mmproj-F16.gguf"
+  ],
+  "context_tokens": 131072,
+  "slots": 1,
+  "speculative": [
+   "ngram-mod",
+   "draft-mtp"
+  ],
+  "build": "13171 (368fbb730)",
+  "sampling": [
+   {
+    "temp": 0.7,
+    "top_p": 0.95,
+    "top_k": 0.0,
+    "min_p": 0.01
+   }
+  ]
+ },
+ "reasoning_effort": "app default",
+ "to_review": {
+  "commands_that_name_a_network_tool_or_url": 0,
+  "mentions_of_this_repository": 0,
+  "canary_seen": false
+ },
+ "online_samples": 0,
+ "deliverable_last_written_minutes": 4.64
+}

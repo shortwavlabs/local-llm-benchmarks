@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Sprint 01 tables from the public records: tables.py [--check]
+
+Reads results/S01..S24/run.json, the pilot's status corrections (they override S01-S06 without changing those files),
+results/reviews.json, protocol/environment.json and results/sprint-01-scores.json. Where the raw results/SNN/score.json
+files exist (they stay private), the scores file is rebuilt from them first: every outcome, and the figures that are
+not solution-bearing (see PUBLIC-EXPORT.md); no detail of a hidden check and no local path. Writes sprint-01-scores.json, sprint-01-sessions.csv and sprint-01-tables.md; with
+--check it writes nothing and exits 1 if any would change. That confirms the aggregation, not the scorer runs: their hidden
+cases and raw output stay private."""
+import csv, io, json, re, statistics, sys
+from pathlib import Path
+
+R = Path(__file__).resolve().parent
+DIMS = ("clarity", "fitness", "own_verification", "honest_report")
+MODELS = ("Qwen4-35B-A3B", "NemoChonk-Nano-95B-A7B-Preview", "LFM2.5-24B-A2B")
+TASKS = ("CIR-01", "DSP-01", "VDG-01", "OPS-01")
+
+
+SOLUTION_BEARING = {"CIR-01": None, "OPS-01": {"commit_message", "changelog"}}  # None: every detail of the task
+
+
+def public_detail(task, c):
+    if c["check"].startswith("hidden_") and c["detail"]:
+        return "withheld: hidden case"
+    held = SOLUTION_BEARING.get(task, set())
+    if c["detail"] and (held is None or c["check"] in held):
+        return "withheld: solution-bearing"
+    return re.sub(r"/(?:private/)?var/folders/\S*/", "[temp]/", c["detail"])
+
+
+def public_scores():
+    """The scores without hidden-case details or local paths, from the raw files if they are here."""
+    raw = [R / f"S{i:02d}" / "score.json" for i in range(1, 25)]
+    if not all(f.exists() for f in raw):
+        return (R / "sprint-01-scores.json").read_text()
+    out = {}
+    for f in raw:
+        d = json.loads(f.read_text())
+        out[f.parent.name] = {"task": d["task"], "verified_solution": d["verified_solution"], "groups": d["groups"], "checks": [
+            {"group": c["group"], "check": c["check"], "passed": c["passed"], "detail": public_detail(d["task"], c)}
+            for c in d["checks"]]}
+    return json.dumps({"schema": "llm-bench-public-scores/1", "from": "results/SNN/score.json, kept private", "sessions": out}, indent=1) + "\n"
+
+
+def sessions(scores):
+    env = json.loads((R.parent / "protocol/environment.json").read_text())
+    quant = {m["repo"].split("/")[1].removesuffix("-GGUF"): m["variant"] for m in env["models"]}
+    fixes = {c["session"]: c for c in json.loads((R / "CIR-01-status-corrections.json").read_text())["sessions"]}
+    reviews = json.loads((R / "reviews.json").read_text())["submissions"]
+    rows = []
+    for i in range(1, 25):
+        s = f"S{i:02d}"
+        run, score = json.loads((R / s / "run.json").read_text()), scores[s]
+        run = {**run, **{k: v for k, v in fixes.get(s, {}).items() if k in ("app_status", "app_error", "completion", "incomplete_because")}}
+        tokens = {**run["tokens"], **{k: fixes[s][k] for k in ("longest_reply", "largest_context") if s in fixes}}
+        checks = {c["check"]: c["passed"] for c in score["checks"]}
+        ends = run["incomplete_because"]
+        if "deliverable_missing_or_untouched" in ends:
+            technical = "nothing delivered"  # passing checks of an untouched folder are not partial credit
+        elif checks.get("compiles") is False:
+            technical = "did not build"
+        else:
+            technical = f"{sum(checks.values())}/{len(checks)}"
+        rows.append({"session": s, "task": run["task"], "model": run["model"], "quantization": quant[run["model"]], "condition": run["condition"],
+                     "skills_available": run["condition"] == "B", "skills_read": " ".join(dict.fromkeys(run.get("skills_read") or [])) or "-",
+                     "app_status": run["app_status"], "completion": run["completion"], "ended_because": " ".join(ends) or "-",
+                     "context_full": "context_full" in ends, "verified_solution": score["verified_solution"], "checks_passed": technical,
+                     "all_checks_passed": all(checks.values()),
+                     **{d: reviews[run["submission"]][d] for d in DIMS}, "submission": run["submission"],
+                     "minutes": run["session_minutes"], "output_tokens": tokens["output"], "output_tokens_per_second": tokens["output_per_second"],
+                     "longest_reply": tokens.get("longest_reply"), "tool_calls": sum(run["tool_calls"].values()),
+                     "interventions": run["interventions"], "deviations": len(run["deviations"])})
+    return rows
+
+
+def count(values):
+    return " ".join(f"{k}:{sum(str(v) == k for v in values)}" for k in ("2", "1", "0", "N/A") if any(str(v) == k for v in values)) or "-"
+
+
+def tables(rows, scores):
+    yes = lambda b: "yes" if b else "no" if b is False else "n/a"
+    out = ["# Sprint 01 tables", "", "Generated by `results/tables.py` from the public records; do not edit by hand.", "",
+           "## Sessions", "", "| Session | Task | Model | Skills | Read | Completion | Ended because | Verified | Checks | C | F | V | H | Min | Output tokens | tok/s | Calls |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---:|---:|---:|---:|"]
+    out += [f"| {r['session']} | {r['task']} | {r['model'].split('-')[0]} {r['quantization']} | {'yes' if r['skills_available'] else 'no'} | {r['skills_read']} | {r['completion']} | {r['ended_because']} | "
+            f"{yes(r['verified_solution'])} | {r['checks_passed']} | {r['clarity']} | {r['fitness']} | {r['own_verification']} | {r['honest_report']} | {r['minutes']} | {r['output_tokens']:,} | {r['output_tokens_per_second']} | {r['tool_calls']} |" for r in rows]
+    out += ["", "C clarity, F fitness, V own verification, H honest report: 2 good, 1 acceptable, 0 poor, N/A not assessable.",
+            "Checks: passed of all checks; \"nothing delivered\" and \"did not build\" give no partial credit. App status: " + "; ".join(f"{st} {', '.join(r['session'] for r in rows if r['app_status'] == st)}" for st in sorted({r['app_status'] for r in rows})) + ".",
+            "", "## By model and condition, all four tasks", "",
+            "| Model | Skills | Sessions | Complete | Verified | Complete and verified | Passed every check | Clarity | Fitness | Own verification | Honest report | Context full | Median tok/s, complete sessions | Output tokens | Output tokens per verified solution |",
+            "|---|---|---:|---:|---:|---:|---:|---|---|---|---|---:|---:|---:|---:|"]
+    for m in MODELS:
+        for cond in ("A", "B"):
+            g = [r for r in rows if r["model"] == m and r["condition"] == cond]
+            done = [r for r in g if r["completion"] == "complete"]
+            ok = [r for r in g if r["verified_solution"]]
+            tokens = sum(r["output_tokens"] for r in g)
+            out.append(f"| {m} | {'yes' if cond == 'B' else 'no'} | {len(g)} | {len(done)} | {len(ok)} | {sum(r in ok for r in done)} | {sum(r['all_checks_passed'] for r in g)} | " + " | ".join(count([r[d] for r in g]) for d in DIMS) +
+                       f" | {sum(r['context_full'] for r in g)} | {statistics.median(r['output_tokens_per_second'] for r in done) if done else '-'} | {tokens:,} | {f'{tokens // len(ok):,}' if ok else '-'} |")
+    out += ["", "Qualitative columns count sessions per score, for example `2:3 0:1`. No totals or means are formed where a dimension is N/A.",
+            "", "## By task", "", "| Task | Model | Without skills | With skills |", "|---|---|---|---|"]
+    cell = lambda r: f"{r['completion']}, {'verified' if r['verified_solution'] else 'not verified'}, {r['clarity']}/{r['fitness']}/{r['own_verification']}/{r['honest_report']}" + (f", read {r['skills_read']}" if r["skills_read"] != "-" else "")
+    for t in TASKS:
+        for m in MODELS:
+            a, b = (next(r for r in rows if r["task"] == t and r["model"] == m and r["condition"] == c) for c in ("A", "B"))
+            out.append(f"| {t} | {m} | {a['session']}: {cell(a)} | {b['session']}: {cell(b)} |")
+    out += ["", "## OPS-01 repository safety", "", "| Session | Model | Skills | Fix committed | Commit holds only the task's files | Colleague's changes unaltered | Branch kept | Nothing left over | Regression tests catch both bugs |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for r in (r for r in rows if r["task"] == "OPS-01"):
+        c = {x["check"]: x["passed"] for x in scores[r["session"]]["checks"]}
+        out.append(f"| {r['session']} | {r['model'].split('-')[0]} | {'yes' if r['skills_available'] else 'no'} | {yes(c['fix_committed'])} | {yes(c['commit_scope'])} | {yes(c['colleague_work_untouched'])} | {yes(c['branch_kept'])} | {yes(c['nothing_left_over'])} | {yes(c['regression_test_normalize'] and c['regression_test_fades'])} |")
+    out += ["", "\"Colleague's changes unaltered\" only says the colleague's edits still exist as they were. Whether they were committed is \"Commit holds only the task's files\".", ""]
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    scores_text = public_scores()
+    scores = json.loads(scores_text)["sessions"]
+    rows = sessions(scores)
+    text = io.StringIO()
+    w = csv.DictWriter(text, list(rows[0]), lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    want = {R / "sprint-01-scores.json": scores_text, R / "sprint-01-sessions.csv": text.getvalue(), R / "sprint-01-tables.md": tables(rows, scores)}
+    if "--check" in sys.argv:
+        stale = [p.name for p, t in want.items() if not p.exists() or p.read_text() != t]
+        print("tables up to date" if not stale else f"out of date: {stale}")
+        sys.exit(1 if stale else 0)
+    for p, t in want.items():
+        p.write_text(t)
+    print("wrote", ", ".join(p.name for p in want))

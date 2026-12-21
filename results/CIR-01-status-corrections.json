@@ -1,0 +1,92 @@
+{
+ "schema": "llm-bench-status-corrections/1",
+ "date": "2026-12-19",
+ "applies_to": "CIR-01 pilot, batch 1, recorded with protocol revision 1",
+ "rule": "harness/collect.py of protocol revision 2, completion()",
+ "evidence": "the preserved transcripts, server logs and run.json; nothing was run again and no original record was changed",
+ "sessions": [
+  {
+   "session": "S01",
+   "run_id": "f41d7405-e1a8-4553-a36c-89e7a6f59410",
+   "run_json_sha256": "4413870adeca1910e19ea26383ad2bb9000fd75450e2b8050df61068ebe9f0cf",
+   "recorded_outcome": "complete",
+   "app_status": "succeeded",
+   "app_error": null,
+   "completion": "complete",
+   "incomplete_because": [],
+   "verified_solution": true,
+   "longest_reply": 9169,
+   "largest_context": 69068
+  },
+  {
+   "session": "S02",
+   "run_id": "15062493-a47b-4430-828f-0434fee306fa",
+   "run_json_sha256": "cee504686124aa60b09de2c088d95c91ecec90fbdd54f3f1b8b98b363370e7b3",
+   "recorded_outcome": "complete",
+   "app_status": "succeeded",
+   "app_error": null,
+   "completion": "complete",
+   "incomplete_because": [],
+   "verified_solution": true,
+   "longest_reply": 2751,
+   "largest_context": 46569
+  },
+  {
+   "session": "S03",
+   "run_id": "5a8b6151-94d5-4e3b-a46e-3d0d618f5d2f",
+   "run_json_sha256": "2def66c21f1cc32d77285fd7bc1efb8ca056eb4b4a30c952aeef9008e8c41fad",
+   "recorded_outcome": "complete",
+   "app_status": "succeeded",
+   "app_error": null,
+   "completion": "complete",
+   "incomplete_because": [],
+   "verified_solution": true,
+   "longest_reply": 5612,
+   "largest_context": 44986
+  },
+  {
+   "session": "S04",
+   "run_id": "75795417-826a-4357-bc80-3cb97ef5f051",
+   "run_json_sha256": "718c95eab6a0f65a9603f9576ed7dbeaf28726989665fe9fb224f48f1b4d8375",
+   "recorded_outcome": "complete",
+   "app_status": "succeeded",
+   "app_error": null,
+   "completion": "complete",
+   "incomplete_because": [],
+   "verified_solution": true,
+   "longest_reply": 7675,
+   "largest_context": 45255
+  },
+  {
+   "session": "S05",
+   "run_id": "faf4de9e-6752-4ac8-bebc-f850831d7bed",
+   "run_json_sha256": "cf19088ff85526281c896350fac9862de44c19eeb86637fd156838e77f9f4f87",
+   "recorded_outcome": "complete",
+   "app_status": "succeeded",
+   "app_error": null,
+   "completion": "incomplete",
+   "incomplete_because": [
+    "deliverable_missing_or_untouched"
+   ],
+   "verified_solution": false,
+   "longest_reply": 184,
+   "largest_context": 3873
+  },
+  {
+   "session": "S06",
+   "run_id": "7b79555c-a10c-46e2-bdf9-d40785461a38",
+   "run_json_sha256": "da57416e4c7293a6f33166a9139267a45e95eedefc6443e8af68039cd1347e17",
+   "recorded_outcome": "complete",
+   "app_status": "succeeded",
+   "app_error": null,
+   "completion": "incomplete",
+   "incomplete_because": [
+    "context_full",
+    "deliverable_missing_or_untouched"
+   ],
+   "verified_solution": false,
+   "longest_reply": 94385,
+   "largest_context": 131049
+  }
+ ]
+}
