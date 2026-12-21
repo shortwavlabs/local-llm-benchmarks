@@ -3,9 +3,8 @@
 Three local models, four engineering tasks, two skill conditions: 24 sessions, one per cell. This is an exploratory
 pilot. One session per cell cannot establish statistical significance or general model superiority.
 
-**Status: proposed freeze.** `freeze.json` holds the digests of the proposed state. It becomes binding when the owner
-approves it, before the first evaluated session; until then a change only needs a new `freeze.json`. The open points are
-in [ASSESSMENT.md](ASSESSMENT.md).
+**Status: revision 2, approved for batch 2.** Batch 1 ran with revision 1. [Revisions](#revisions) says what differs. The open points are in
+[ASSESSMENT.md](ASSESSMENT.md).
 
 ## What is compared
 
@@ -70,7 +69,7 @@ order that the balanced plan gave them, so A runs first in one of these three; t
 2. `python3 harness/preflight.py --models --private PRIVATE` must report no drift. It checks the app, the model server,
    the compilers, the skill files, the model files and the sandbox. The app can update itself, so run it without
    `--models` again at the start of every working day.
-3. `python3 harness/freeze.py PRIVATE` must report that the frozen state is intact.
+3. `python3 harness/freeze.py PRIVATE` must report that the frozen state is intact. With `--pilot` it checks revision 1.
 
 `PRIVATE` is the folder outside the repository that holds the references, the hidden cases and the raw records.
 
@@ -83,17 +82,16 @@ order that the balanced plan gave them, so A runs first in one of these three; t
 3. If the model changes, unload the old one, load the new one with the settings above and wait until it is ready. In the
    model hub, stay on "On Device": "Discover" downloads.
 4. Create a scheduled task with the settings above. Choose the project under Advanced: the menu starts at "None" and lists
-   every session.
-5. Switch Wi-Fi off and unplug any network cable. In a terminal, start `python3 harness/collect.py watch WATCH.json`,
-   which records memory and whether the Mac had a route to the internet. Then choose Run now, the arrow that appears when
+   every session. Then pause the task in its menu. Run now still works, and the task cannot start by itself.
+5. Switch Wi-Fi off and unplug any network cable. In a terminal, start
+   `caffeinate -is python3 harness/collect.py watch WATCH.json`. It keeps the Mac awake and records memory and whether the
+   Mac had a route to the internet. Then choose Run now, the arrow that appears when
    the pointer is on the task's row. Do nothing else with the app until the run has finished.
-6. `python3 harness/collect.py runs` lists the runs with their ids. Then
-   `python3 harness/collect.py save S01 --run RUN_ID --private PRIVATE --watch WATCH.json`. It files the submission
-   under an anonymous name, the transcript in `PRIVATE`, and the figures in `results/S01/run.json`. It lists every
-   setting that deviates from this protocol. It refuses a run whose project, model, model file or task is not that of the
-   session.
-7. Only after step 6, delete the scheduled task: the app deletes the run's record with it. A task that stays would run
-   again by itself the next day.
+6. `python3 harness/collect.py runs` lists the runs with their ids. Then `python3 harness/collect.py save S01 --run
+   RUN_ID --private PRIVATE --watch WATCH.json`. It files the submission under an anonymous name, the transcript and the
+   server log in `PRIVATE`, and the figures in `results/S01/run.json`. It lists every setting that deviates from this
+   protocol. It refuses a run whose project, model, model file or task is not that of the session.
+7. Only after step 6, delete the scheduled task: the app deletes the run's record with it.
 
 There is one attempt per session. The evaluator does not answer questions, approve actions or prompt again.
 
@@ -102,7 +100,7 @@ There is one attempt per session. The evaluator does not answer questions, appro
 | Event | Rule |
 | --- | --- |
 | The run ends by itself, however early | It is the result |
-| A limit is reached, or the model gives no answer | File it. It is recorded as `incomplete`, and what is in the folder is scored. The app saves no transcript of such a run, so tool use is unknown |
+| A limit is reached, the context is full, the model gives no answer, or a deliverable is missing | File it. `completion` is `incomplete`, whatever the app says about the run, and what is in the folder is scored. It counts as an attempt. The app saves no transcript of a run that it reports as failed; any other transcript is kept |
 | A tool turns out to be unavailable | See "Limitations are not faults" in [SCORING.md](SCORING.md) |
 | The app, the model server or the Mac fails | Discard, record it, and run that session again once from a new folder |
 | A setting deviated | The owner decides whether to repeat it, before the score is seen |
@@ -127,12 +125,38 @@ Limits that remain:
 
 ## Review and publication
 
-1. Score every submission with `harness/score.py` and the private cases.
-2. The evaluator reviews each submission by its anonymous name, without the scores, the model or the condition, using
-   the rubric in [SCORING.md](SCORING.md).
-3. Only then are names, conditions, scores and reviews put together.
+1. For each batch, the evaluator first reviews the anonymous submissions, then redacted transcripts under the same names,
+   without the model, the condition or any score, using the rubric in [SCORING.md](SCORING.md).
+2. The review is filed and not changed any more. Then every submission is scored with `harness/score.py` and the private
+   cases.
+3. Only then are names, conditions, scores and reviews put together. Until then `results/S…/run.json`, which links the
+   names to the models, stays out of this public repository.
 4. Publish `results/` and the review summaries after the owner has approved them. Report negative results, deviations,
    repeats and exposed sessions. Raw transcripts, references and hidden cases stay private.
 
-After the freeze, a change to anything in `freeze.json` needs the owner's approval and a dated entry here. Sessions that
-were already scored keep their scores and are marked.
+After the freeze, a change to anything in the current freeze file needs the owner's approval and a dated entry here.
+Sessions that were already scored keep their scores and are marked.
+
+## Revisions
+
+| Revision | Date | Digests | Used for |
+| --- | --- | --- | --- |
+| 1 | 2026-12-19, approved | `freeze.json`, at commit `09fc12a` | Batch 1, S01 to S06 |
+| 2 | 2026-12-19, approved | `freeze-2.json` | Batch 2, S07 to S24 |
+
+The owner approved revision 2 on condition that three corrections to the collector were made and that the tests and both
+freeze checks passed. They did.
+
+**Revision 2** corrects the record of a session, not the benchmark:
+
+- `run.json` keeps three things apart: what the app says about its run, whether the session was completed, and, in
+  `score.json`, whether the solution is right. Revision 1 took the app's word for the second.
+- A full context, a missing or untouched deliverable and a missing final answer make a session incomplete, even if the
+  app reports success. If the server log does not cover the whole run, completion is unknown, not complete.
+- The server log is filed with each session. The longest reply and the largest context are recorded.
+- Fixtures reproduce the ways a session can fail although the app reports success, and gaps in the server log.
+- The steps now say what was done in batch 1: pause each task, keep the Mac awake, review before scoring.
+
+Not changed: the tasks, the scorers, the hidden cases, the rubric, the limits, the prompt, the skills, the models, their
+settings and the order of the sessions. A test compares the two freeze files and fails on any other difference. Sessions
+of batch 1 keep their records. Corrections of their status are kept in a separate file.

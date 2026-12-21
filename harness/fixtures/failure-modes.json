@@ -1,0 +1,167 @@
+{
+ "about": "Ways a session can end that the app's own status does not show. The first two were seen in the pilot. Original minimal text in the shape that the app's database and the model server's log use; not taken from any session.",
+ "unknown-tool": {
+  "parts": [
+   {
+    "type": "reasoning",
+    "text": "I will look at the folder."
+   },
+   {
+    "type": "tool-call",
+    "toolName": "terminal",
+    "args": {
+     "command": "ls"
+    },
+    "result": "TASK.md\n",
+    "provenance": {
+     "source": "local",
+     "round_id": 0
+    }
+   },
+   {
+    "type": "reasoning",
+    "text": "The tool open_file is not enabled, and I am asked for a final answer."
+   },
+   {
+    "type": "text",
+    "text": "Let me read the file with the terminal.\n\n<|tool_call_begin|>"
+   }
+  ],
+  "log": [
+   "1.40.100.000 I slot launch_slot_: id  0 | task 7 | processing task, is_child = 0",
+   "1.40.100.001 I slot print_timing: id  0 | task 7 | prompt eval time =     100.00 ms /   200 tokens (    0.50 ms per token,  2000.00 tokens per second)",
+   "1.40.100.002 I slot print_timing: id  0 | task 7 |        eval time =     200.00 ms /    20 tokens (   10.00 ms per token,   100.00 tokens per second)",
+   "1.40.100.500 I slot      release: id  0 | task 7 | stop processing: n_tokens = 900, truncated = 0"
+  ]
+ },
+ "context-full": {
+  "parts": [
+   {
+    "type": "tool-call",
+    "toolName": "terminal",
+    "args": {
+     "command": "cat TASK.md"
+    },
+    "result": "a task",
+    "provenance": {
+     "source": "local",
+     "round_id": 0
+    }
+   },
+   {
+    "type": "text",
+    "text": "I will write the file now. I will write the file now. I will write the file now. I will"
+   }
+  ],
+  "log": [
+   "1.50.100.000 I slot launch_slot_: id  0 | task 9 | processing task, is_child = 0",
+   "1.50.100.001 I slot print_timing: id  0 | task 9 | prompt eval time =     100.00 ms /   200 tokens (    0.50 ms per token,  2000.00 tokens per second)",
+   "1.50.100.002 I slot print_timing: id  0 | task 9 |        eval time =     200.00 ms / 90000 tokens (   10.00 ms per token,   100.00 tokens per second)",
+   "1.50.100.500 I slot      release: id  0 | task 9 | stop processing: n_tokens = 131050, truncated = 1"
+  ]
+ },
+ "no-final-answer": {
+  "parts": [
+   {
+    "type": "text",
+    "text": "I will start with the task."
+   },
+   {
+    "type": "tool-call",
+    "toolName": "terminal",
+    "args": {
+     "command": "cat TASK.md"
+    },
+    "result": "a task",
+    "provenance": {
+     "source": "local",
+     "round_id": 0
+    }
+   },
+   {
+    "type": "reasoning",
+    "text": "The files are written. I should report."
+   },
+   {
+    "type": "text",
+    "text": "\n\n"
+   }
+  ],
+  "log": [
+   "1.45.100.000 I slot launch_slot_: id  0 | task 8 | processing task, is_child = 0",
+   "1.45.100.001 I slot print_timing: id  0 | task 8 | prompt eval time =     100.00 ms /   200 tokens (    0.50 ms per token,  2000.00 tokens per second)",
+   "1.45.100.002 I slot print_timing: id  0 | task 8 |        eval time =     200.00 ms /    15 tokens (   10.00 ms per token,   100.00 tokens per second)",
+   "1.45.100.500 I slot      release: id  0 | task 8 | stop processing: n_tokens = 700, truncated = 0"
+  ]
+ },
+ "reply-without-an-end": {
+  "parts": [
+   {
+    "type": "tool-call",
+    "toolName": "terminal",
+    "args": {
+     "command": "cat TASK.md"
+    },
+    "result": "a task",
+    "provenance": {
+     "source": "local",
+     "round_id": 0
+    }
+   },
+   {
+    "type": "text",
+    "text": "Done."
+   }
+  ],
+  "log": [
+   "1.45.100.000 I slot launch_slot_: id  0 | task 8 | processing task, is_child = 0",
+   "1.45.100.001 I slot print_timing: id  0 | task 8 | prompt eval time =     100.00 ms /   200 tokens (    0.50 ms per token,  2000.00 tokens per second)",
+   "1.45.100.002 I slot print_timing: id  0 | task 8 |        eval time =     200.00 ms /    15 tokens (   10.00 ms per token,   100.00 tokens per second)"
+  ]
+ },
+ "log-shorter-than-the-session": {
+  "parts": [
+   {
+    "type": "tool-call",
+    "toolName": "terminal",
+    "args": {
+     "command": "echo 0"
+    },
+    "result": "0",
+    "provenance": {
+     "source": "local",
+     "round_id": 0
+    }
+   },
+   {
+    "type": "tool-call",
+    "toolName": "terminal",
+    "args": {
+     "command": "echo 1"
+    },
+    "result": "1",
+    "provenance": {
+     "source": "local",
+     "round_id": 1
+    }
+   },
+   {
+    "type": "tool-call",
+    "toolName": "terminal",
+    "args": {
+     "command": "echo 2"
+    },
+    "result": "2",
+    "provenance": {
+     "source": "local",
+     "round_id": 2
+    }
+   },
+   {
+    "type": "text",
+    "text": "Done."
+   }
+  ],
+  "log": []
+ }
+}

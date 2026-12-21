@@ -7,8 +7,13 @@
                [--watch WATCH.json] [--interventions N] [--note TEXT]
 
 save refuses a run that is not this session: another project, model, model file or task. Any other difference from the
-protocol is filed as a deviation. A run that timed out or gave no answer is filed as incomplete; the app keeps no
-transcript of such a run, so what the transcript would show is null, never zero.
+protocol is filed as a deviation.
+
+Three statuses are kept apart. app_status is what the app says about its run. completion says whether the session ran to
+its own end and delivered: a full context, a missing deliverable or no final answer makes it incomplete, even if the app
+says "succeeded". It is unknown when the server log does not cover the whole run, so that a full context is possible.
+Whether the solution is right is verified_solution in score.json, never here. An incomplete run is filed like any other,
+with the transcript if the app kept one; what a missing transcript would show is null, never zero.
 
 A session is one run of a scheduled task ("Run now"). The app's database is opened read-only, and only the chosen run and
 its chat are read. The transcript and the submission go to the private folder. results/SESSION/run.json gets figures only.
@@ -106,7 +111,9 @@ def deviations(run, want, condition, prompt, slot=None, server=None, folder=None
 
 def server_log(logs, start, end):
     """Token counts, speeds and settings from the lines inside the run. Log times count from the start in the file name."""
-    total = {"requests": 0, "prompt_tokens_evaluated": 0, "prompt_ms": 0.0, "output_tokens": 0, "output_ms": 0.0}
+    total = {"requests": 0, "prompt_tokens_evaluated": 0, "prompt_ms": 0.0, "output_tokens": 0, "output_ms": 0.0,
+             "longest_reply": 0, "largest_context": 0, "context_full": False, "paths": []}
+    begun, ended = set(), set()  # (log, request): each reply is logged when it begins, with its timings, and when it ends
     used = {"files": [], "context_tokens": None, "slots": None, "speculative": [], "build": None, "sampling": []}
     for path in logs.glob("llama-*-port-*.log"):
         born = int(re.match(r"llama-(\d+)-", path.name)[1])
@@ -132,6 +139,12 @@ def server_log(logs, start, end):
                 if values not in used["sampling"]:
                     used["sampling"].append(values)
                 used |= loaded
+            if inside and (m := re.search(r"\| task (\d+) \| (?:processing task|.*eval time)", line)):
+                begun.add((path, m[1]))
+            if inside and (m := re.search(r"\| task (\d+) \| stop processing: n_tokens = (\d+), truncated = (\d)", line)):
+                ended.add((path, m[1]))
+                total["largest_context"] = max(total["largest_context"], int(m[2]))
+                total["context_full"] |= m[3] == "1"
             m = re.match(r"(\d+)\.(\d\d)\.(\d{3})\.\d{3} .*?(prompt eval|\beval) time =\s*([\d.]+) ms /\s*(\d+) (?:tokens|runs)", line)
             if not m:
                 continue
@@ -140,33 +153,74 @@ def server_log(logs, start, end):
                 total["prompt_tokens_evaluated" if kind == "prompt" else "output_tokens"] += int(m[6])
                 total[f"{kind}_ms"] += float(m[5])
                 total["requests"] += kind == "output"
-    return {**total, "server": used} if total["requests"] else None
+                if kind == "output":
+                    total["longest_reply"] = max(total["longest_reply"], int(m[6]))
+                if path not in total["paths"]:
+                    total["paths"].append(path)
+    return {**total, "replies_ended": len(ended), "replies_without_end": len(begun - ended), "server": used} if total["requests"] else None
 
 
 def last_written(folder, task, start):
-    """Minutes from the start until the deliverable got its final content, or None when a part of it is missing or untouched."""
+    """Minutes from the start until the last deliverable got its final content. None unless every one was written in the session."""
     files = [folder / name for name in DELIVERABLES[task]]
     if not all(f.is_file() for f in files):
         return None
-    minutes = round((max(f.stat().st_mtime for f in files) * 1000 - start) / 60000, 2)
-    return minutes if minutes > 0 else None
+    after = [f.stat().st_mtime_ns - start * 1_000_000 for f in files]  # compared exactly; only the figure is rounded
+    return round(max(after) / 60e9, 2) if min(after) >= 0 else None
 
 
-def summarize(run, messages, log, watched):
+def reply(messages):
+    """(parts, final answer) as the app saved them. The answer is the text after the last tool call; None without a transcript.
+
+    Reasoning, tool calls and text are separate parts. Text before the last tool call is a remark on the way."""
     parts = [p for m in messages if m["role"] == "assistant" for p in json.loads(m["content_json"]) if isinstance(p, dict)]
+    last_call = max((n for n, p in enumerate(parts) if p.get("type") == "tool-call"), default=-1)
+    return parts, "".join(p.get("text") or "" for p in parts[last_call + 1:] if p.get("type") == "text").strip() if parts else None
+
+
+def covers(log, parts):
+    """Whether the server log shows the end of every reply of the run, which is where it says that the context was full.
+
+    Each round of tool calls takes a reply, and the final answer one more. The app may make further requests of its own."""
+    rounds = {p["provenance"]["round_id"] for p in parts if p.get("type") == "tool-call" and "round_id" in (p.get("provenance") or {})}
+    return log["replies_without_end"] == 0 and log["replies_ended"] > len(rounds)
+
+
+def completion(run, parts, answer, log, delivered):
+    """(status, reasons). The app's own verdict is one input only: it calls a run with a full context a success."""
+    why = []
+    if run["status"] != "succeeded":
+        why.append("app_reported_failure")
+    elif not answer:
+        why.append("no_final_answer")
+    if log and log["context_full"]:
+        why.append("context_full")
+    if not delivered:
+        why.append("deliverable_missing_or_untouched")
+    if why:
+        return "incomplete", why
+    if not log or not covers(log, parts):  # a full context cannot be ruled out
+        return "unknown", ["server_log_incomplete" if log else "no_server_log"]
+    return "complete", []
+
+
+def summarize(run, messages, log, watched, delivered):
+    parts, answer = reply(messages)
     calls = [p for p in parts if p.get("type") == "tool-call"]
     names = [c.get("toolName") for c in calls]
     text = json.dumps([[c.get("args"), c.get("result")] for c in calls])
     shell = " ".join(json.dumps(c.get("args")) for c in calls if c.get("toolName") in ("terminal", "python"))
     speed = lambda tokens, ms: round(tokens / ms * 1000, 2) if ms else None
     seen = bool(parts)  # without a transcript, what it would show is unknown
+    status, why = completion(run, parts, answer, log, delivered is not None)
     return {
-        "outcome": "complete" if run["status"] == "succeeded" and seen else "incomplete", "error": run["error_code"] or run["error"],
-        "session_minutes": round((run["finished_at"] - run["started_at"]) / 60000, 2), "transcript_saved": seen,
+        "app_status": run["status"], "app_error": run["error_code"] or run["error"], "completion": status, "incomplete_because": why,
+        "session_minutes": round((run["finished_at"] - run["started_at"]) / 60000, 2), "transcript_saved": seen, "final_answer_saved": bool(answer) if seen else None,
         "tool_calls": {n: names.count(n) for n in sorted(set(names))} if seen else None,
         "tool_errors": sum(str(c.get("result", "")).startswith("Error") for c in calls) if seen else None,
         "skills_read": sorted({str(c.get("args", {}).get("name")) for c in calls if c.get("toolName") == "read_skill"}) if seen else None,
         "tokens": log and {"requests": log["requests"], "prompt_evaluated": log["prompt_tokens_evaluated"], "output": log["output_tokens"],
+                           "longest_reply": log["longest_reply"], "largest_context": log["largest_context"] or None,
                            "prompt_per_second": speed(log["prompt_tokens_evaluated"], log["prompt_ms"]), "output_per_second": speed(log["output_tokens"], log["output_ms"])},
         "peak_resident_gib": watched and watched["peak_resident_gib"], "server": log and log["server"], "reasoning_effort": run["reasoning_effort"] or "app default",
         "to_review": {"commands_that_name_a_network_tool_or_url": len(re.findall(r"curl|wget|https?://|urllib|requests\.|git clone", shell)),
@@ -207,15 +261,20 @@ def save(a):
         sys.exit(f"run {a.run} is not session {a.session}; nothing was changed\n  " + "\n  ".join(other))
     watched = json.loads(a.watch.read_text()) if a.watch else None
     wrong = deviations(run, want, slot["condition"], want["prompt"], slot, log and log["server"], folder, watched)
+    delivered = last_written(folder, slot["task"], run["started_at"])
     blind = "X" + secrets.token_hex(3)  # reviewers see this name, never the model or the condition
-    record = {"schema": "llm-bench-run/2", **slot, "run_id": run["id"], "submission": blind, "software": software(), "deviations": wrong, "interventions": a.interventions, "note": a.note,
-              **summarize(run, messages, log, watched), "online_samples": watched and watched["online_samples"], "deliverable_last_written_minutes": last_written(folder, slot["task"], run["started_at"])}
+    record = {"schema": "llm-bench-run/3", **slot, "run_id": run["id"], "submission": blind, "software": software(), "deviations": wrong, "interventions": a.interventions, "note": a.note,
+              **summarize(run, messages, log, watched, delivered), "online_samples": watched and watched["online_samples"], "deliverable_last_written_minutes": delivered}
     shutil.copytree(folder, a.private / "submissions" / blind, symlinks=True, ignore=shutil.ignore_patterns("unsloth-tmp", ".unsloth-packages"))
     raw.parent.mkdir(exist_ok=True)
     raw.write_text(json.dumps({"run": run, "messages": messages}, indent=1))
+    for path in log["paths"] if log else []:  # completion rests on it, and the app may delete its logs
+        kept = a.private / "server-logs" / a.session
+        kept.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, kept)
     out.mkdir(parents=True)
     (out / "run.json").write_text(json.dumps(record, indent=1) + "\n")
-    print(f"{a.session} filed as submission {blind}: {record['outcome']}, {len(wrong)} deviations")
+    print(f"{a.session} filed as submission {blind}: {' '.join([record['completion'], *record['incomplete_because']])} (the app says {record['app_status']}), {len(wrong)} deviations")
     for w in wrong:
         print("  DEVIATION", w)
 
