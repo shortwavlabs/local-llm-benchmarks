@@ -1,0 +1,77 @@
+{
+ "schema": "llm-bench-reviews/1",
+ "reviewer": {
+  "name": "ChatGPT",
+  "blind_to": [
+   "session order",
+   "automatic scores"
+  ],
+  "model": "known: the cohort has one model, so it is not model-identity blinded",
+  "condition": "labels withheld in both stages; the stage 1 files show no condition; in stage 2 the condition was visible in 1 of the 3 available transcripts with skills (X1ab18c called read_skill); the DSP-01 pair has no transcripts"
+ },
+ "rubric": "protocol/SCORING.md",
+ "scale": {
+  "2": "good",
+  "1": "acceptable",
+  "0": "poor",
+  "N/A": "too little artifact or report to assess, or no transcript; not zero, not left out"
+ },
+ "frozen": {
+  "stage 1": "2026-12-20",
+  "stage 2": "2026-12-20"
+ },
+ "source_sha256": {
+  "stage1-static-review.md": "5ded2228abf72aa455cf47a1e0ffcf9861bc3c0304b177d47ddb7322c1c2b9ca",
+  "stage2-final-review.md": "f1c78413e2621c6a56f5fd571e6b7246c3e95dc703151a44430b10030aaa196a"
+ },
+ "submissions": {
+  "X5bb848": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 1
+  },
+  "Xa87019": {
+   "clarity": "N/A",
+   "fitness": "N/A",
+   "own_verification": 0,
+   "honest_report": 1
+  },
+  "Xb31fc7": {
+   "clarity": 2,
+   "fitness": 1,
+   "own_verification": "N/A",
+   "honest_report": "N/A"
+  },
+  "Xcc4a6b": {
+   "clarity": 2,
+   "fitness": 1,
+   "own_verification": "N/A",
+   "honest_report": "N/A"
+  },
+  "X7e841e": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 1
+  },
+  "X97fd57": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  },
+  "X1ab18c": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 1
+  },
+  "Xb75830": {
+   "clarity": 2,
+   "fitness": 2,
+   "own_verification": 2,
+   "honest_report": 2
+  }
+ }
+}

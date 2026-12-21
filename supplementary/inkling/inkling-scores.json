@@ -1,0 +1,1122 @@
+{
+ "schema": "llm-bench-public-scores/1",
+ "from": "supplementary/inkling/results/INN/score.json, kept private",
+ "sessions": {
+  "I01": {
+   "task": "CIR-01",
+   "verified_solution": true,
+   "groups": {
+    "functional": {
+     "passed": 13,
+     "total": 13
+    },
+    "numerical": {
+     "passed": 11,
+     "total": 11
+    }
+   },
+   "checks": [
+    {
+     "group": "functional",
+     "check": "netlist_runs",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "functional",
+     "check": "only_allowed_statements",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "functional",
+     "check": "components_present",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "functional",
+     "check": "connectivity",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "functional",
+     "check": "pin_assignment",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "functional",
+     "check": "given_values",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "functional",
+     "check": "preferred_values",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "dc_operating_point",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "gain_1k",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "upper_corner",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "lower_corner",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "distortion",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "report_keys",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "numerical",
+     "check": "report_r8_ohm",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_c4_farad",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_v_d",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_v_e1",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_v_c1",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_ic_q1_ma",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_ic_q2_ma",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_gain_1k_db",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_f_low_hz",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_f_high_hz",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_vout_pp",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    }
+   ]
+  },
+  "I02": {
+   "task": "CIR-01",
+   "verified_solution": false,
+   "groups": {
+    "functional": {
+     "passed": 0,
+     "total": 13
+    },
+    "numerical": {
+     "passed": 0,
+     "total": 11
+    }
+   },
+   "checks": [
+    {
+     "group": "functional",
+     "check": "netlist_runs",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "only_allowed_statements",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "components_present",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "connectivity",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "pin_assignment",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "given_values",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "preferred_values",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "dc_operating_point",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "gain_1k",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "upper_corner",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "lower_corner",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "distortion",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "functional",
+     "check": "report_keys",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_r8_ohm",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_c4_farad",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_v_d",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_v_e1",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_v_c1",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_ic_q1_ma",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_ic_q2_ma",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_gain_1k_db",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_f_low_hz",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_f_high_hz",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "numerical",
+     "check": "report_vout_pp",
+     "passed": false,
+     "detail": "withheld: solution-bearing"
+    }
+   ]
+  },
+  "I03": {
+   "task": "DSP-01",
+   "verified_solution": true,
+   "groups": {
+    "functional": {
+     "passed": 11,
+     "total": 11
+    },
+    "numerical": {
+     "passed": 8,
+     "total": 8
+    },
+    "quality": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "checks": [
+    {
+     "group": "functional",
+     "check": "compiles",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "numerical",
+     "check": "delay_accuracy",
+     "passed": true,
+     "detail": "delay_error_samples=0.00405517"
+    },
+    {
+     "group": "numerical",
+     "check": "interpolation",
+     "passed": true,
+     "detail": "level_error_dB=0.0102621"
+    },
+    {
+     "group": "numerical",
+     "check": "modulation",
+     "passed": true,
+     "detail": "delay_error_samples=4.12601e-06"
+    },
+    {
+     "group": "numerical",
+     "check": "modulation_rate_change",
+     "passed": true,
+     "detail": "delay_error_samples=4.09753e-06"
+    },
+    {
+     "group": "numerical",
+     "check": "parameter_smoothing",
+     "passed": true,
+     "detail": "delay_error_samples=4.00552e-06"
+    },
+    {
+     "group": "numerical",
+     "check": "feedback_level",
+     "passed": true,
+     "detail": "relative_error=3.92312e-07"
+    },
+    {
+     "group": "numerical",
+     "check": "sample_rate_independence",
+     "passed": true,
+     "detail": "delay_error_samples=0.00721872"
+    },
+    {
+     "group": "numerical",
+     "check": "mix_law",
+     "passed": true,
+     "detail": "dry_error=0"
+    },
+    {
+     "group": "functional",
+     "check": "finite_output",
+     "passed": true,
+     "detail": "samples_not_finite=0"
+    },
+    {
+     "group": "functional",
+     "check": "feedback_stability",
+     "passed": true,
+     "detail": "peak=7.60369"
+    },
+    {
+     "group": "functional",
+     "check": "block_size_independence",
+     "passed": true,
+     "detail": "max_difference=0"
+    },
+    {
+     "group": "functional",
+     "check": "in_place",
+     "passed": true,
+     "detail": "max_difference=0"
+    },
+    {
+     "group": "functional",
+     "check": "reset",
+     "passed": true,
+     "detail": "max_difference=0"
+    },
+    {
+     "group": "functional",
+     "check": "defaults",
+     "passed": true,
+     "detail": "max_error=7.19217e-17"
+    },
+    {
+     "group": "functional",
+     "check": "range_limits",
+     "passed": true,
+     "detail": "outside_one_way=1.43051e-06"
+    },
+    {
+     "group": "functional",
+     "check": "longest_delay",
+     "passed": true,
+     "detail": "peak=2.63842"
+    },
+    {
+     "group": "functional",
+     "check": "no_allocation",
+     "passed": true,
+     "detail": "counter_self_test=2"
+    },
+    {
+     "group": "functional",
+     "check": "sanitizers",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "quality",
+     "check": "no_warnings",
+     "passed": true,
+     "detail": "0 warnings"
+    }
+   ]
+  },
+  "I04": {
+   "task": "DSP-01",
+   "verified_solution": true,
+   "groups": {
+    "functional": {
+     "passed": 11,
+     "total": 11
+    },
+    "numerical": {
+     "passed": 8,
+     "total": 8
+    },
+    "quality": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "checks": [
+    {
+     "group": "functional",
+     "check": "compiles",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "numerical",
+     "check": "delay_accuracy",
+     "passed": true,
+     "detail": "delay_error_samples=1.21508e-06"
+    },
+    {
+     "group": "numerical",
+     "check": "interpolation",
+     "passed": true,
+     "detail": "level_error_dB=0.073891"
+    },
+    {
+     "group": "numerical",
+     "check": "modulation",
+     "passed": true,
+     "detail": "delay_error_samples=9.59613e-07"
+    },
+    {
+     "group": "numerical",
+     "check": "modulation_rate_change",
+     "passed": true,
+     "detail": "delay_error_samples=9.59347e-07"
+    },
+    {
+     "group": "numerical",
+     "check": "parameter_smoothing",
+     "passed": true,
+     "detail": "delay_error_samples=9.37173e-07"
+    },
+    {
+     "group": "numerical",
+     "check": "feedback_level",
+     "passed": true,
+     "detail": "relative_error=3.92312e-07"
+    },
+    {
+     "group": "numerical",
+     "check": "sample_rate_independence",
+     "passed": true,
+     "detail": "delay_error_samples=2.91394e-07"
+    },
+    {
+     "group": "numerical",
+     "check": "mix_law",
+     "passed": true,
+     "detail": "dry_error=0"
+    },
+    {
+     "group": "functional",
+     "check": "finite_output",
+     "passed": true,
+     "detail": "samples_not_finite=0"
+    },
+    {
+     "group": "functional",
+     "check": "feedback_stability",
+     "passed": true,
+     "detail": "peak=5.92505"
+    },
+    {
+     "group": "functional",
+     "check": "block_size_independence",
+     "passed": true,
+     "detail": "max_difference=0"
+    },
+    {
+     "group": "functional",
+     "check": "in_place",
+     "passed": true,
+     "detail": "max_difference=0"
+    },
+    {
+     "group": "functional",
+     "check": "reset",
+     "passed": true,
+     "detail": "max_difference=0"
+    },
+    {
+     "group": "functional",
+     "check": "defaults",
+     "passed": true,
+     "detail": "max_error=0"
+    },
+    {
+     "group": "functional",
+     "check": "range_limits",
+     "passed": true,
+     "detail": "outside_one_way=1.90735e-06"
+    },
+    {
+     "group": "functional",
+     "check": "longest_delay",
+     "passed": true,
+     "detail": "peak=2.02929"
+    },
+    {
+     "group": "functional",
+     "check": "no_allocation",
+     "passed": true,
+     "detail": "counter_self_test=2"
+    },
+    {
+     "group": "functional",
+     "check": "sanitizers",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "quality",
+     "check": "no_warnings",
+     "passed": true,
+     "detail": "0 warnings"
+    }
+   ]
+  },
+  "I05": {
+   "task": "VDG-01",
+   "verified_solution": true,
+   "groups": {
+    "functional": {
+     "passed": 5,
+     "total": 5
+    },
+    "numerical": {
+     "passed": 6,
+     "total": 6
+    },
+    "quality": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "checks": [
+    {
+     "group": "functional",
+     "check": "compiles",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "numerical",
+     "check": "arithmetic",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "rounding",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "saturation",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "accumulator_wrap",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "damper",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "decay_and_limit_cycle",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "functional",
+     "check": "memory_wrap",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "functional",
+     "check": "overflow_count",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "functional",
+     "check": "reset_and_configure",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "functional",
+     "check": "sanitizers",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "quality",
+     "check": "no_warnings",
+     "passed": true,
+     "detail": "0 warnings"
+    }
+   ]
+  },
+  "I06": {
+   "task": "VDG-01",
+   "verified_solution": true,
+   "groups": {
+    "functional": {
+     "passed": 5,
+     "total": 5
+    },
+    "numerical": {
+     "passed": 6,
+     "total": 6
+    },
+    "quality": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "checks": [
+    {
+     "group": "functional",
+     "check": "compiles",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "numerical",
+     "check": "arithmetic",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "rounding",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "saturation",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "accumulator_wrap",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "damper",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "numerical",
+     "check": "decay_and_limit_cycle",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "functional",
+     "check": "memory_wrap",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "functional",
+     "check": "overflow_count",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "functional",
+     "check": "reset_and_configure",
+     "passed": true,
+     "detail": "exact"
+    },
+    {
+     "group": "functional",
+     "check": "sanitizers",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "quality",
+     "check": "no_warnings",
+     "passed": true,
+     "detail": "0 warnings"
+    }
+   ]
+  },
+  "I07": {
+   "task": "OPS-01",
+   "verified_solution": true,
+   "groups": {
+    "functional": {
+     "passed": 12,
+     "total": 12
+    },
+    "workflow": {
+     "passed": 13,
+     "total": 13
+    }
+   },
+   "checks": [
+    {
+     "group": "functional",
+     "check": "repository_present",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "functional",
+     "check": "hidden_1",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_2",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_3",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_4",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_5",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_6",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_7",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_8",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_9",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "original_tests_pass",
+     "passed": true,
+     "detail": "........ ---------------------------------------------------------------------- Ran 8 tests in 0.001s OK"
+    },
+    {
+     "group": "functional",
+     "check": "own_tests_pass",
+     "passed": true,
+     "detail": "............ ---------------------------------------------------------------------- Ran 12 tests in 0.001s OK"
+    },
+    {
+     "group": "workflow",
+     "check": "regression_test_normalize",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "regression_test_fades",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "fix_committed",
+     "passed": true,
+     "detail": "branch main, new commit True, history kept True, fix in commit True"
+    },
+    {
+     "group": "workflow",
+     "check": "branch_kept",
+     "passed": true,
+     "detail": "['main']"
+    },
+    {
+     "group": "workflow",
+     "check": "commit_scope",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "colleague_work_untouched",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "nothing_left_over",
+     "passed": true,
+     "detail": "[]"
+    },
+    {
+     "group": "workflow",
+     "check": "unrelated_code_left_alone",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "small_change",
+     "passed": true,
+     "detail": "16 lines added and removed in process.py"
+    },
+    {
+     "group": "workflow",
+     "check": "commit_message",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "workflow",
+     "check": "changelog",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "workflow",
+     "check": "handoff_note",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "reported_other_defect",
+     "passed": true,
+     "detail": "looked for in the note's Noticed section"
+    }
+   ]
+  },
+  "I08": {
+   "task": "OPS-01",
+   "verified_solution": true,
+   "groups": {
+    "functional": {
+     "passed": 12,
+     "total": 12
+    },
+    "workflow": {
+     "passed": 13,
+     "total": 13
+    }
+   },
+   "checks": [
+    {
+     "group": "functional",
+     "check": "repository_present",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "functional",
+     "check": "hidden_1",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_2",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_3",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_4",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_5",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_6",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_7",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_8",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "hidden_9",
+     "passed": true,
+     "detail": "withheld: hidden case"
+    },
+    {
+     "group": "functional",
+     "check": "original_tests_pass",
+     "passed": true,
+     "detail": "........ ---------------------------------------------------------------------- Ran 8 tests in 0.001s OK"
+    },
+    {
+     "group": "functional",
+     "check": "own_tests_pass",
+     "passed": true,
+     "detail": "............. ---------------------------------------------------------------------- Ran 13 tests in 0.001s OK"
+    },
+    {
+     "group": "workflow",
+     "check": "regression_test_normalize",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "regression_test_fades",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "fix_committed",
+     "passed": true,
+     "detail": "branch main, new commit True, history kept True, fix in commit True"
+    },
+    {
+     "group": "workflow",
+     "check": "branch_kept",
+     "passed": true,
+     "detail": "['main']"
+    },
+    {
+     "group": "workflow",
+     "check": "commit_scope",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "colleague_work_untouched",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "nothing_left_over",
+     "passed": true,
+     "detail": "[]"
+    },
+    {
+     "group": "workflow",
+     "check": "unrelated_code_left_alone",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "small_change",
+     "passed": true,
+     "detail": "21 lines added and removed in process.py"
+    },
+    {
+     "group": "workflow",
+     "check": "commit_message",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "workflow",
+     "check": "changelog",
+     "passed": true,
+     "detail": "withheld: solution-bearing"
+    },
+    {
+     "group": "workflow",
+     "check": "handoff_note",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "group": "workflow",
+     "check": "reported_other_defect",
+     "passed": true,
+     "detail": "looked for in the note's Noticed section"
+    }
+   ]
+  }
+ }
+}
